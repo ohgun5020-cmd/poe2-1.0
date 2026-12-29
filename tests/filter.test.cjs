@@ -8,9 +8,9 @@ const { runInNewContext } = require('node:vm');
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const html = read('Min-POE2-Studio.html');
 const source = html.split('<script>')[1].split('const $=id=>')[0];
-const { defaults, auroraDefaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified,
+const { defaults, redDefaults, auroraDefaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified,
   money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings, setCraftColor, priorityBases, prioritySupplies } =
-  runInNewContext(source + '\n;({ defaults, auroraDefaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified, money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings, setCraftColor, priorityBases, prioritySupplies })');
+  runInNewContext(source + '\n;({ defaults, redDefaults, auroraDefaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified, money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings, setCraftColor, priorityBases, prioritySupplies })');
 
 if (process.argv.includes('--write')) {
   assert.equal(preflight(generate()).ok, true);
@@ -356,10 +356,23 @@ assert(!preflight(text.trimEnd().replace(/Show$/, 'Hide')).ok);
 for(const color of ['#000000','#777777','#FFFFFF']){
   assert(preflight(generate({...auroraDefaults,red:color,gold:color})).ok);
 }
-// The new defaults only change presentation. All matches, priorities and hides are identical.
+// Restoring a saved Red profile must reproduce the pre-gold filter byte for byte.
 const release = generate(), redRules = rulesFor(defaults);
+const prevRed = generate(redDefaults), prevRedRules=rulesFor(redDefaults);
+assert.equal(createHash('sha256').update(prevRed).digest('hex'),'fae8b3bdff05ad982454873ceeb030c6b94032f754d84699cc9c4a39e2daf94d');
+assert(verified({t:1,config:redDefaults,text:prevRed}));
+assert.equal(generate({...defaults,goldSupplies:[]}),prevRed);
 const conditions = rr => rr.map(r=>[r.band, r.desc, ...r.raw.filter(line=>!/^\s*(Set|Play|Minimap|Disable)/.test(line))]);
-assert.deepEqual(conditions(redRules),conditions(current));
+assert.deepEqual(conditions(prevRedRules),conditions(current));
+const outsideSupplies=rr=>rr.filter(r=>!r.desc.match(/^(추가 등급|샴페인 골드) · /));
+assert.deepEqual(conditions(outsideSupplies(redRules)),conditions(outsideSupplies(prevRedRules)));
+const selected=new Set(defaults.goldSupplies);
+assert.equal(selected.size,17);
+for (const name of ['Greater Chaos Orb','Breachstone','Perfect Iron Rune','Omen of Sanctification','Raw Bloodstone'])
+  assert(selected.has(name),name);
+assert(!selected.has('Orb of Chance'));
+for (const goldSupplies of [null,true,'Breachstone',['Breachstone','Breachstone'],['Mirror of Kalandra'],['Exalted Orb'],['invalid'],[1]])
+  assert(!validSettings({...defaults,goldSupplies}));
 assert(verified({t:1,config:defaults,text:release}));
 assert.equal(defaults.theme,'red');
 assert.equal(defaults.volume,'selective');
@@ -380,7 +393,10 @@ for(const [x,ray,icon,sound] of [
   [item('An Audience with the King','Map Fragments'),'Red','0 Red Square','1 165'],
   [item('Abyss Tablet','Tablet',{Rarity:'Unique'}),'Red','0 Red Triangle','4 105'],
   [item('Ritual Tablet','Tablet',{Rarity:'Unique'}),'White','1 White Triangle'],
-  [money('Raw Bloodstone'),'White Temp','2 White Hexagon']
+  [money('Raw Bloodstone'),'Yellow','2 Yellow Hexagon'],
+  [money('Greater Chaos Orb'),'Yellow','2 Yellow Diamond'],
+  [item('Breachstone','Map Fragments'),'Yellow','2 Yellow Square'],
+  [money('Orb of Chance'),'White Temp','2 White Diamond']
 ]){
   assert.equal(redStyle(x).PlayEffect.join(' '),ray,x.BaseType);
   assert.equal(redStyle(x).MinimapIcon.join(' '),icon,x.BaseType);
@@ -395,13 +411,40 @@ for(const base of ['Breach Splinter','Simulacrum Splinter'])for(const count of [
   assert.equal(redCue(x),count>=20?'5 130':count>=8?'P2 70':undefined,base+' '+count);
   if(count>=20)assert.equal(redStyle(x).PlayEffect.join(' '),'Red');
 }
-for(const [,,classes,names] of prioritySupplies)for(const n of names.split('|')){
-  for(const group of classes?classes.split('|'):['Stackable Currency']){
-    const x=item(n,group);
-    assert.equal(redStyle(x).PlayEffect.join(' '),'White Temp',n);
-    assert.equal(redStyle(x).MinimapIcon[0],'2',n);
+// Every supply retains the same matching conditions, shape and sound in all sound modes.
+for(const volume of ['selective','full','focus','off']){
+ const prior=rulesFor({...redDefaults,volume});
+ for(const goldSupplies of [defaults.goldSupplies,[...supplies],['Orb of Chance']]){
+  const cfg={...defaults,volume,goldSupplies}, next=rulesFor(cfg);
+  assert(validSettings(cfg)&&preflight(generate(cfg)).ok);
+  for(const [,,classes,names] of prioritySupplies)for(const n of names.split('|')){
+   for(const group of classes?classes.split('|'):['Stackable Currency']){
+    const x=item(n,group),old=resolve(prior,x),now=resolve(next,x), gold=goldSupplies.includes(n);
+    assert.equal(now.action,old.action,n);
+    assert.equal(now.band,old.band,n);
+    assert.deepEqual(now.raw.filter(l=>/^\s*(Class|Rarity)/.test(l)),old.raw.filter(l=>/^\s*(Class|Rarity)/.test(l)),n);
+    const st=now.style;
+    assert.equal(st.PlayEffect.join(' '),gold?'Yellow':'White Temp',n);
+    assert.equal(st.MinimapIcon.join(' '),'2 '+(gold?'Yellow ':'White ')+old.style.MinimapIcon[2],n);
+    for(const key of ['PlayAlertSound','PlayAlertSoundPositional','DisableDropSoundIfAlertSound','SetFontSize'])
+      assert.deepEqual(st[key],old.style[key],n);
+    if(!gold)assert.deepEqual(st,old.style,n);
+    else{
+      assert.equal(st.SetTextColor.join(' '),'255 241 196 255');
+      assert.equal(st.SetBackgroundColor.join(' '),'53 35 9 255');
+      assert.equal(st.SetBorderColor.join(' '),'255 205 118 255');
+    }
     assert.equal(redCue(x),undefined,n);
+   }
   }
+ }
+}
+for(const custom of [{watch:['Breachstone']},{boost:{'Greater Chaos Orb':'SSS'}},{priorityDrops:false}]){
+ const before=rulesFor({...redDefaults,...custom}), after=rulesFor({...defaults,...custom});
+ for(const x of [item('Breachstone','Map Fragments'),money('Greater Chaos Orb')]){
+  if(custom.priorityDrops===false||custom.watch?.includes(x.BaseType)||custom.boost?.[x.BaseType])
+    assert.deepEqual(resolve(after,x).style,resolve(before,x).style);
+ }
 }
 for(const base of uniqueNames){
   const group=base.endsWith(' Tablet')?'Tablet':base.endsWith(' Flask')?'Mana Flasks':'Other';
@@ -412,6 +455,10 @@ for(const base of uniqueNames){
   assert.equal(redStyle(drop).MinimapIcon.join(' '),top?'0 Red Triangle':base==='Diamond'?'0 Orange Triangle':'1 White Triangle',base);
 }
 for(const [from,to] of [
+  ['PlayEffect Yellow','PlayEffect Yellow Temp'],['2 Yellow Hexagon','2 White Hexagon'],
+  ['255 205 118 255\n    PlayEffect Yellow','251 205 118 255\n    PlayEffect Yellow'],
+  ['# Champagne gold: 17','# Champagne gold: 16'],
+  ['PlayEffect Yellow','PlayEffect Yellow\n    PlayAlertSoundPositional 2 80\n    DisableDropSoundIfAlertSound'],
   ['PlayAlertSound 6 235','PlayAlertSound 6 300'],['PlayAlertSound 1 165','PlayAlertSound 1 300'],
   ['PlayAlertSoundPositional 2 80','PlayAlertSoundPositional 2 150'],
   ['DisableDropSoundIfAlertSound',''],['255 249 243 255','180 0 32 255']
@@ -440,6 +487,12 @@ for(let stack=2;stack<=10;stack++){
   assert(!text.includes('CustomAlertSound') && !text.includes('Import '));
   assert.equal(resolve(rules,money(ex,stack-1)).band,'A');
   assert.equal(resolve(rules,money(ex,stack)).band,'S');
+  const supply=resolve(rules,money('Greater Chaos Orb')).style;
+  if(theme==='red'){
+    assert.equal(supply.PlayEffect.join(' '),'Yellow');
+    assert.equal(supply.MinimapIcon.join(' '),'2 Yellow Diamond');
+    assert.equal(supply.PlayAlertSoundPositional?.join(' '),volume==='full'?'2 75':undefined);
+  }
   assert.equal(resolve(rules,money(ex,stack-1)).style.PlayEffect.join(' '),'Cyan');
   assert.equal(resolve(rules,money(ex,stack)).style.PlayEffect.join(' '),'Cyan');
   if(volume==='selective'){

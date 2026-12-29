@@ -1,6 +1,7 @@
 # MIN / Path of Exile 2 / Red / Account + PC
 # Red star: top | Red: priority | Purple: gems | Orange: inspect | White: check
 # Mode balanced | Build bow | Sound selective | Exalted threshold 10
+# Champagne gold: 17 supplies | Yellow persistent beams | Same audio
 # Priority drops enabled for uncommon bases, unique candidates and secondary supplies.
 # Crafting beams (SSS SS S): Red Green White
 # Persistent orb beams: Exalted Cyan | Annulment Blue
@@ -1440,9 +1441,20 @@ Show
     PlayEffect White
     MinimapIcon 1 White Square
 
+# [S] 샴페인 골드 · 제작 재료
+Show
+    BaseType == "Raw Bloodstone"
+    Rarity Normal Magic Rare
+    SetFontSize 37
+    SetTextColor 255 241 196 255
+    SetBackgroundColor 53 35 9 255
+    SetBorderColor 255 205 118 255
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Hexagon
+
 # [S] 추가 등급 · 제작 재료
 Show
-    BaseType == "Raw Bloodstone" "Sanguar Oil"
+    BaseType == "Sanguar Oil"
     Rarity Normal Magic Rare
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
@@ -1450,9 +1462,20 @@ Show
     PlayEffect White Temp
     MinimapIcon 2 White Hexagon
 
+# [S] 샴페인 골드 · 장착 재료
+Show
+    BaseType == "Atziri's Soul Core of Devotion" "Citaqualotl's Thesis" "Katla's Gloom" "Kolr's Hunt" "Masterwork Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Iron Rune" "Rabbit Idol"
+    Class == "Augment"
+    SetFontSize 37
+    SetTextColor 255 241 196 255
+    SetBackgroundColor 53 35 9 255
+    SetBorderColor 255 205 118 255
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Hexagon
+
 # [S] 추가 등급 · 장착 재료
 Show
-    BaseType == "Atziri's Soul Core of Alacrity" "Atziri's Soul Core of Devotion" "Atziri's Soul Core of Inoculation" "Betrayal of Aldur" "Carved Mischief" "Citaqualotl's Thesis" "Countess Seske's Rune of Archery" "Craiceann's Rune of Warding" "Farrul's Rune of the Chase" "Fox Idol" "Greater Rune of Nobility" "Greater Rune of Tithing" "Guatelitzi's Soul Core of Endurance" "Hawk Idol" "Hedgewitch Assandra's Rune of Wisdom" "Idol of Eeshta" "Idol of Egrin" "Idol of Maxarius" "Idol of the Martyr" "Idol of the Sycophant" "Jiquani's Soul Core of Abundance" "Jiquani's Soul Core of Munitions" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Rallying" "Jiquani's Soul Core of Rippling" "Jiquani's Soul Core of Squalls" "Jiquani's Soul Core of Thundering" "Katla's Gloom" "Kolr's Hunt" "Kurgal's Gaze" "Masterwork Rune" "Medved's Tending" "Owl Idol" "Ox Idol" "Perfect Body Rune" "Perfect Charging Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Iron Rune"
+    BaseType == "Atziri's Soul Core of Alacrity" "Atziri's Soul Core of Inoculation" "Betrayal of Aldur" "Carved Mischief" "Countess Seske's Rune of Archery" "Craiceann's Rune of Warding" "Farrul's Rune of the Chase" "Fox Idol" "Greater Rune of Nobility" "Greater Rune of Tithing" "Guatelitzi's Soul Core of Endurance" "Hawk Idol" "Hedgewitch Assandra's Rune of Wisdom" "Idol of Eeshta" "Idol of Egrin" "Idol of Maxarius" "Idol of the Martyr" "Idol of the Sycophant" "Jiquani's Soul Core of Abundance" "Jiquani's Soul Core of Munitions" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Rallying" "Jiquani's Soul Core of Rippling" "Jiquani's Soul Core of Squalls" "Jiquani's Soul Core of Thundering" "Kurgal's Gaze" "Medved's Tending" "Owl Idol" "Ox Idol" "Perfect Body Rune" "Perfect Charging Rune" "Perfect Inspiration Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Perfect Ward Rune" "Rune of Foundations" "Rune of Liberation" "Rune of Reach" "Rune of Renown"
     Class == "Augment"
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
@@ -1462,7 +1485,7 @@ Show
 
 # [S] 추가 등급 · 장착 재료
 Show
-    BaseType == "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Perfect Ward Rune" "Rabbit Idol" "Rune of Foundations" "Rune of Liberation" "Rune of Reach" "Rune of Renown" "Rune of the Hunt" "Saqawal's Rune of the Sky" "Soul Core of Atmohua" "Soul Core of Cholotl" "Soul Core of Citaqualotl" "Soul Core of Opiloti" "Soul Core of Puhuarte" "Soul Core of Quipolatl" "Soul Core of Tacati" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Vizoma" "Soul Core of Xopec" "Soul Core of Zalatl" "Soul Core of Zantipi" "The Greatwolf's Rune of Willpower" "Thrud's Might" "Topotante's Soul Core of Dampening" "Vorana's Carnage" "Xopec's Soul Core of Power"
+    BaseType == "Rune of the Hunt" "Saqawal's Rune of the Sky" "Soul Core of Atmohua" "Soul Core of Cholotl" "Soul Core of Citaqualotl" "Soul Core of Opiloti" "Soul Core of Puhuarte" "Soul Core of Quipolatl" "Soul Core of Tacati" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Vizoma" "Soul Core of Xopec" "Soul Core of Zalatl" "Soul Core of Zantipi" "The Greatwolf's Rune of Willpower" "Thrud's Might" "Topotante's Soul Core of Dampening" "Vorana's Carnage" "Xopec's Soul Core of Power"
     Class == "Augment"
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
@@ -1490,9 +1513,20 @@ Show
     PlayEffect White Temp
     MinimapIcon 2 White Raindrop
 
+# [S] 샴페인 골드 · 제작 화폐와 재료
+Show
+    BaseType == "Greater Chaos Orb"
+    Class == "Incubators" "Stackable Currency"
+    SetFontSize 37
+    SetTextColor 255 241 196 255
+    SetBackgroundColor 53 35 9 255
+    SetBorderColor 255 205 118 255
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Diamond
+
 # [S] 추가 등급 · 제작 화폐와 재료
 Show
-    BaseType == "Ancient Infuser" "Blazing Flux" "Chilling Flux" "Cryptic Key" "Greater Chaos Orb" "Kopec's Orb of Sacrifice" "Liquid Verisium" "Olroth's Crest of the Sun" "Orb of Chance" "Preserved Collarbone" "Prismatic Alloy" "Protective Alloy" "Revered Starlit Ore" "Runic Alloy" "Shattered Triskelion" "Sovereign Alloy" "Thaumaturgic Flux (Level 16)" "Thaumaturgic Flux (Level 18)" "Thaumaturgic Flux (Level 19)" "Thaumaturgic Flux (Level 20)" "The Runebinder's Alloy" "The Runefather's Alloy" "Vaal Armourer's Infuser" "Veridical Starlit Ore" "Void Flux" "Warding Starlit Ore" "Yaomac's Orb of Sacrifice" "Yugul's Orb of Sacrifice"
+    BaseType == "Ancient Infuser" "Blazing Flux" "Chilling Flux" "Cryptic Key" "Kopec's Orb of Sacrifice" "Liquid Verisium" "Olroth's Crest of the Sun" "Orb of Chance" "Preserved Collarbone" "Prismatic Alloy" "Protective Alloy" "Revered Starlit Ore" "Runic Alloy" "Shattered Triskelion" "Sovereign Alloy" "Thaumaturgic Flux (Level 16)" "Thaumaturgic Flux (Level 18)" "Thaumaturgic Flux (Level 19)" "Thaumaturgic Flux (Level 20)" "The Runebinder's Alloy" "The Runefather's Alloy" "Vaal Armourer's Infuser" "Veridical Starlit Ore" "Void Flux" "Warding Starlit Ore" "Yaomac's Orb of Sacrifice" "Yugul's Orb of Sacrifice"
     Class == "Incubators" "Stackable Currency"
     SetFontSize 37
     SetTextColor 167 255 245 255
@@ -1501,9 +1535,20 @@ Show
     PlayEffect White Temp
     MinimapIcon 2 White Diamond
 
+# [S] 샴페인 골드 · 액체
+Show
+    BaseType == "Concentrated Liquid Fear"
+    Class == "Stackable Currency"
+    SetFontSize 37
+    SetTextColor 255 241 196 255
+    SetBackgroundColor 53 35 9 255
+    SetBorderColor 255 205 118 255
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Hexagon
+
 # [S] 추가 등급 · 액체
 Show
-    BaseType == "Ancient Concentrated Liquid Fear" "Ancient Concentrated Liquid Isolation" "Ancient Concentrated Liquid Suffering" "Ancient Potent Liquid Ferocity" "Ancient Potent Liquid Melancholy" "Concentrated Liquid Fear" "Liquid Despair" "Liquid Disgust" "Potent Liquid Contempt"
+    BaseType == "Ancient Concentrated Liquid Fear" "Ancient Concentrated Liquid Isolation" "Ancient Concentrated Liquid Suffering" "Ancient Potent Liquid Ferocity" "Ancient Potent Liquid Melancholy" "Liquid Despair" "Liquid Disgust" "Potent Liquid Contempt"
     Class == "Stackable Currency"
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
@@ -1531,9 +1576,20 @@ Show
     PlayEffect White Temp
     MinimapIcon 2 White Hexagon
 
+# [S] 샴페인 골드 · 징조
+Show
+    BaseType == "Olroth's Saga" "Omen of Sanctification" "Uhtred's Saga"
+    Class == "Omen"
+    SetFontSize 37
+    SetTextColor 255 241 196 255
+    SetBackgroundColor 53 35 9 255
+    SetBorderColor 255 205 118 255
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Hexagon
+
 # [S] 추가 등급 · 징조
 Show
-    BaseType == "Medved's Saga" "Olroth's Saga" "Omen of Amelioration" "Omen of Answered Prayers" "Omen of Catalysing Exaltation" "Omen of Corruption" "Omen of Dextral Crystallisation" "Omen of Dextral Exaltation" "Omen of Dextral Necromancy" "Omen of Reinforcements" "Omen of Sanctification" "Omen of Sinistral Crystallisation" "Omen of Sinistral Exaltation" "Omen of Sinistral Necromancy" "Omen of the Blessed" "Uhtred's Saga" "Vorana's Saga"
+    BaseType == "Medved's Saga" "Omen of Amelioration" "Omen of Answered Prayers" "Omen of Catalysing Exaltation" "Omen of Corruption" "Omen of Dextral Crystallisation" "Omen of Dextral Exaltation" "Omen of Dextral Necromancy" "Omen of Reinforcements" "Omen of Sinistral Crystallisation" "Omen of Sinistral Exaltation" "Omen of Sinistral Necromancy" "Omen of the Blessed" "Vorana's Saga"
     Class == "Omen"
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
@@ -1541,9 +1597,20 @@ Show
     PlayEffect White Temp
     MinimapIcon 2 White Hexagon
 
+# [S] 샴페인 골드 · 보스 입장 재료와 서판
+Show
+    BaseType == "Breachstone" "Cowardly Fate"
+    Rarity Normal Magic Rare
+    SetFontSize 37
+    SetTextColor 255 241 196 255
+    SetBackgroundColor 53 35 9 255
+    SetBorderColor 255 205 118 255
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Square
+
 # [S] 추가 등급 · 보스 입장 재료와 서판
 Show
-    BaseType == "Breach Tablet" "Breachstone" "Cowardly Fate" "Delirium Tablet" "Expedition Tablet" "Idol of Estazunti" "Irradiated Tablet" "Overseer Tablet" "The Triskelion Reforged"
+    BaseType == "Breach Tablet" "Delirium Tablet" "Expedition Tablet" "Idol of Estazunti" "Irradiated Tablet" "Overseer Tablet" "The Triskelion Reforged"
     Rarity Normal Magic Rare
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
