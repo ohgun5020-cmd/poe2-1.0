@@ -8,9 +8,9 @@ const { runInNewContext } = require('node:vm');
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const html = read('Min-POE2-Studio.html');
 const source = html.split('<script>')[1].split('const $=id=>')[0];
-const { defaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified,
+const { defaults, auroraDefaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified,
   money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings, setCraftColor, priorityBases, prioritySupplies } =
-  runInNewContext(source + '\n;({ defaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified, money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings, setCraftColor, priorityBases, prioritySupplies })');
+  runInNewContext(source + '\n;({ defaults, auroraDefaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified, money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings, setCraftColor, priorityBases, prioritySupplies })');
 
 if (process.argv.includes('--write')) {
   assert.equal(preflight(generate()).ok, true);
@@ -24,7 +24,11 @@ assert(!verified({ t: 1, config: defaults, text: old }));
 assert(!validSettings({ ...defaults, cleanup: 'false' }));
 assert(!validSettings({ ...defaults, theme: 'missing' }));
 
-const rulesFor = (cfg = defaults) => parseFilter(generate(cfg));
+// Preserve earlier exports exactly, including the default used before Red.
+const previousAurora = generate(auroraDefaults);
+assert.equal(createHash('sha256').update(previousAurora).digest('hex'), 'b4612851048f78ce456eba438e97edb676d6e581aa7af62cafbaeb2c033c9b6a');
+assert(verified({t:1,config:auroraDefaults,text:previousAurora}));
+const rulesFor = (cfg = auroraDefaults) => parseFilter(generate(cfg));
 const current = rulesFor();
 const style = x => resolve(current, x).style;
 const has = (x, k) => style(x)[k]?.join(' ');
@@ -35,22 +39,22 @@ assert.equal(has(mirror, 'PlayAlertSound'), '6 255');
 assert.equal(has(money(div), 'PlayAlertSound'), '3 200');
 assert.equal(has(gem(20), 'PlayAlertSound'), '5 185');
 const annul = 'Orb of Annulment';
-const beforeCraft = { ...defaults };
+const beforeCraft = { ...auroraDefaults };
 delete beforeCraft.craftGlow;
 delete beforeCraft.craftColors;
 delete beforeCraft.priorityDrops;
 const oldOrbs = generate(beforeCraft);
 assert.equal(createHash('sha256').update(oldOrbs).digest('hex'), '86b7474de4f7f5975f190462fccb3401f118e2f7177b6eb7944ee552ff1c23c9');
 assert(verified({t:1, config:beforeCraft, text:oldOrbs}));
-assert.equal(generate({...defaults,craftGlow:false,priorityDrops:false}),oldOrbs);
-assert(!validSettings({...defaults,craftGlow:'yes'}));
+assert.equal(generate({...auroraDefaults,craftGlow:false,priorityDrops:false}),oldOrbs);
+assert(!validSettings({...auroraDefaults,craftGlow:'yes'}));
 const previous = { ...beforeCraft };
 delete previous.orbPillars;
 const previousText = generate(previous);
 assert.equal(createHash('sha256').update(previousText).digest('hex'), '514c8eef4da6588e6bdd29ff0fb095bfb0d81003d18bdcc8783b7a0180fa39d5');
 assert(verified({t:1, config:previous, text:previousText}));
-assert.equal(generate({...defaults,orbPillars:false,craftGlow:false,priorityDrops:false}),previousText);
-assert(!validSettings({...defaults,orbPillars:'no'}));
+assert.equal(generate({...auroraDefaults,orbPillars:false,craftGlow:false,priorityDrops:false}),previousText);
+assert(!validSettings({...auroraDefaults,orbPillars:'no'}));
 const former = rulesFor(previous);
 for (const key of ['SetFontSize','SetTextColor','SetBackgroundColor','SetBorderColor','PlayEffect']) {
   assert.equal(has(money(ex), key), resolve(former, money(annul)).style[key].join(' '),key);
@@ -68,7 +72,7 @@ assert(!preflight(generate().replace('PlayEffect Cyan\n    MinimapIcon 2 Cyan Di
 assert(!preflight(generate().replace('PlayEffect Blue\n    MinimapIcon 1 Blue Diamond', 'PlayEffect Blue Temp\n    MinimapIcon 1 Blue Diamond')).ok);
 for (const theme of ['aurora','classic']) for (const extra of [true,false]) {
   for (const overrides of [{}, {watch:[ex,annul,'Chaos Orb']}, ...['S','SS','SSS'].map(t=>({boost:{[ex]:t,[annul]:t,'Chaos Orb':t}}))]) {
-    const config = {...defaults,...palettes[theme],theme,extra,...overrides};
+    const config = {...auroraDefaults,...palettes[theme],theme,extra,...overrides};
     const after = rulesFor(config), before = rulesFor({...config,orbPillars:false});
     const audit = preflight(generate(config));
     assert(audit.ok, audit.errors.join(', '));
@@ -85,7 +89,7 @@ for (const theme of ['aurora','classic']) for (const extra of [true,false]) {
   }
 }
 // Test the first matching rule, including normal equipment with zero sockets.
-const beforeRules = rulesFor({...defaults,craftGlow:false});
+const beforeRules = rulesFor({...auroraDefaults,craftGlow:false});
 const gear = (base, group, level, sockets=0) => item(base,group,{ItemLevel:level,Sockets:sockets});
 const primeBow = gear('Warmonger Bow','Bows',82,3);
 const goldRing = gear('Gold Ring','Rings',79);
@@ -127,7 +131,7 @@ for(const drop of [
   assert.notEqual(has(drop,'PlayEffect'),'Green');
   assert.deepEqual(style(drop),resolve(beforeRules,drop).style,drop.BaseType);
 }
-const fixedWhite=rulesFor({...defaults,extra:false,mode:'strict',watch:['Gold Ring','Heavy Belt','Warmonger Bow','Tattered Robe']});
+const fixedWhite=rulesFor({...auroraDefaults,extra:false,mode:'strict',watch:['Gold Ring','Heavy Belt','Warmonger Bow','Tattered Robe']});
 for(const [drop,volume] of craftCases) {
   const r=resolve(fixedWhite,drop);
   if(volume===150 && ['Gold Ring','Warmonger Bow','Tattered Robe'].includes(drop.BaseType))assert.equal(r.band,'SS');
@@ -208,12 +212,12 @@ for(const [area,n,light] of [[24,500,'Orange Temp'],[25,500,undefined],[64,1000,
 
 // Each of the 11 native colours must work on all three ranks. Swaps never merge two ranks.
 for(const bad of [null,{},[],['Red','Red','White'],['Red','Blue','Gold'],['Green','Red','White','Cyan']])
-  assert(!validSettings({...defaults,craftColors:bad}));
-assert(!validSettings({...defaults,priorityDrops:1}));
+  assert(!validSettings({...auroraDefaults,craftColors:bad}));
+assert(!validSettings({...auroraDefaults,priorityDrops:1}));
 const nativeColors='Red Orange Yellow Green Cyan Blue Purple Pink White Grey Brown'.split(' ');
 for(const color of nativeColors)for(let rank=0;rank<3;rank++){
-  const palette=setCraftColor(defaults.craftColors,rank,color);
-  const cfg={...defaults,craftColors:palette}, code=generate(cfg), rr=parseFilter(code);
+  const palette=setCraftColor(auroraDefaults.craftColors,rank,color);
+  const cfg={...auroraDefaults,craftColors:palette}, code=generate(cfg), rr=parseFilter(code);
   assert(validSettings(cfg));
   assert.equal(new Set(palette).size,3);
   assert.equal(palette[rank],color);
@@ -227,7 +231,7 @@ for(const color of nativeColors)for(let rank=0;rank<3;rank++){
   for(const drop of [mirror,money(ex),money(annul),money(div)])assert.deepEqual(resolve(rr,drop).style,style(drop));
 }
 for(const priorityDrops of [true,false])for(const craftGlow of [true,false])for(const extra of [true,false]){
-  const config={...defaults,priorityDrops,craftGlow,extra,mode:'strict',watch:['Gold Ring','Torn Gloves']};
+  const config={...auroraDefaults,priorityDrops,craftGlow,extra,mode:'strict',watch:['Gold Ring','Torn Gloves']};
   const report=preflight(generate(config));
   assert(report.ok,report.errors.join(', '));
   const rr=rulesFor(config);
@@ -237,7 +241,7 @@ for(const priorityDrops of [true,false])for(const craftGlow of [true,false])for(
   assert.equal(resolve(rr,item('Abyss Tablet','Tablet',{Rarity:'Unique'})).band,priorityDrops?'SS':'S');
 }
 
-// All of the new A-tier supplies, special bases and unique candidates need both cues.
+// The previous Aurora release used both cues for A-tier supplies and unique candidates.
 const bothCues=x=>{
   const s=style(x);
   assert.equal(s.PlayEffect?.length,1,x.BaseType);
@@ -287,16 +291,16 @@ for (const rule of additions) {
 }
 assert.equal(covered.size, 63);
 
-const pin = rulesFor({ ...defaults, mode:'strict', watch:['Scroll of Wisdom','Transmutation Shard','Tattered Robe','Gargantuan Life Flask'] });
+const pin = rulesFor({ ...auroraDefaults, mode:'strict', watch:['Scroll of Wisdom','Transmutation Shard','Tattered Robe','Gargantuan Life Flask'] });
 for (const drop of [money('Scroll of Wisdom'), money('Transmutation Shard'), robes, flask({})]) {
   assert.equal(resolve(pin, drop).band, 'SS');
 }
-const promoted = rulesFor({ ...defaults, boost:{ 'Orb of Annulment':'SSS', 'Exalted Orb':'SS' } });
+const promoted = rulesFor({ ...auroraDefaults, boost:{ 'Orb of Annulment':'SSS', 'Exalted Orb':'SS' } });
 assert.equal(resolve(promoted, money('Orb of Annulment')).band, 'SSS');
 assert.equal(resolve(promoted, money(ex, 10)).band, 'SS');
 
 for (const mode of ['show', 'balanced', 'strict']) for (const cleanup of [true, false]) {
-  const rules = rulesFor({ ...defaults, mode, cleanup });
+  const rules = rulesFor({ ...auroraDefaults, mode, cleanup });
   const hidden = drop => resolve(rules, drop).action === 'Hide';
   const strict = mode === 'strict', hide = mode !== 'show';
   for (const area of [1, 64, 65, 79, 80, 82]) {
@@ -332,7 +336,7 @@ for (const mode of ['show', 'balanced', 'strict']) for (const cleanup of [true, 
   }
 }
 
-const text = generate();
+const text = previousAurora;
 for (const [from,to] of [
  ['StackSize = 1\n','StackSize >= 1\n'],['Quality = 0','Quality <= 1'],['DropLevel <= 30','DropLevel <= 60'],
  ['PlayEffect Pink','PlayEffect Purple'],['0 Pink Star','2 Pink Star'],['PlayAlertSound 6 255','PlayAlertSound 6 355'],
@@ -350,13 +354,80 @@ for (const [from,to] of [
 }
 assert(!preflight(text.trimEnd().replace(/Show$/, 'Hide')).ok);
 for(const color of ['#000000','#777777','#FFFFFF']){
-  assert(preflight(generate({...defaults,red:color,gold:color})).ok);
+  assert(preflight(generate({...auroraDefaults,red:color,gold:color})).ok);
 }
+// The new defaults only change presentation. All matches, priorities and hides are identical.
+const release = generate(), redRules = rulesFor(defaults);
+const conditions = rr => rr.map(r=>[r.band, r.desc, ...r.raw.filter(line=>!/^\s*(Set|Play|Minimap|Disable)/.test(line))]);
+assert.deepEqual(conditions(redRules),conditions(current));
+assert(verified({t:1,config:defaults,text:release}));
+assert.equal(defaults.theme,'red');
+assert.equal(defaults.volume,'selective');
+assert(!validSettings({...defaults,volume:'toString'}));
+assert(!validSettings({...defaults,theme:'__proto__'}));
+const redStyle = drop => resolve(redRules,drop).style;
+const redCue = drop => {
+  const st=redStyle(drop);
+  return st.PlayAlertSound?.join(' ') || (st.PlayAlertSoundPositional && 'P'+st.PlayAlertSoundPositional.join(' '));
+};
+for(const [x,ray,icon,sound] of [
+  [mirror,'Red','0 Red Star','6 235'],[money(div),'Red','0 Red Diamond','1 165'],
+  [gem(20),'Purple','0 Purple Raindrop','5 145'],[primeBow,'Red','0 Red Star','6 235'],
+  [amulet,'Green','0 Green Pentagon','8 135'],[{...amulet,ItemLevel:79},'White','1 White Circle'],
+  [goldRing,'White','1 White Circle'],[money(ex,1),'Cyan','2 Cyan Diamond'],
+  [money(ex,10),'Cyan','1 Cyan Diamond','P2 80'],[money(annul),'Blue','1 Blue Diamond','P3 90'],
+  [money(annul,3),'Blue','1 Blue Diamond','P3 90'],[mapStone(16),'Red','0 Red Square','7 130'],
+  [item('An Audience with the King','Map Fragments'),'Red','0 Red Square','1 165'],
+  [item('Abyss Tablet','Tablet',{Rarity:'Unique'}),'Red','0 Red Triangle','4 105'],
+  [item('Ritual Tablet','Tablet',{Rarity:'Unique'}),'White','1 White Triangle'],
+  [money('Raw Bloodstone'),'White Temp','2 White Hexagon']
+]){
+  assert.equal(redStyle(x).PlayEffect.join(' '),ray,x.BaseType);
+  assert.equal(redStyle(x).MinimapIcon.join(' '),icon,x.BaseType);
+  assert.equal(redCue(x),sound,x.BaseType);
+}
+assert.equal(redStyle(mirror).SetTextColor.join(' '),'181 0 31 255');
+assert.equal(redStyle(mirror).SetBackgroundColor.join(' '),'255 249 243 255');
+assert.equal(redStyle(money(div)).SetBackgroundColor.join(' '),'135 14 39 255');
+for(const t of [14,15])assert.equal(redCue(mapStone(t)),undefined);
+for(const base of ['Breach Splinter','Simulacrum Splinter'])for(const count of [1,2,3,4,7,8,19,20,21]){
+  const x=money(base,count);
+  assert.equal(redCue(x),count>=20?'5 130':count>=8?'P2 70':undefined,base+' '+count);
+  if(count>=20)assert.equal(redStyle(x).PlayEffect.join(' '),'Red');
+}
+for(const [,,classes,names] of prioritySupplies)for(const n of names.split('|')){
+  for(const group of classes?classes.split('|'):['Stackable Currency']){
+    const x=item(n,group);
+    assert.equal(redStyle(x).PlayEffect.join(' '),'White Temp',n);
+    assert.equal(redStyle(x).MinimapIcon[0],'2',n);
+    assert.equal(redCue(x),undefined,n);
+  }
+}
+for(const base of uniqueNames){
+  const group=base.endsWith(' Tablet')?'Tablet':base.endsWith(' Flask')?'Mana Flasks':'Other';
+  const drop=item(base,group,{Rarity:'Unique'});
+  const top=priorityBases.uniqueFirst.split('|').includes(base);
+  // Diamond matches the existing high-value identification rule first.
+  assert.equal(redCue(drop),top||base==='Diamond'?'4 105':undefined,base);
+  assert.equal(redStyle(drop).MinimapIcon.join(' '),top?'0 Red Triangle':base==='Diamond'?'0 Orange Triangle':'1 White Triangle',base);
+}
+for(const [from,to] of [
+  ['PlayAlertSound 6 235','PlayAlertSound 6 300'],['PlayAlertSound 1 165','PlayAlertSound 1 300'],
+  ['PlayAlertSoundPositional 2 80','PlayAlertSoundPositional 2 150'],
+  ['DisableDropSoundIfAlertSound',''],['255 249 243 255','180 0 32 255']
+]){
+  const bad=release.replace(from,to);
+  assert.notEqual(bad,release);
+  assert(!preflight(bad).ok,to);
+}
+// Changing sound must leave the colour palette, beam duration and drawn icons alone.
+const visual = rr => rr.map(r=>r.raw.filter(l=>!/^\s*(PlayAlertSound|DisableDropSound)/.test(l)));
+for(const volume of ['full','focus','off'])assert.deepEqual(visual(rulesFor({...defaults,volume})),visual(redRules));
 let runs=0;
-for(const theme of ['aurora','classic'])
+for(const theme of ['red','aurora','classic'])
 for(const mode of ['show','balanced','strict'])
 for(const build of ['all','bow','summon'])
-for(const volume of ['full','focus','off'])
+for(const volume of ['selective','full','focus','off'])
 for(const size of [-2,0,2])
 for(const fill of [false,true])
 for(let stack=2;stack<=10;stack++){
@@ -371,19 +442,25 @@ for(let stack=2;stack<=10;stack++){
   assert.equal(resolve(rules,money(ex,stack)).band,'S');
   assert.equal(resolve(rules,money(ex,stack-1)).style.PlayEffect.join(' '),'Cyan');
   assert.equal(resolve(rules,money(ex,stack)).style.PlayEffect.join(' '),'Cyan');
+  if(volume==='selective'){
+    assert.equal(resolve(rules,money(ex,stack-1)).style.PlayAlertSoundPositional,undefined);
+    assert.equal(resolve(rules,money(ex,stack)).style.PlayAlertSoundPositional.join(' '),'2 80');
+    assert.equal(resolve(rules,mirror).style.PlayAlertSound.join(' '),'6 235');
+  }
   const top=resolve(rules,primeBow).style;
   assert.equal(top.MinimapIcon.join(' '),'0 Red Star');
   assert.deepEqual(top.PlayAlertSound,resolve(rules,mirror).style.PlayAlertSound);
   const core=resolve(rules,amulet).style, secondary=resolve(rules,goldRing).style;
   assert.equal(core.PlayEffect.join(' '),'Green');
   assert.equal(secondary.PlayEffect.join(' '),'White');
-  assert.equal(core.PlayAlertSound?.join(' '),volume==='off'?undefined:'8 '+(volume==='focus'?130:230));
+  assert.equal(core.PlayAlertSound?.join(' '),volume==='off'?undefined:'8 '+(volume==='focus'?130:volume==='selective'?135:230));
   assert.equal(secondary.PlayAlertSoundPositional?.join(' '),volume==='full'?'2 150':undefined);
   for(const n of [1,2,3,20])assert.equal(resolve(rules,money(annul,n)).style.PlayEffect.join(' '),'Blue');
   for(const r of rules){
     assert.equal(!!(r.style.PlayAlertSound||r.style.PlayAlertSoundPositional),!!r.style.DisableDropSoundIfAlertSound);
+    assert(!(r.style.PlayAlertSound&&r.style.PlayAlertSoundPositional));
     if (volume==='focus'&&r.band==='S') assert(!r.style.PlayAlertSound&&!r.style.PlayAlertSoundPositional);
   }
   runs++;
 }
-console.log('OK –',runs,'combinations,',covered.size,'new bases,',current.length,'rules,',preflight(text).checks,'preflight checks');
+console.log('OK –',runs,'combinations,',covered.size,'new bases,',rulesFor(defaults).length,'rules,',preflight(generate()).checks,'preflight checks');

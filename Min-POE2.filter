@@ -1,6 +1,6 @@
-# MIN / Path of Exile 2 / Aurora / Account + PC
-# Pink star: top | Yellow: valuables | Purple: gems & craft | Orange: inspect | Cyan: check
-# Mode balanced | Build bow | Sound full | Exalted threshold 10
+# MIN / Path of Exile 2 / Red / Account + PC
+# Red star: top | Red: priority | Purple: gems | Orange: inspect | White: check
+# Mode balanced | Build bow | Sound selective | Exalted threshold 10
 # Priority drops enabled for uncommon bases, unique candidates and secondary supplies.
 # Crafting beams (SSS SS S): Red Green White
 # Persistent orb beams: Exalted Cyan | Annulment Blue
@@ -54,48 +54,48 @@ Show
 Show
     BaseType == "Mirror of Kalandra" "Hinekora's Lock"
     SetFontSize 45
-    SetTextColor 255 255 255 255
-    SetBackgroundColor 181 6 86 255
-    SetBorderColor 255 224 243 255
-    PlayEffect Pink
-    MinimapIcon 0 Pink Star
-    PlayAlertSound 6 255
+    SetTextColor 181 0 31 255
+    SetBackgroundColor 255 249 243 255
+    SetBorderColor 223 22 51 255
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+    PlayAlertSound 6 235
     DisableDropSoundIfAlertSound
 
 # [SSS] 특수 성유물 보관실 열쇠
 Show
     BaseType == "Azmeri Reliquary Key" "Tangmazu's Reliquary Key"
     SetFontSize 45
-    SetTextColor 255 255 255 255
-    SetBackgroundColor 181 6 86 255
-    SetBorderColor 255 224 243 255
-    PlayEffect Pink
-    MinimapIcon 0 Pink Star
-    PlayAlertSound 6 255
+    SetTextColor 181 0 31 255
+    SetBackgroundColor 255 249 243 255
+    SetBorderColor 223 22 51 255
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+    PlayAlertSound 6 235
     DisableDropSoundIfAlertSound
 
 # [SSS] 최상위 혈통 보조 젬
 Show
     BaseType == "Uul-Netol's Embrace" "Atziri's Communion" "Dialla's Desire" "Her Declaration" "Silas' Hunger" "Rigwald's Ferocity" "Uhtred's Exodus"
     SetFontSize 45
-    SetTextColor 255 255 255 255
-    SetBackgroundColor 181 6 86 255
-    SetBorderColor 255 224 243 255
-    PlayEffect Pink
-    MinimapIcon 0 Pink Star
-    PlayAlertSound 6 255
+    SetTextColor 181 0 31 255
+    SetBackgroundColor 255 249 243 255
+    SetBorderColor 223 22 51 255
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+    PlayAlertSound 6 235
     DisableDropSoundIfAlertSound
 
 # [SSS] 최상위 특수 재료
 Show
     BaseType == "Raven-Touched Shard" "Jiquani's Thesis" "Guatelitzi's Thesis"
     SetFontSize 45
-    SetTextColor 255 255 255 255
-    SetBackgroundColor 181 6 86 255
-    SetBorderColor 255 224 243 255
-    PlayEffect Pink
-    MinimapIcon 0 Pink Star
-    PlayAlertSound 6 255
+    SetTextColor 181 0 31 255
+    SetBackgroundColor 255 249 243 255
+    SetBorderColor 223 22 51 255
+    PlayEffect Red
+    MinimapIcon 0 Red Star
+    PlayAlertSound 6 235
     DisableDropSoundIfAlertSound
 
 # [SSS] 일반 82레벨 이상 3홈 대검 또는 전쟁광 활
@@ -112,43 +112,43 @@ Show
     SetBorderColor 255 174 150 255
     PlayEffect Red
     MinimapIcon 0 Red Star
-    PlayAlertSound 6 255
+    PlayAlertSound 6 235
     DisableDropSoundIfAlertSound
 
 # [SS] 신성한 오브 및 분열 화폐
 Show
     BaseType == "Divine Orb" "Fracturing Orb"
     SetFontSize 42
-    SetTextColor 0 0 0 255
-    SetBackgroundColor 255 219 112 255
-    SetBorderColor 255 244 205 255
-    PlayEffect Yellow
-    MinimapIcon 0 Yellow Diamond
-    PlayAlertSound 3 200
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 135 14 39 255
+    SetBorderColor 255 205 118 255
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
+    PlayAlertSound 1 165
     DisableDropSoundIfAlertSound
 
 # [SS] 정복자 제작 재료
 Show
     BaseType == "Sovereign Iron" "Eternal Gold" "Undying Hide"
     SetFontSize 42
-    SetTextColor 0 0 0 255
-    SetBackgroundColor 255 219 112 255
-    SetBorderColor 255 244 205 255
-    PlayEffect Yellow
-    MinimapIcon 0 Yellow Hexagon
-    PlayAlertSound 3 200
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 135 14 39 255
+    SetBorderColor 255 135 122 255
+    PlayEffect Red
+    MinimapIcon 0 Red Hexagon
+    PlayAlertSound 1 165
     DisableDropSoundIfAlertSound
 
 # [SS] 보관실 열쇠
 Show
     BaseType == "The Trialmaster's Reliquary Key" "The Arbiter's Reliquary Key" "Xesht's Reliquary Key"
     SetFontSize 42
-    SetTextColor 0 0 0 255
-    SetBackgroundColor 255 219 112 255
-    SetBorderColor 255 244 205 255
-    PlayEffect Yellow
-    MinimapIcon 0 Yellow Square
-    PlayAlertSound 3 200
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 135 14 39 255
+    SetBorderColor 255 135 122 255
+    PlayEffect Red
+    MinimapIcon 0 Red Square
+    PlayAlertSound 1 165
     DisableDropSoundIfAlertSound
 
 # [SS] 자로크 열쇠 변형 확인
@@ -159,7 +159,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 거래용 세비라 인장
@@ -167,12 +167,12 @@ Show
     BaseType == "Sevira's First Signet" "Sevira's Second Signet" "Sevira's Third Signet"
     Class == "Pinnacle Keys"
     SetFontSize 42
-    SetTextColor 0 0 0 255
-    SetBackgroundColor 255 219 112 255
-    SetBorderColor 255 244 205 255
-    PlayEffect Yellow
-    MinimapIcon 0 Yellow Square
-    PlayAlertSound 3 200
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 135 14 39 255
+    SetBorderColor 255 135 122 255
+    PlayEffect Red
+    MinimapIcon 0 Red Square
+    PlayAlertSound 1 165
     DisableDropSoundIfAlertSound
 
 # [SS] 혈통 보조 젬
@@ -184,7 +184,7 @@ Show
     SetBorderColor 245 227 255 255
     PlayEffect Purple
     MinimapIcon 0 Purple Raindrop
-    PlayAlertSound 5 185
+    PlayAlertSound 5 145
     DisableDropSoundIfAlertSound
 
 # [SS] 20레벨 미가공 정신력 또는 스킬 젬
@@ -197,19 +197,19 @@ Show
     SetBorderColor 245 227 255 255
     PlayEffect Purple
     MinimapIcon 0 Purple Raindrop
-    PlayAlertSound 5 185
+    PlayAlertSound 5 145
     DisableDropSoundIfAlertSound
 
 # [SS] 주요 징조와 희귀 재료
 Show
     BaseType == "Omen of Light" "Omen of Chaotic Rarity" "Omen of Chaotic Effectiveness" "Omen of Chaotic Quantity" "Omen of Chaotic Monsters" "Omen of the Hunt" "Omen of Chance" "Ancient Jawbone" "Tecrod's Gaze" "Quipolatl's Thesis"
     SetFontSize 42
-    SetTextColor 0 0 0 255
-    SetBackgroundColor 255 219 112 255
-    SetBorderColor 255 244 205 255
-    PlayEffect Yellow
-    MinimapIcon 0 Yellow Hexagon
-    PlayAlertSound 3 200
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 135 14 39 255
+    SetBorderColor 255 135 122 255
+    PlayEffect Red
+    MinimapIcon 0 Red Hexagon
+    PlayAlertSound 1 165
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 일반 3홈 제작 베이스
@@ -226,7 +226,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 일반 2홈 제작 베이스
@@ -243,7 +243,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 80레벨 이상 일반 3홈 대검
@@ -260,7 +260,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 일반 3홈 끔찍한 로브
@@ -276,7 +276,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 일반 3홈 활 또는 쇠뇌
@@ -293,7 +293,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 일반 2홈 단검 또는 셉터
@@ -310,7 +310,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 기회의 오브용 일반 허리띠
@@ -325,7 +325,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 아이템 레벨 81 이상 · 일반 대검과 황금 목걸이
@@ -341,7 +341,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 아이템 레벨 82 이상 · 일반 상위 제작 베이스
@@ -357,7 +357,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 일반 무기와 방어구 · 퀄리티 25% 이상
@@ -373,7 +373,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 우선 식별 · 상위 고유 베이스
@@ -381,11 +381,11 @@ Show
     BaseType == "Aberrant Sledge" "Abyss Tablet" "Anemic Flask" "Chain Tiara" "Commander Sword" "Composite Bow" "Conqueror Plate" "Crucible Tower Shield" "Cursed Blade" "Emerald" "Gargantuan Mana Flask" "Golden Charm" "Grand Manchettes" "Incense Relic" "Lamellar Mail" "Lavish Crown" "Maji Platemail" "Ornate Gauntlets" "Ornate Ringmail" "Ring" "Ruby" "Runic Fork" "Sacred Focus" "Sapphire" "Silver Charm" "Stone Charm" "Tethering Bands" "Time-Lost Diamond" "Timeless Jewel" "Transcendent Mana Flask" "Unset Ring" "Vampiric Longsword" "Vase Relic" "Vermeil Circlet" "Winged Dagger"
     Rarity Unique
     SetFontSize 42
-    SetBackgroundColor 36 16 8 255
-    SetBorderColor 255 160 81 255
-    PlayEffect Orange
-    MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    SetBackgroundColor 46 9 17 255
+    SetBorderColor 255 104 96 255
+    PlayEffect Red
+    MinimapIcon 0 Red Triangle
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 상위 서판과 보스 입장 재료
@@ -393,24 +393,24 @@ Show
     BaseType == "Abyss Tablet" "Ritual Tablet" "An Audience with the King" "Deadly Fate" "Raven's Reflection" "Victorious Fate"
     Rarity Normal Magic Rare
     SetFontSize 42
-    SetTextColor 0 0 0 255
-    SetBackgroundColor 255 219 112 255
-    SetBorderColor 255 244 205 255
-    PlayEffect Yellow
-    MinimapIcon 0 Yellow Square
-    PlayAlertSound 3 200
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 135 14 39 255
+    SetBorderColor 255 135 122 255
+    PlayEffect Red
+    MinimapIcon 0 Red Square
+    PlayAlertSound 1 165
     DisableDropSoundIfAlertSound
 
 # [SS] 올로스와 의식의 보관실 열쇠
 Show
     BaseType == "Olroth's Reliquary Key" "Ritualistic Reliquary Key"
     SetFontSize 42
-    SetTextColor 0 0 0 255
-    SetBackgroundColor 255 219 112 255
-    SetBorderColor 255 244 205 255
-    PlayEffect Yellow
-    MinimapIcon 0 Yellow Square
-    PlayAlertSound 3 200
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 135 14 39 255
+    SetBorderColor 255 135 122 255
+    PlayEffect Red
+    MinimapIcon 0 Red Square
+    PlayAlertSound 1 165
     DisableDropSoundIfAlertSound
 
 # [SS] 보상이 붙은 새겨진 결전
@@ -418,12 +418,12 @@ Show
     BaseType == "Inscribed Ultimatum"
     Rarity Magic Rare Unique
     SetFontSize 42
-    SetTextColor 0 0 0 255
-    SetBackgroundColor 255 219 112 255
-    SetBorderColor 255 244 205 255
-    PlayEffect Yellow
-    MinimapIcon 0 Yellow Square
-    PlayAlertSound 3 200
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 135 14 39 255
+    SetBorderColor 255 135 122 255
+    PlayEffect Red
+    MinimapIcon 0 Red Square
+    PlayAlertSound 1 165
     DisableDropSoundIfAlertSound
 
 # [SS] 특수 주화와 낚싯대
@@ -435,7 +435,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 이중 타락한 장비
@@ -448,7 +448,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 특수 제작 베이스 · 일반 등급
@@ -463,7 +463,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 특수 제작 베이스 · 일반 등급
@@ -478,7 +478,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 특수 베이스 확인
@@ -490,7 +490,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 특수 베이스 확인
@@ -502,7 +502,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 일반 균열 반지
@@ -518,7 +518,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 마법 균열 반지
@@ -531,7 +531,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 일반 호신부 · 퀄리티 18% 이상
@@ -549,7 +549,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 마법 호신부 · 퀄리티 18% 이상
@@ -566,7 +566,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 기회의 오브용 일반 베이스 · 퀄리티 24% 이상
@@ -582,7 +582,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 기회의 오브용 일반 베이스 · 퀄리티 24% 이상
@@ -598,7 +598,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 기회의 오브용 일반 베이스 · 퀄리티 24% 이상
@@ -614,7 +614,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 상위 마법·희귀 베이스 · 퀄리티 27% 이상
@@ -629,7 +629,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 상위 마법·희귀 베이스 · 퀄리티 27% 이상
@@ -644,7 +644,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
@@ -661,7 +661,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
@@ -678,7 +678,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
@@ -695,7 +695,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
@@ -712,7 +712,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
@@ -729,7 +729,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 상위 마법·희귀 베이스 · 3홈 이상
@@ -745,7 +745,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 상위 마법·희귀 베이스 · 3홈 이상
@@ -761,7 +761,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
@@ -778,7 +778,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
@@ -795,7 +795,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
@@ -812,7 +812,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
@@ -829,7 +829,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
@@ -846,7 +846,7 @@ Show
     SetBorderColor 88 255 160 255
     PlayEffect Green
     MinimapIcon 0 Green Pentagon
-    PlayAlertSound 8 230
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 상위 마법·희귀 베이스 · 2홈 이상
@@ -862,7 +862,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 상위 마법·희귀 베이스 · 2홈 이상
@@ -878,7 +878,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 주요 미확인 장신구 4등급 이상
@@ -893,7 +893,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 미확인 마법 장비 5등급 이상
@@ -907,7 +907,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 고가 고유 가능성 · 식별 필요
@@ -921,7 +921,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 제련된 균열 반지 확인
@@ -936,7 +936,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 마법 양손검 또는 단검
@@ -951,7 +951,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 마법 전쟁광 활
@@ -966,7 +966,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 미확인 희귀 5등급 이상
@@ -979,7 +979,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈과 높은 퀄리티 중첩 · 3홈
@@ -995,7 +995,7 @@ Show
     SetBorderColor 186 147 255 255
     PlayEffect Purple
     MinimapIcon 0 Purple Pentagon
-    PlayAlertSound 8 150
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈과 높은 퀄리티 중첩 · 2홈
@@ -1011,7 +1011,7 @@ Show
     SetBorderColor 186 147 255 255
     PlayEffect Purple
     MinimapIcon 0 Purple Pentagon
-    PlayAlertSound 8 150
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 퀄리티 30 이상 제작 검토
@@ -1026,7 +1026,7 @@ Show
     SetBorderColor 186 147 255 255
     PlayEffect Purple
     MinimapIcon 0 Purple Pentagon
-    PlayAlertSound 8 150
+    PlayAlertSound 8 135
     DisableDropSoundIfAlertSound
 
 # [SS] 인챈트가 있는 14등급 이상 경로석
@@ -1040,7 +1040,7 @@ Show
     SetBorderColor 255 148 138 255
     PlayEffect Red
     MinimapIcon 0 Red Square
-    PlayAlertSound 7 185
+    PlayAlertSound 7 130
     DisableDropSoundIfAlertSound
 
 # [SS] 속성이 많은 타락 경로석 · 14등급 이상
@@ -1055,7 +1055,7 @@ Show
     SetBorderColor 255 148 138 255
     PlayEffect Red
     MinimapIcon 0 Red Square
-    PlayAlertSound 7 185
+    PlayAlertSound 7 130
     DisableDropSoundIfAlertSound
 
 # [SS] 16등급 이상 경로석
@@ -1068,7 +1068,7 @@ Show
     SetBorderColor 255 148 138 255
     PlayEffect Red
     MinimapIcon 0 Red Square
-    PlayAlertSound 7 185
+    PlayAlertSound 7 130
     DisableDropSoundIfAlertSound
 
 # [SS] 이중 타락 고유 장비
@@ -1080,7 +1080,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 퀄리티 21 이상 고유 장비
@@ -1092,7 +1092,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈 고유 장비 · 3홈 이상
@@ -1105,7 +1105,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 추가 홈 고유 장비 · 2홈 이상
@@ -1118,7 +1118,7 @@ Show
     SetBorderColor 255 160 81 255
     PlayEffect Orange
     MinimapIcon 0 Orange Triangle
-    PlayAlertSound 4 130
+    PlayAlertSound 4 105
     DisableDropSoundIfAlertSound
 
 # [SS] 이중 타락 젬
@@ -1131,7 +1131,7 @@ Show
     SetBorderColor 245 227 255 255
     PlayEffect Purple
     MinimapIcon 0 Purple Raindrop
-    PlayAlertSound 5 185
+    PlayAlertSound 5 145
     DisableDropSoundIfAlertSound
 
 # [S] 15등급 경로석
@@ -1144,8 +1144,6 @@ Show
     SetBorderColor 105 159 255 255
     PlayEffect Blue
     MinimapIcon 1 Blue Square
-    PlayAlertSoundPositional 7 85
-    DisableDropSoundIfAlertSound
 
 # [S] 인챈트가 있는 경로석
 Show
@@ -1157,8 +1155,6 @@ Show
     SetBorderColor 105 159 255 255
     PlayEffect Blue
     MinimapIcon 1 Blue Square
-    PlayAlertSoundPositional 7 85
-    DisableDropSoundIfAlertSound
 
 # [S] 속성이 많은 타락 경로석
 Show
@@ -1171,8 +1167,6 @@ Show
     SetBorderColor 105 159 255 255
     PlayEffect Blue
     MinimapIcon 1 Blue Square
-    PlayAlertSoundPositional 7 85
-    DisableDropSoundIfAlertSound
 
 # [S] 골드 5,000개 이상
 Show
@@ -1227,11 +1221,11 @@ Show
     StackSize >= 20
     SetFontSize 44
     SetTextColor 255 255 255 255
-    SetBackgroundColor 104 14 73 255
-    SetBorderColor 255 171 220 255
-    PlayEffect Pink
-    MinimapIcon 0 Pink Hexagon
-    PlayAlertSound 5 185
+    SetBackgroundColor 112 13 48 255
+    SetBorderColor 255 148 156 255
+    PlayEffect Red
+    MinimapIcon 0 Red Hexagon
+    PlayAlertSound 5 130
     DisableDropSoundIfAlertSound
 
 # [S] 균열·복제된 영토 파편 8개 이상
@@ -1245,7 +1239,7 @@ Show
     SetBorderColor 191 138 255 255
     PlayEffect Purple
     MinimapIcon 0 Purple Hexagon
-    PlayAlertSoundPositional 2 120
+    PlayAlertSoundPositional 2 70
     DisableDropSoundIfAlertSound
 
 # [S] 균열·복제된 영토 파편 4개 이상
@@ -1259,8 +1253,6 @@ Show
     SetBorderColor 191 138 255 255
     PlayEffect Purple
     MinimapIcon 1 Purple Hexagon
-    PlayAlertSoundPositional 2 80
-    DisableDropSoundIfAlertSound
 
 # [S] 균열·복제된 영토 파편 2개 이상
 Show
@@ -1272,8 +1264,6 @@ Show
     SetBorderColor 191 184 218 255
     PlayEffect White Temp
     MinimapIcon 2 White Hexagon
-    PlayAlertSoundPositional 2 55
-    DisableDropSoundIfAlertSound
 
 # [S] 복제된 영토 파편 낱개
 Show
@@ -1284,8 +1274,6 @@ Show
     SetBorderColor 191 184 218 255
     PlayEffect White Temp
     MinimapIcon 2 White Hexagon
-    PlayAlertSoundPositional 2 40
-    DisableDropSoundIfAlertSound
 
 # [S] 균열 파편 낱개
 Show
@@ -1310,8 +1298,6 @@ Show
     SetBorderColor 229 242 255 255
     PlayEffect White
     MinimapIcon 1 White Circle
-    PlayAlertSoundPositional 2 150
-    DisableDropSoundIfAlertSound
 
 # [S] 아이템 레벨 81 이상 · 일반 제작 베이스
 Show
@@ -1326,8 +1312,6 @@ Show
     SetBorderColor 229 242 255 255
     PlayEffect White
     MinimapIcon 1 White Circle
-    PlayAlertSoundPositional 2 150
-    DisableDropSoundIfAlertSound
 
 # [S] 아이템 레벨 82 이상 · 일반 제작 베이스
 Show
@@ -1342,8 +1326,6 @@ Show
     SetBorderColor 229 242 255 255
     PlayEffect White
     MinimapIcon 1 White Circle
-    PlayAlertSoundPositional 2 150
-    DisableDropSoundIfAlertSound
 
 # [S] 일반 장비 추가 홈 · 3홈 이상
 Show
@@ -1358,8 +1340,6 @@ Show
     SetBorderColor 229 242 255 255
     PlayEffect White
     MinimapIcon 1 White Circle
-    PlayAlertSoundPositional 2 150
-    DisableDropSoundIfAlertSound
 
 # [S] 일반 장비 추가 홈 · 2홈 이상
 Show
@@ -1374,8 +1354,6 @@ Show
     SetBorderColor 229 242 255 255
     PlayEffect White
     MinimapIcon 1 White Circle
-    PlayAlertSoundPositional 2 150
-    DisableDropSoundIfAlertSound
 
 # [S] 식별 확인 · 주요 고유 베이스
 Show
@@ -1386,8 +1364,6 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Triangle
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 식별 확인 · 주요 고유 베이스
 Show
@@ -1398,8 +1374,6 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Triangle
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 여러 고유 아이템이 있는 베이스
 Show
@@ -1410,8 +1384,6 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Triangle
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 타임로스트 주얼
 Show
@@ -1422,8 +1394,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 타락 인챈트 주얼
 Show
@@ -1436,8 +1406,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 시련 유물
 Show
@@ -1448,8 +1416,6 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Triangle
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 기회의 오브용 호신부와 가면
 Show
@@ -1463,8 +1429,6 @@ Show
     SetBorderColor 229 242 255 255
     PlayEffect White
     MinimapIcon 1 White Circle
-    PlayAlertSoundPositional 2 150
-    DisableDropSoundIfAlertSound
 
 # [S] 상위 시련 입장권
 Show
@@ -1475,8 +1439,6 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Square
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 추가 등급 · 제작 재료
 Show
@@ -1485,10 +1447,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Hexagon
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 장착 재료
 Show
@@ -1497,10 +1457,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Hexagon
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 장착 재료
 Show
@@ -1509,10 +1467,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Hexagon
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 생명의 결실
 Show
@@ -1521,10 +1477,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Hexagon
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 혈통 보조 젬
 Show
@@ -1533,10 +1487,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Raindrop
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Raindrop
 
 # [S] 추가 등급 · 제작 화폐와 재료
 Show
@@ -1546,10 +1498,8 @@ Show
     SetTextColor 167 255 245 255
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Diamond
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Diamond
 
 # [S] 추가 등급 · 액체
 Show
@@ -1558,10 +1508,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Hexagon
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 촉매
 Show
@@ -1570,10 +1518,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Hexagon
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 에센스
 Show
@@ -1582,10 +1528,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Hexagon
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 징조
 Show
@@ -1594,10 +1538,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Hexagon
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 보스 입장 재료와 서판
 Show
@@ -1606,10 +1548,8 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White
-    MinimapIcon 1 White Square
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
+    PlayEffect White Temp
+    MinimapIcon 2 White Square
 
 # [S] 주요 미확인 장신구 2등급 이상
 Show
@@ -1623,8 +1563,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 미확인 마법 장신구 3등급 이상
 Show
@@ -1638,8 +1576,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 미확인 장신구 4등급 이상
 Show
@@ -1653,8 +1589,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 상위 미확인 마법 베이스 3등급 이상
 Show
@@ -1668,8 +1602,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 상위 미확인 마법 베이스 3등급 이상
 Show
@@ -1683,8 +1615,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 미확인 마법 장비 4등급 이상
 Show
@@ -1697,8 +1627,6 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Triangle
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 육성 중 미확인 희귀 장비 4등급 이상
 Show
@@ -1711,8 +1639,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 육성 중 희귀 장신구
 Show
@@ -1724,8 +1650,6 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Triangle
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 상위 마법 장신구 · 82레벨 이상
 Show
@@ -1739,8 +1663,6 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Triangle
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 희귀 장신구 · 65레벨 이상
 Show
@@ -1777,8 +1699,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 식별된 장비 · 제작용 속성 확인
 Show
@@ -1793,8 +1713,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 식별된 장비 · 제작용 속성 확인
 Show
@@ -1809,8 +1727,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 식별된 장비 · 제작용 속성 확인
 Show
@@ -1825,8 +1741,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 식별된 장비 · 제작용 속성 확인
 Show
@@ -1841,8 +1755,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 식별된 장비 · 제작용 속성 확인
 Show
@@ -1857,8 +1769,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 식별된 장비 · 제작용 속성 확인
 Show
@@ -1873,8 +1783,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 19레벨 미가공 젬
 Show
@@ -1885,86 +1793,83 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Raindrop
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 8레벨 미가공 정신력 젬
 Show
     BaseType == "Uncut Spirit Gem"
     GemLevel = 8
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Raindrop
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Raindrop
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 정복자 재료와 에센스
 Show
     BaseType == "Sanguine Iron" "Auric Gold" "Incurable Hide" "Essence of Horror" "Essence of Hysteria"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Hexagon
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Hexagon
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 완벽한 화폐 및 세공
 Show
     BaseType == "Perfect Jeweller's Orb" "Perfect Exalted Orb" "Perfect Chaos Orb" "Perfect Regal Orb" "Perfect Orb of Augmentation" "Perfect Orb of Transmutation"
     SetFontSize 37
-    SetTextColor 167 255 245 255
-    SetBackgroundColor 5 35 43 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Diamond
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 제련 및 제작 재료
 Show
     BaseType == "Mark of Silas" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Hexagon
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Hexagon
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 균열 및 위기 조각
 Show
     BaseType == "Faded Crisis Fragment" "Ancient Crisis Fragment" "Weathered Crisis Fragment" "Kulemak's Invitation" "Simulacrum" "Breachlord Sac" "Origin Core" "Origin Cradle" "Origin Spark" "Expedition Logbook"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Square
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Square
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 주요 징조
 Show
     BaseType == "Omen of Whittling" "Omen of Sinistral Annulment" "Omen of Dextral Annulment" "Omen of Sinistral Erasure" "Omen of Dextral Erasure" "Omen of Abyssal Echoes" "Omen of Secret Compartments"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Hexagon
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Hexagon
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 심연 및 영혼 핵
 Show
     BaseType == "Ancient Collarbone" "Ancient Rib" "Amanamu's Gaze" "Ulaman's Gaze" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering" "Soul Core of Azcapa" "Opiloti's Soul Core of Assault" "Tzamoto's Soul Core of Ferocity"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Hexagon
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Hexagon
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 엑잘티드 오브 묶음
@@ -1977,7 +1882,7 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Diamond
-    PlayAlertSoundPositional 2 90
+    PlayAlertSoundPositional 2 80
     DisableDropSoundIfAlertSound
 
 # [S] 주요 화폐 묶음 · 소멸의 오브
@@ -1990,7 +1895,7 @@ Show
     SetBorderColor 90 167 255 255
     PlayEffect Blue
     MinimapIcon 1 Blue Diamond
-    PlayAlertSoundPositional 2 90
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 주요 화폐 묶음
@@ -2003,7 +1908,7 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan Temp
     MinimapIcon 1 Cyan Diamond
-    PlayAlertSoundPositional 2 90
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 육성 화폐 묶음
@@ -2029,8 +1934,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Pentagon
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 퀄리티 25 이상
 Show
@@ -2044,8 +1947,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Pentagon
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 바알 고유 확인 · HasVaalUniqueMod True
 Show
@@ -2088,8 +1989,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Pentagon
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 특출난 장비 · 2홈 이상
 Show
@@ -2103,8 +2002,6 @@ Show
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
     MinimapIcon 1 Cyan Pentagon
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
 
 # [S] 퀄리티 21 이상
 Show
@@ -2118,8 +2015,6 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White
     MinimapIcon 1 White Pentagon
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 희귀 베이스 확인
 Show
@@ -2225,18 +2120,16 @@ Show
     SetBorderColor 202 216 239 255
     PlayEffect White Temp
     MinimapIcon 1 White Square
-    PlayAlertSoundPositional 2 75
-    DisableDropSoundIfAlertSound
 
 # [S] 보관실과 보스 열쇠
 Show
     Class == "Vault Keys" "Pinnacle Keys"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Square
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Square
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 추가 확인 · 제작 화폐 · 소멸의 오브
@@ -2249,7 +2142,7 @@ Show
     SetBorderColor 90 167 255 255
     PlayEffect Blue
     MinimapIcon 1 Blue Diamond
-    PlayAlertSoundPositional 2 90
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 추가 확인 · 제작 화폐
@@ -2257,12 +2150,11 @@ Show
     BaseType == "Orb of Extraction" "Architect's Orb" "Kamasa's Orb of Sacrifice" "Vaal Cultivation Orb"
     Class == "Stackable Currency" "Incubators"
     SetFontSize 37
-    SetTextColor 167 255 245 255
-    SetBackgroundColor 5 35 43 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Diamond
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 추가 확인 · 제작 재료
@@ -2270,11 +2162,11 @@ Show
     BaseType == "Perfect Flux" "Transcendent Alloy" "Celestial Alloy" "Core Destabiliser" "Vaal Blacksmith's Infuser" "Vaal Catalysing Infuser" "Crystallised Corruption" "Preserved Cranium" "Altered Collarbone" "Albino Rhoa Feather"
     Class == "Stackable Currency" "Incubators"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Hexagon
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Hexagon
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 추가 확인 · 촉매와 액체
@@ -2282,11 +2174,11 @@ Show
     BaseType == "Refined Necrotic Catalyst" "Ancient Potent Liquid Contempt" "Potent Liquid Ferocity"
     Class == "Stackable Currency"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Hexagon
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Hexagon
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 추가 확인 · 징조
@@ -2294,11 +2186,11 @@ Show
     BaseType == "Head of the King" "Aldur's Saga"
     Class == "Omen"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Hexagon
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Hexagon
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 추가 확인 · 혈통 보조 젬
@@ -2306,11 +2198,11 @@ Show
     BaseType == "Arbiter's Ignition" "Amanamu's Tithe" "Esh's Prowess" "Breachlord's Rift" "Breachlord's Amalgam" "Garukhan's Resolve" "Greatwolf's Bane" "Hyrri's Draw" "Zerphi's Infamy" "Uhtred's Rite" "Uhtred's Constellation" "Sione's Temper" "Mórrigan's Insight" "Medved's Felling" "Lundara's Gale"
     Class == "Support Gems" "Skill Gems"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Raindrop
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Raindrop
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 추가 확인 · 룬과 영혼 핵
@@ -2318,11 +2210,11 @@ Show
     BaseType == "Perfect Mind Rune" "Perfect Stone Rune" "Perfect Rebirth Rune" "Perfect Adept Rune" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Soul Core of Jiquani" "Jiquani's Soul Core of Severing" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Malediction" "Quipolatl's Soul Core of Flow" "Atziri's Soul Core of Vitality"
     Class == "Augment"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Hexagon
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Hexagon
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [S] 추가 확인 · 장착 재료
@@ -2330,11 +2222,11 @@ Show
     BaseType == "Idol of Sirrius" "Idol of Ralakesh" "Idol of Greust" "Bat Idol" "Primate Idol" "Aldur's Legacy" "Astrid's Creativity" "Cadigan's Epiphany" "Serle's Triumph" "Uhtred's Sidereus" "Carved Tenacity" "Carved Cunning" "Carved Majesty" "Emergent Vigour" "Emergent Protection" "Emergent Possibility"
     Class == "Augment"
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Hexagon
-    PlayAlertSoundPositional 2 90
+    SetBackgroundColor 56 12 24 255
+    SetBorderColor 248 100 109 255
+    PlayEffect Red
+    MinimapIcon 1 Red Hexagon
+    PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
 
 # [A] 육성 중 무기와 보조 장비

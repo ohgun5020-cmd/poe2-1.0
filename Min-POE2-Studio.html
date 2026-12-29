@@ -53,9 +53,12 @@ input[type=checkbox]{margin:0;accent-color:var(--gold);width:16px;height:16px}
 .swatches label{display:flex;align-items:center;gap:6px;color:#d6d6e0;font-size:13px}
 input[type=color]{width:34px;height:30px;padding:3px}
 .themes{gap:8px}
-.themes button{flex:1;color:#c6c7d0;padding:8px 0;background:#14151c}
+.themes button{flex:1;color:#c6c7d0;padding:8px 0;background:#14151c;font-size:13px;white-space:nowrap}
 .themes button[aria-pressed=true]{border-color:#af905e;background:#30291f;color:#ffdea8}
-.themes i{display:inline-block;width:29px;height:10px;margin-right:8px;border-radius:2px;transform:skewX(-18deg);background:linear-gradient(90deg,#ff4095 30%,transparent 30% 35%,#ffdd6e 35% 65%,transparent 65% 70%,#5adfdd 70%)}
+.themes i{display:inline-block;width:20px;height:10px;margin-right:5px;border-radius:2px;transform:skewX(-18deg);background:linear-gradient(90deg,#ff4095 30%,transparent 30% 35%,#ffdd6e 35% 65%,transparent 65% 70%,#5adfdd 70%)}
+.themes [data-theme=red] i{background:linear-gradient(90deg,#ff2948 30%,transparent 30% 35%,#fff7ee 35% 65%,transparent 65% 70%,#a81737 70%)}
+.themes [data-theme=red][aria-pressed=true]{border-color:#eb5867;background:#41141f;color:#fff0e5}
+@media(max-width:360px){.themes{gap:4px}.themes i{width:15px;margin-right:3px}}
 .themes [data-theme=classic] i{background:linear-gradient(90deg,#be1f2d 30%,transparent 30% 35%,#c99742 35% 65%,transparent 65% 70%,#349c89 70%)}
 .good{color:#74e6c5}.bad{color:#ffad94}.warn{color:#ffcf8e}
 .tabular{font-variant-numeric:tabular-nums}
@@ -228,19 +231,21 @@ ol{margin:0;padding-left:20px}li{margin:7px 0}
  </div>
  <aside class="panel flow settings">
  <div class="spread"><h2><svg class="ico"><use href="#ico-sliders"/></svg>필터 설정</h2><button id="reset" class="compact">기본값</button></div>
- <div class="themes" role="group" aria-label="효과 스타일"><button data-theme="aurora" aria-pressed="true"><i></i>오로라</button><button data-theme="classic" aria-pressed="false"><i></i>클래식</button></div>
+ <div class="themes" role="group" aria-label="효과 스타일"><button data-theme="red" aria-pressed="true"><i></i>레드</button><button data-theme="aurora" aria-pressed="false"><i></i>오로라</button><button data-theme="classic" aria-pressed="false"><i></i>클래식</button></div>
  <label class="entry">빌드<select id="build"><option value="bow">차율라 · 얼음 화살</option><option value="summon">소환사 · 셉터와 집중구</option><option value="all">범용</option></select></label>
  <label class="entry">표시 범위<select id="mode"><option value="balanced">균형 · 추천</option><option value="show">전부 표시</option><option value="strict">집중 · 엔드게임</option></select></label>
  <label class="toggle"><input type="checkbox" id="cleanup">엔드게임 잡템 정리</label>
  <p class="note" id="scope"></p>
- <div class="row"><label>내장 경고음<select id="volume"><option value="full">등급별</option><option value="focus">절제</option><option value="off">추가음 끔</option></select></label><label>글자 크기<select id="size"><option value="0">기본</option><option value="2">크게</option><option value="-2">작게</option></select></label></div>
+ <div class="row"><label>내장 알림음<select id="volume" aria-describedby="soundNote"><option value="selective">선별 · 추천</option><option value="full">등급별</option><option value="focus">절제</option><option value="off">추가음 끔</option></select></label><label>글자 크기<select id="size"><option value="0">기본</option><option value="2">크게</option><option value="-2">작게</option></select></label></div>
+ <p class="note" id="soundNote"></p>
+ <div class="spread"><button id="seeSound" class="compact">알림음 비교</button><button id="useRed" class="compact" hidden>레드 + 선별 적용</button></div>
  <label class="entry">엑잘티드 오브 묶음 강조<select id="stack"></select></label>
  <label class="toggle"><input type="checkbox" id="orbPillars">엑잘·소멸 전용 색상과 지속광</label>
  <p class="note" id="orbNote">엑잘은 청록색, 소멸은 파란색으로 한 개부터 계속 빛나.</p>
  <div class="spread"><label class="toggle"><input type="checkbox" id="craftGlow">제작용 흰템 강조</label><button id="seeCraft" class="compact">11색 조율</button></div>
  <p class="note" id="craftNote">홈이 없어도 중요한 제작 장비를 챙겨. 별은 최상위, 오각형은 핵심 제작, 원은 제작 후보야.</p>
  <label class="toggle"><input type="checkbox" id="priorityDrops">특수 장비·상위 고유·재료 등급 보완</label>
- <p class="note">고유는 베이스로 식별 순서를 정해. 일반 장비와 같은 이름이어도 효과가 달라. 절제 모드에서는 확인 등급의 추가음을 꺼.</p>
+ <p class="note">고유는 베이스로 식별 순서를 정해. 같은 이름이어도 일반 장비와 구분해. 레드에서는 보조 재료에 작은 지도 아이콘과 흰 순간광을 써.</p>
  <label class="toggle"><input type="checkbox" id="extra">주요 재료·경로석·파편 추가 강조</label>
  <p class="note" id="extraNote"></p>
  <div class="sep"></div>
@@ -256,7 +261,8 @@ ol{margin:0;padding-left:20px}li{margin:7px 0}
 <section class="pane" id="versus" hidden>
  <div class="panel flow compareTable" id="comparePanel">
   <div class="spread"><div><h2>같은 드롭, 세 가지 표시</h2><p class="note"><span id="compareArea">지역 82</span> · 네버싱크 세미 스트릭트 기본 스타일 1.0.3b.2026.363.5 기준</p></div>
-   <select class="compact" id="comparison" aria-label="비교할 예시"><option value="loot">화폐와 장비</option><option value="craft">제작용 흰템</option><option value="tiers">놓치기 쉬운 드롭</option><option value="maps">경로석과 파편</option><option value="clutter">숨김 기준</option></select></div>
+   <select class="compact" id="comparison" aria-label="비교할 예시"><option value="loot">화폐와 장비</option><option value="sound">알림음 비교</option><option value="craft">제작용 흰템</option><option value="tiers">놓치기 쉬운 드롭</option><option value="maps">경로석과 파편</option><option value="clutter">숨김 기준</option></select></div>
+  <div class="spread" id="soundComparison" hidden><label>내 알림음 <select class="compact" id="compareVolume" aria-label="현재 필터의 알림음"></select></label><span class="note" id="compareCount" aria-live="polite"></span></div>
   <div id="styleGrid"></div>
   <p class="note">기호는 미니맵 아이콘, 숫자는 내장음 번호와 음량이야. 이름표와 광선은 규칙을 토대로 그린 예시야. 배열과 시세가 다른 버전에서는 결과가 바뀔 수 있어.</p>
  </div>
@@ -326,6 +332,7 @@ const catalog={"bases":["Aberrant Sledge","Absent Amulet","Abyss Tablet","Abyssa
 'use strict';
 const classicDefaults={mode:'balanced',build:'bow',volume:'full',stack:10,red:'#C40029',gold:'#FFD161',mint:'#46DAB4',size:0,fill:true,watch:[],boost:{}};
 const palettes={
+ red:{red:'#DF1633',gold:'#FFCD76',mint:'#4EEBDF'},
  aurora:{red:'#B50656',gold:'#FFDB70',mint:'#4EEBDF'},
  classic:{red:classicDefaults.red,gold:classicDefaults.gold,mint:classicDefaults.mint}
 };
@@ -358,7 +365,16 @@ function setCraftColor(colors,index,color){
  next[index]=color;
  return next;
 }
-const defaults={...classicDefaults,theme:'aurora',extra:true,cleanup:true,orbPillars:true,craftGlow:true,craftColors:defaultCraftColors,priorityDrops:true,...palettes.aurora};
+const auroraDefaults={...classicDefaults,theme:'aurora',extra:true,cleanup:true,orbPillars:true,craftGlow:true,craftColors:defaultCraftColors,priorityDrops:true,...palettes.aurora};
+const defaults={...auroraDefaults,theme:'red',volume:'selective',...palettes.red};
+const themeNames={red:'레드',aurora:'오로라',classic:'클래식'};
+const volumeNames={selective:'선별',full:'등급별',focus:'절제',off:'추가음 끔'};
+const soundNotes={
+ selective:'최상위와 우선 획득은 또렷하게, 일부 화폐와 주요 재료는 작은 방향음으로 알려 줘. 제작 후보와 보조 재료는 표시만 해.',
+ full:'확인 등급의 제작 후보와 보조 재료에도 추가음이 울려. 직전 MIN의 설정이야.',
+ focus:'최상위와 우선 획득만 낮은 음량으로 알려 줘. 확인 등급은 표시만 해.',
+ off:'필터의 추가음을 모두 꺼. 게임 자체의 드롭 소리는 유지돼.'
+};
 const retiredFlasks=['Lesser','Medium','Greater','Grand','Giant','Colossal','Gargantuan','Transcendent']
  .flatMap(tier=>['Life','Mana'].map(pool=>tier+' '+pool+' Flask'));
 for(const name of retiredFlasks)if(!catalog.bases.includes(name))catalog.bases.push(name);
@@ -598,12 +614,27 @@ function auroraStyle(tier,kind,c,opts){
  }else if(opts.variant==='gold'){
    light='Orange';fill='#241808';border='#E7A848';ink='#FFE1A8';shape='Cross';
  }
+ // Red is a priority cue. Preserve the category's icon and the two orb overrides.
+ if(c.theme==='red'){
+   if(top){
+     light='Red';border=c.red;fill=c.fill?'#FFF9F3':'#210710';ink=c.fill?'#B5001F':'#FFFFFF';
+   }else if(high&&opts.variant==='splinter'){
+     light='Red';border='#FF949C';fill='#700D30';ink='#FFFFFF';
+   }else if(high&&opts.variant!=='map'&&['money','key','material'].includes(kind)){
+     light='Red';border=kind==='money'?c.gold:'#FF877A';fill=c.fill?'#870E27':'#25080F';ink='#FFFFFF';
+   }else if(high&&opts.topUnique){
+     light='Red';border='#FF6860';fill='#2E0911';
+   }else if(mid&&opts.priority&&['money','material','gem','key'].includes(kind)){
+     light='Red';border='#F8646D';fill='#380C18';ink=null;
+   }
+ }
  const lines=['SetFontSize '+size];
  if(ink)lines.push('SetTextColor '+rgb(ink));
  lines.push('SetBackgroundColor '+rgb(fill,top||high||mid?255:tier==='B'?182:235));
  lines.push('SetBorderColor '+(border?rgb(border):'0 0 0 0'));
- if(beam)lines.push('PlayEffect '+light+(temporary?' Temp':''));
- const scale=top||high||opts.stack===8?0:opts.stack&&opts.stack<4?2:1;
+ const smallSupply=opts.minorSupply&&c.theme==='red';
+ if(beam)lines.push('PlayEffect '+light+(temporary||smallSupply?' Temp':''));
+ const scale=top||high||opts.stack===8?0:(opts.stack&&opts.stack<4)||smallSupply?2:1;
  if(light)lines.push('MinimapIcon '+scale+' '+light+' '+shape);
  if(tone&&c.volume!=='off'){
    const gain=c.volume==='focus'?tone[2]:tone[1];
@@ -620,7 +651,7 @@ const audioLines=lines=>lines.filter(s=>s.startsWith('PlayAlertSound')||s==='Dis
 function orbStyle(orb,tier,c,normal){
  const p=orbPalette[orb],star=tier==='SSS';
  const size=star?45:Math.min(44,({SS:43,S:orb==='Exalted Orb'?41:39,A:37}[tier])+c.size);
- const edge=p.color==='Cyan'&&c.theme==='aurora'?c.mint:p.edge;
+ const edge=p.color==='Cyan'&&(c.theme==='aurora'||c.theme==='red')?c.mint:p.edge;
  const scale=star||tier==='SS'?0:tier==='A'?2:1;
  return ['SetFontSize '+size,'SetTextColor '+rgb(p.ink),'SetBackgroundColor '+rgb(p.bg),
   'SetBorderColor '+rgb(edge),'PlayEffect '+p.color,'MinimapIcon '+scale+' '+p.color+(star?' Star':' Diamond'),
@@ -640,9 +671,31 @@ function craftStyle(tier,c,normal){
  else if(!core&&c.volume==='full')lines.push('PlayAlertSoundPositional 2 150','DisableDropSoundIfAlertSound');
  return lines;
 }
+// This profile leaves the game's ordinary drop sound alone on visual-only drops.
+function selectiveAudio(tier,kind,opts){
+ let tone;
+ if(tier==='SSS')tone=[6,235];
+ else if(tier==='SS'){
+   if(opts.variant==='map')tone=[7,130];
+   else if(opts.variant==='splinter')tone=[5,130];
+   else if(kind==='craft')tone=[8,135];
+   else if(kind==='candidate')tone=[4,105];
+   else if(kind==='gem')tone=[5,145];
+   else if(kind==='build')tone=[8,120];
+   else tone=[1,165];
+ }else if(tier==='S'){
+   if(opts.variant==='splinter'&&opts.stack>=8)tone=[2,70];
+   else if(opts.exaltStack)tone=[2,80];
+   else if(opts.priority||opts.currencyStack)tone=[3,90];
+ }
+ if(!tone)return [];
+ return [(tier==='S'?'PlayAlertSoundPositional ':'PlayAlertSound ')+tone.join(' '),'DisableDropSoundIfAlertSound'];
+}
 function generate(c=defaults){
- const aurora=c.theme==='aurora';
- const out=[aurora?'# MIN / Path of Exile 2 / Aurora / Account + PC':'# MIN / Path of Exile 2 1.0 / GFN / 2026-12-29',
+ const red=c.theme==='red',aurora=red||c.theme==='aurora';
+ const visuals=c.volume==='selective'?{...c,volume:'off'}:c;
+ const out=[red?'# MIN / Path of Exile 2 / Red / Account + PC':aurora?'# MIN / Path of Exile 2 / Aurora / Account + PC':'# MIN / Path of Exile 2 1.0 / GFN / 2026-12-29',
+ red?'# Red star: top | Red: priority | Purple: gems | Orange: inspect | White: check':
  aurora?'# Pink star: top | Yellow: valuables | Purple: gems & craft | Orange: inspect | Cyan: check':'# Standalone. Native label colours except the optional SSS treatment.',
  '# Mode '+c.mode+' | Build '+c.build+' | Sound '+c.volume+' | Exalted threshold '+c.stack,
  '# Priority is a user preference. No price feed or external sound files.',''];
@@ -653,9 +706,10 @@ function generate(c=defaults){
  if(c.priorityDrops)out.splice(3,0,'# Priority drops enabled for uncommon bases, unique candidates and secondary supplies.');
  if(c.priorityDrops||c.craftGlow)out.push(...sourceNotice.split('\n').map(l=>l?'# '+l:'#'),'');
  function add(tier,kind,title,when,opts={}){
-  const normal=(aurora?auroraStyle:classicStyle)(tier,kind,c,opts);
-  const a=c.craftGlow&&opts.whiteBase?craftStyle(tier,c,normal):
-    opts.orb?orbStyle(opts.orb,tier,c,normal):normal;
+  const normal=(aurora?auroraStyle:classicStyle)(tier,kind,visuals,opts);
+  const a=c.craftGlow&&opts.whiteBase?craftStyle(tier,visuals,normal):
+    opts.orb?orbStyle(opts.orb,tier,visuals,normal):normal;
+  if(c.volume==='selective')a.push(...selectiveAudio(tier,kind,opts));
   out.push('# ['+tier+'] '+title,(tier==='HIDE'?'Hide':'Show'),...when.concat(a).map(l=>'    '+l),'');
  }
  function put(tier,kind,title,names,extra=[],opts={}){
@@ -670,7 +724,7 @@ function generate(c=defaults){
    const batch=40;
    for(let i=0;i<rest.length;i+=batch)add(tier,kind,title,[base(rest.slice(i,i+batch).join('|')),...extra],opts);
  }
- const signal={chime:true,beam:true};
+ const signal={chime:true,beam:true,priority:true};
  function promote(b){
    const names=Object.keys(c.boost||{}).filter(n=>c.boost[n]===b).sort();
    if(names.length)put(b,'money','거래량 검토 후 승인한 화폐 승격',names.join('|'),[],b==='S'?signal:{});
@@ -713,7 +767,7 @@ function generate(c=defaults){
  }
  if(c.priorityDrops){
    // Check the unique base before a tablet or key with the same name.
-   put('SS','candidate','우선 식별 · 상위 고유 베이스',priorityBases.uniqueFirst,['Rarity Unique']);
+   put('SS','candidate','우선 식별 · 상위 고유 베이스',priorityBases.uniqueFirst,['Rarity Unique'],{topUnique:true});
    put('SS','key','상위 서판과 보스 입장 재료',"Abyss Tablet|Ritual Tablet|An Audience with the King|Deadly Fate|Raven's Reflection|Victorious Fate",['Rarity Normal Magic Rare']);
    put('SS','key','올로스와 의식의 보관실 열쇠',"Olroth's Reliquary Key|Ritualistic Reliquary Key");
    put('SS','key','보상이 붙은 새겨진 결전','Inscribed Ultimatum',['Rarity Magic Rare Unique']);
@@ -809,7 +863,7 @@ function generate(c=defaults){
    whiteBase('기회의 오브용 호신부와 가면','Silver Charm|Tribal Mask',[],'S');
    put('S','key','상위 시련 입장권','Djinn Barya|Inscribed Ultimatum',['ItemLevel >= 80'],silver);
    for(const [kind,title,classes,names] of prioritySupplies){
-     put('S',kind,'추가 등급 · '+title,names,classes?[cls(classes)]:['Rarity Normal Magic Rare'],silver);
+     put('S',kind,'추가 등급 · '+title,names,classes?[cls(classes)]:['Rarity Normal Magic Rare'],{...silver,minorSupply:true});
    }
    const unknown=['AreaLevel >= 65','Identified False'];
    put('S','candidate','주요 미확인 장신구 2등급 이상',priorityBases.jewellery,['Rarity Magic Rare',...unknown,'UnidentifiedItemTier >= 2'],notify);
@@ -835,8 +889,8 @@ function generate(c=defaults){
  put('S','key','균열 및 위기 조각',"Faded Crisis Fragment|Ancient Crisis Fragment|Weathered Crisis Fragment|Kulemak's Invitation|Simulacrum|Breachlord Sac|Origin Core|Origin Cradle|Origin Spark|Expedition Logbook",[],signal);
  put('S','material','주요 징조','Omen of Whittling|Omen of Sinistral Annulment|Omen of Dextral Annulment|Omen of Sinistral Erasure|Omen of Dextral Erasure|Omen of Abyssal Echoes|Omen of Secret Compartments',[],signal);
  put('S','material','심연 및 영혼 핵',"Ancient Collarbone|Ancient Rib|Amanamu's Gaze|Ulaman's Gaze|Concentrated Liquid Isolation|Concentrated Liquid Suffering|Soul Core of Azcapa|Opiloti's Soul Core of Assault|Tzamoto's Soul Core of Ferocity",[],signal);
- put('S','money','엑잘티드 오브 묶음','Exalted Orb',['StackSize >= '+c.stack],{beam:'temp'});
- put('S','money','주요 화폐 묶음','Chaos Orb|Orb of Annulment|Greater Exalted Orb|Greater Chaos Orb',['StackSize >= 3'],{beam:'temp'});
+ put('S','money','엑잘티드 오브 묶음','Exalted Orb',['StackSize >= '+c.stack],{beam:'temp',exaltStack:true});
+ put('S','money','주요 화폐 묶음','Chaos Orb|Orb of Annulment|Greater Exalted Orb|Greater Chaos Orb',['StackSize >= 3'],{beam:'temp',currencyStack:true});
  put('S','money','육성 화폐 묶음',"Regal Orb|Orb of Alchemy|Artificer's Orb|Vaal Orb",['StackSize >= 10']);
  add('S','craft','퀄리티 28 이상',[cls(mainGear),...otherGear,'Quality >= 28'],{size:40,beam:true,chime:true});
  add('S','craft','퀄리티 25 이상',[cls(mainGear),...otherGear,'Quality >= 25'],{size:38,beam:true,chime:true});
@@ -928,6 +982,8 @@ function safetyAudit(code, classes) {
   const craftColors=craftHeader?.[1].split(' ');
   if(craftColors&&(craftColors.length!==3||new Set(craftColors).size!==3||!craftColors.every(c=>colors.has(c))))fail('제작용 흰템의 광선 색상 오류');
   const craftBands=['SSS','SS','S'];
+  const redTheme=code.startsWith('# MIN / Path of Exile 2 / Red / Account + PC');
+  const selective=code.includes(' | Sound selective | ');
   const shapes = new Set('Circle Diamond Hexagon Square Star Triangle Cross Moon Raindrop Kite Pentagon UpsideDownHouse'.split(' '));
   const number = (s, lo, hi) => /^(0|[1-9]\d*)$/.test(s) && +s >= lo && +s <= hi;
   const blocks = [];
@@ -985,7 +1041,8 @@ function safetyAudit(code, classes) {
         const orb=bases?.size===1 && ((bases.has('Exalted Orb')&&ink==='167 255 245') ||
                                      (bases.has('Orb of Annulment')&&ink==='200 230 255'));
         const whiteBase=craftColors&&b.tag==='S'&&b.when.Rarity==='Normal'&&ink==='255 255 255';
-        if ((!orb&&!whiteBase&&!allowed[b.tag]?.includes(ink)) || v[3] && v[3]!=='255')fail(ln+'행 허용 범위를 벗어난 글자색');
+        const ruby=redTheme&&b.tag==='SSS'&&ink==='181 0 31';
+        if ((!orb&&!whiteBase&&!ruby&&!allowed[b.tag]?.includes(ink)) || v[3] && v[3]!=='255')fail(ln+'행 허용 범위를 벗어난 글자색');
       }
     } else if (k==='SetFontSize') {
       valid=number(val,1,45);
@@ -1029,7 +1086,15 @@ function safetyAudit(code, classes) {
       }
       if (r.tag==='SSS' && (!(c.BaseType instanceof Set) || st.SetFontSize!=='45' ||
             (!whiteBase&&!['Red','Pink'].includes(st.PlayEffect)&&st.PlayEffect!==orbColor) || st.MinimapIcon!=='0 '+st.PlayEffect+' Star')) fail(r.ln+'행 최상위 표시 오류');
-      if(st.SetTextColor && st.SetBackgroundColor && (whiteBase||st.PlayEffect!=='Red')){
+      if(selective){
+        const cue=st.PlayAlertSound||st.PlayAlertSoundPositional;
+        if(Boolean(cue)!==Object.hasOwn(st,'DisableDropSoundIfAlertSound')||
+           (r.tag==='SSS'&&st.PlayAlertSound!=='6 235')||
+           (r.tag==='SS'&&!['1 165','4 105','5 130','5 145','7 130','8 120','8 135'].includes(st.PlayAlertSound))||
+           (r.tag==='S'&&cue&&!['2 70','2 80','3 90'].includes(st.PlayAlertSoundPositional))||
+           (cue&&!['SSS','SS','S'].includes(r.tag)))fail(r.ln+'행 선별 알림음 오류');
+      }
+      if(st.SetTextColor && st.SetBackgroundColor && (redTheme||whiteBase||st.PlayEffect!=='Red')){
         const a=luminance(st.SetTextColor.split(' ')), b=luminance(st.SetBackgroundColor.split(' '));
         if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<4.5)fail(r.ln+'행 이름표 대비 부족');
       }
@@ -1324,8 +1389,8 @@ function validSettings(c){
  if(c?.orbPillars!==undefined&&typeof c.orbPillars!=='boolean')return false;
  if(c?.cleanup!==undefined&&typeof c.cleanup!=='boolean')return false;
  if(c?.extra!==undefined&&typeof c.extra!=='boolean')return false;
- if(c?.theme!==undefined&&!['aurora','classic'].includes(c.theme))return false;
- if(!c||!['balanced','show','strict'].includes(c.mode)||!['bow','summon','all'].includes(c.build)||!['full','focus','off'].includes(c.volume))return false;
+ if(c?.theme!==undefined&&(typeof c.theme!=='string'||!Object.hasOwn(themeNames,c.theme)))return false;
+ if(!c||!['balanced','show','strict'].includes(c.mode)||!['bow','summon','all'].includes(c.build)||typeof c.volume!=='string'||!Object.hasOwn(volumeNames,c.volume))return false;
  if(!Number.isInteger(c.stack)||c.stack<2||c.stack>10||![-2,0,2].includes(c.size)||typeof c.fill!=='boolean')return false;
  if(![c.red,c.gold,c.mint].every(x=>typeof x==='string'&&/^#[a-fA-F0-9]{6}$/.test(x)))return false;
  if(!Array.isArray(c.watch)||c.watch.length>20||!c.watch.every(x=>catalog.bases.includes(x)))return false;
@@ -1598,6 +1663,7 @@ state={orbPillars:true,craftGlow:true,priorityDrops:true,craftColors:defaultCraf
 let source='',rules=[],audit=null,scene=0,pick=0,quote=get(PXKEY),tentative={},comparison=[];
 const ctrl=['build','mode','volume','stack','size','red','gold','mint','fill','extra','cleanup','orbPillars','craftGlow','priorityDrops'];
 let craftRank=0;
+for(const option of $('volume').options)$('compareVolume').append(option.cloneNode(true));
 function initCraftControls(){
  for(const [i,rank] of craftRanks.entries()){
    const b=button('',()=>{
@@ -1677,7 +1743,10 @@ function sync(){
  $('orbNote').hidden=!state.orbPillars;
  $('craftNote').hidden=!state.craftGlow;
  $('seeCraft').disabled=!state.craftGlow;
- $('fillText').textContent=state.theme==='aurora'?'최상위·우선 품목에 강조 배경 사용':'최상위에만 강조 배경과 흰 글자';
+ $('fillText').textContent=state.theme==='aurora'||state.theme==='red'?'최상위·우선 품목에 강조 배경 사용':'최상위에만 강조 배경과 흰 글자';
+ $('soundNote').textContent=soundNotes[state.volume];
+ $('compareVolume').value=state.volume;
+ $('useRed').hidden=state.theme==='red'&&state.volume==='selective';
 }
 function activate(next){
  if(!validSettings(next))throw Error('설정 형식이 잘못됐어.');
@@ -1716,7 +1785,8 @@ function render(){
  }
  $('hideTitle').textContent='현재 숨김 기준과 이유 · '+reasons.length+'개';
  $('hideReasons').replaceChildren(...reasons.map(reason=>make('li',reason,'note')));
- const legend=aurora?[['Pink','Star','최상위'],['Yellow','Diamond','화폐'],['Purple','Raindrop','젬'],['Orange','Triangle','식별'],['Cyan','Diamond','확인']]:
+ const legend=state.theme==='red'?[['Red','Star','최상위'],['Red','Diamond','주요 화폐'],['Red','Triangle','상위 고유'],['Purple','Raindrop','젬'],['White','Hexagon','보조 재료']]:
+ aurora?[['Pink','Star','최상위'],['Yellow','Diamond','화폐'],['Purple','Raindrop','젬'],['Orange','Triangle','식별'],['Cyan','Diamond','확인']]:
  [['Red','Star','최상위'],['Yellow','Diamond','우선'],['Cyan','Diamond','확인'],['Green','Cross','퀘스트']];
  if(state.craftGlow)legend.push([state.craftColors[1],'Pentagon','핵심 제작']);
  craftGuide();
@@ -1776,6 +1846,13 @@ function draw(focusPick=false){
 // Reference observations for these specific examples, not an alternate filter.
 // NeverSink 2-SEMI-STRICT DEFAULT 1.0.3b.2026.363.5, ordinary unenchanted drops.
 function comparisonData(view){
+ if(view==='sound'){
+   const [mirror,divine,,single,stack,annul]=comparisonData('loot');
+   const [,,first,second,,,supply]=comparisonData('tiers');
+   const [,,low,high]=comparisonData('craft');
+   const [t14,t15,t16,small,large]=comparisonData('maps');
+   return [mirror,divine,single,stack,annul,supply,low,high,first,second,t14,t15,t16,small,large];
+ }
  function sample(size,fg,bg,edge,beam,icon,cue){
    const color=hex=>hex?rgb('#'+hex).split(' '):undefined;
    return {action:'Show',style:{SetFontSize:[size],SetTextColor:color(fg),SetBackgroundColor:color(bg),
@@ -1829,16 +1906,19 @@ function comparisonData(view){
 function drawComparison(){
  const grid=$('styleGrid'),view=$('comparison').value;
  $('compareArea').textContent=view==='craft'?'일반 장비 · i는 아이템 레벨':'지역 82';
- const names=['네버싱크','MIN 초안',state.theme==='aurora'?'MIN 오로라 · 현재':'MIN 클래식 · 현재'];
- const fixed=parseFilter(generate(classicDefaults));
+ const audio=view==='sound',examples=comparisonData(view),counts=[0,0,0];
+ $('soundComparison').hidden=!audio;
+ const names=['네버싱크',audio?'직전 MIN':'MIN 초안','MIN '+themeNames[state.theme||'classic']+' · 현재'];
+ const fixed=parseFilter(generate(audio?auroraDefaults:classicDefaults));
  const hdr=make('div','','sampleRow');
  hdr.append(...names.map(title=>make('div',title,'sampleHead')));grid.replaceChildren(hdr);
- for(const [a,ref,line] of comparisonData(view)){
+ for(const [a,ref,line] of examples){
    const row=make('div','','sampleRow');
    [ref,resolve(fixed,a),resolve(rules,a)].forEach((r,i)=>{
      const cell=make('div','','sampleCell'),st=r.style,hidden=r.action==='Hide';
      cell.append(make('small',names[i]));
-     const prefix=view==='craft'?'i'+a.ItemLevel+' '+(a.Sockets?a.Sockets+'홈 ':''):a.GemLevel?'Lv.'+a.GemLevel+' ':'';
+     if(!hidden&&(st.PlayAlertSound||st.PlayAlertSoundPositional))counts[i]++;
+     const prefix=view==='craft'||audio&&a.BaseType==='Gold Amulet'?'i'+a.ItemLevel+' '+(a.Sockets?a.Sockets+'홈 ':''):a.GemLevel?'Lv.'+a.GemLevel+' ':'';
      const txt=prefix+labelName(a);
      const label=make('div',txt,'sampleLabel'+(hidden?' dim':''));
      setLabel(label,a,st);
@@ -1856,7 +1936,9 @@ function drawComparison(){
    });
    grid.append(row);
  }
+ if(audio)$('compareCount').textContent='예시 '+examples.length+'개 중 추가음이 있는 경우 · 네버싱크 '+counts[0]+'개 · 직전 MIN '+counts[1]+'개 · 현재 '+counts[2]+'개';
  const notes={
+  sound:'직전 MIN은 오로라와 등급별 알림음을 썼어. 현재는 '+volumeNames[state.volume]+' 설정이야. 게임 내장음 번호와 음량을 비교한 예시라 실제 드롭 빈도와는 차이가 있어. 소리는 게임에서 확인해 줘.',
   tiers:state.priorityDrops?'이름이 같은 심연 서판도 일반은 지도용 사각형, 고유는 식별용 삼각형으로 구분해. 황금 호신부 예시는 아이템 레벨 82, 퀄리티 18%인 마법 등급이야.':'특수 장비·상위 고유·재료 등급 보완을 켜면 표시와 소리가 달라져.',
   craft:state.craftGlow?'황금 목걸이는 아이템 레벨 79부터 '+lightNames[state.craftColors[2]]+' 원, 81부터 '+lightNames[state.craftColors[1]]+' 오각형으로 바뀌어. 82 이상 3홈 전쟁광 활과 대검은 '+lightNames[state.craftColors[0]]+' 별과 최상위 알림이야.':'드롭 설정에서 제작용 흰템 강조를 켜면 중요도에 따라 기둥과 지도 기호가 달라져.',
   maps:state.priorityDrops?'추가 강조를 켜면 경로석은 14등급 순간광, 15등급부터 지속광이야. 인챈트가 있는 14등급 이상은 우선 획득으로 올라가. 파편은 1·2·4·8·20개를 구분해.':'추가 강조를 켜면 14등급은 순간광, 15등급부터 지속광으로 경로석을 구분해. 균열·복제된 영토 파편은 4·8·20개에서 강조가 달라져.',
@@ -1869,7 +1951,7 @@ function listBackups(){
  if(!historyList.length)el.append(make('p','새 버전을 저장하면 여기에 표시돼.','note'));
  for(const pack of historyList){
   const row=make('div'),left=make('div'),c=pack.config;
-  left.append(make('strong',stamp(pack.t)),make('p',(c.theme==='aurora'?'오로라':'클래식')+' · '+({bow:'활',summon:'소환사',all:'범용'})[c.build]+' · '+({balanced:'균형',show:'전부 표시',strict:'집중'})[c.mode]+' · '+c.stack+'엑 · 관심 '+c.watch.length+'개','note'));
+  left.append(make('strong',stamp(pack.t)),make('p',themeNames[c.theme||'classic']+' · '+volumeNames[c.volume]+' · '+({bow:'활',summon:'소환사',all:'범용'})[c.build]+' · '+({balanced:'균형',show:'전부 표시',strict:'집중'})[c.mode]+' · '+c.stack+'엑 · 관심 '+c.watch.length+'개','note'));
   row.append(left,button('복구',()=>{
    if(!verified(pack)){notice('백업 무결성 검사에 실패했어.');return}
    if(confirm('이 버전의 색상, 소리, 관심 품목, 시세 승격 설정으로 되돌릴까?')&&safeUpdate({theme:'classic',orbPillars:false,craftGlow:false,priorityDrops:false,craftColors:defaultCraftColors,...structuredClone(pack.config)}))notice('복구했어. 게임 반영은 계정용 코드 복사 후 저장해.')
@@ -1979,13 +2061,20 @@ $('seeHidden').onclick=()=>{
  $('stage').scrollIntoView({block:'center'});
 };
 $('comparison').onchange=()=>drawComparison();
-document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{
- const theme=b.dataset.theme,old=state.theme||'classic';
- if(theme===old)return;
- const next={...state,theme};
+$('seeSound').onclick=()=>{
+ $('comparison').value='sound';tab('versus');$('compareVolume').focus();
+ $('comparePanel').scrollIntoView({block:'start'});
+};
+$('compareVolume').onchange=()=>safeUpdate({...state,volume:$('compareVolume').value});
+function selectTheme(theme,volume=state.volume){
+ const old=state.theme||'classic';
+ if(theme===old&&volume===state.volume)return;
+ const next={...state,theme,volume};
  for(const k of ['red','gold','mint'])if(state[k].toUpperCase()===palettes[old][k])next[k]=palettes[theme][k];
  safeUpdate(next);
-});
+}
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>selectTheme(b.dataset.theme));
+$('useRed').onclick=()=>{if(backup())selectTheme('red','selective')};
 new ResizeObserver(()=>draw()).observe($('stage'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(fxRequest);else draw()});
 for(let i=2;i<=10;i++)option('stack',i,i+'개 이상');
