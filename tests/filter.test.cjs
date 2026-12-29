@@ -361,11 +361,70 @@ const release = generate(), redRules = rulesFor(defaults);
 const prevRed = generate(redDefaults), prevRedRules=rulesFor(redDefaults);
 assert.equal(createHash('sha256').update(prevRed).digest('hex'),'fae8b3bdff05ad982454873ceeb030c6b94032f754d84699cc9c4a39e2daf94d');
 assert(verified({t:1,config:redDefaults,text:prevRed}));
-assert.equal(generate({...defaults,goldSupplies:[]}),prevRed);
+const champagneConfig={...defaults};
+delete champagneConfig.quietBases;
+const champagneText=generate(champagneConfig),champagneRules=parseFilter(champagneText);
+assert.equal(createHash('sha256').update(champagneText).digest('hex'),'898602a439e56a25dffc83e4d3c56d5063c30d4241dc2200f543dfe25f7a4e07');
+assert(verified({t:1,config:champagneConfig,text:champagneText}));
+assert.equal(generate({...defaults,quietBases:false}),champagneText);
+assert.equal(generate({...champagneConfig,goldSupplies:[]}),prevRed);
+assert(!validSettings({...defaults,quietBases:'false'}));
 const conditions = rr => rr.map(r=>[r.band, r.desc, ...r.raw.filter(line=>!/^\s*(Set|Play|Minimap|Disable)/.test(line))]);
 assert.deepEqual(conditions(prevRedRules),conditions(current));
 const outsideSupplies=rr=>rr.filter(r=>!r.desc.match(/^(추가 등급|샴페인 골드) · /));
-assert.deepEqual(conditions(outsideSupplies(redRules)),conditions(outsideSupplies(prevRedRules)));
+assert.deepEqual(conditions(outsideSupplies(champagneRules)),conditions(outsideSupplies(prevRedRules)));
+// Only two exact, silent map-marker rules may differ from the previous release.
+const isMarker=r=>r.desc.startsWith('미니맵 표시 · ');
+assert.equal(redRules.filter(isMarker).length,2);
+assert.deepEqual(redRules.filter(r=>!isMarker(r)).map(r=>r.raw),champagneRules.map(r=>r.raw));
+const mapCases=[
+  ['Warbow','Bows',75],['Visceral Quiver','Quivers',61],['Primed Quiver','Quivers',51],
+  ['Ashen Staff','Staves',1],['Chiming Staff','Staves',25],['Pyrophyte Staff','Staves',16],
+  ['Voltaic Staff','Staves',2],['Omen Sceptre','Sceptres',16],['Shrine Sceptre','Sceptres',26]
+];
+for(const [n,group,DropLevel] of mapCases){
+  const caster=DropLevel<=30,level=caster?82:75;
+  const ordinary=item(n,group,{DropLevel,ItemLevel:level});
+  const icon=caster?'2 Purple Circle':'0 Blue Circle';
+  const prev=resolve(champagneRules,ordinary);
+  assert.equal(prev.action,caster?'Hide':'Show');
+  assert(!prev.style.MinimapIcon);
+  for(const mode of ['show','balanced','strict'])for(const volume of ['full','off','selective','focus']){
+    const cfg={...defaults,mode,volume},next=rulesFor(cfg);
+    for(const AreaLevel of [65,82])for(const ItemLevel of [level,level+1]){
+      const r=resolve(next,{...ordinary,AreaLevel,ItemLevel});
+      assert(isMarker(r),n);
+      assert.equal(r.action,'Show');
+      assert.equal(r.style.MinimapIcon.join(' '),icon);
+      assert.deepEqual(Object.keys(r.style).sort(),['MinimapIcon','SetBackgroundColor','SetBorderColor','SetFontSize']);
+    }
+  }
+  for(const patch of [{AreaLevel:64},{ItemLevel:level-1},{Corrupted:true},{Mirrored:true},{Rarity:'Magic'},
+                     {Rarity:'Rare'},{Rarity:'Unique'},{Class:'Quest Items'},{BaseType:n+' extra'}]){
+    const x={...ordinary,...patch};
+    assert.deepEqual(resolve(redRules,x).raw,resolve(champagneRules,x).raw,n);
+  }
+  const pinned={...defaults,watch:[n]};
+  assert(preflight(generate(pinned)).ok);
+  assert.equal(resolve(rulesFor(pinned),ordinary).band,'SS');
+  if(group!=='Quivers'){
+    for(const attributes of [{Quality:25},{Sockets:group==='Sceptres'?2:3}]){
+      const enhanced={...ordinary,...attributes};
+      assert.deepEqual(resolve(redRules,enhanced).raw,resolve(champagneRules,enhanced).raw,n);
+      assert(resolve(redRules,enhanced).style.PlayEffect);
+    }
+  }
+}
+for(const [from,to] of [
+  ['MinimapIcon 2 Purple Circle','MinimapIcon 2 Purple Circle\n    PlayEffect Purple'],
+  ['MinimapIcon 0 Blue Circle','MinimapIcon 1 Blue Circle'],
+  ['"Warbow" "Visceral Quiver" "Primed Quiver"','"Warbow" "Visceral Quiver"'],
+  ['"Chiming Staff" "Pyrophyte Staff"','"Chiming Staff" "Warbow"']
+]){
+  const changed=release.replace(from,to);
+  assert.notEqual(changed,release);
+  assert(!preflight(changed).ok,to);
+}
 const selected=new Set(defaults.goldSupplies);
 assert.equal(selected.size,17);
 for (const name of ['Greater Chaos Orb','Breachstone','Perfect Iron Rune','Omen of Sanctification','Raw Bloodstone'])

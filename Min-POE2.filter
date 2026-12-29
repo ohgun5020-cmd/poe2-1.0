@@ -2,6 +2,7 @@
 # Red star: top | Red: priority | Purple: gems | Orange: inspect | White: check
 # Mode balanced | Build bow | Sound selective | Exalted threshold 10
 # Champagne gold: 17 supplies | Yellow persistent beams | Same audio
+# Map markers: 3 bow bases at i75+ | 6 caster bases at i82+ | Area 65+ | No extra sound or beam
 # Priority drops enabled for uncommon bases, unique candidates and secondary supplies.
 # Crafting beams (SSS SS S): Red Green White
 # Persistent orb beams: Exalted Cyan | Annulment Blue
@@ -2295,6 +2296,34 @@ Show
     MinimapIcon 1 Red Hexagon
     PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
+
+# [A] 미니맵 표시 · 활·화살통 · 아이템 레벨 75 이상
+Show
+    BaseType == "Warbow" "Visceral Quiver" "Primed Quiver"
+    Class == "Bows" "Quivers"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    AreaLevel >= 65
+    ItemLevel >= 75
+    SetFontSize 42
+    SetBackgroundColor 8 28 54 255
+    SetBorderColor 113 191 255 255
+    MinimapIcon 0 Blue Circle
+
+# [A] 미니맵 표시 · 지팡이·셉터 · 아이템 레벨 82 이상
+Show
+    BaseType == "Ashen Staff" "Chiming Staff" "Pyrophyte Staff" "Voltaic Staff" "Omen Sceptre" "Shrine Sceptre"
+    Class == "Staves" "Sceptres"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    AreaLevel >= 65
+    ItemLevel >= 82
+    SetFontSize 38
+    SetBackgroundColor 33 21 48 255
+    SetBorderColor 191 148 247 255
+    MinimapIcon 2 Purple Circle
 
 # [A] 육성 중 무기와 보조 장비
 Show
