@@ -1,41 +1,230 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><link rel="icon" href="data:,"><title>MIN · POE2 필터 스튜디오</title>
 <style>
-*{box-sizing:border-box}html{background:#101213;color:#f2f0e9;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}body{margin:0}main,header{max-width:1140px;margin:auto;padding:0 24px}header,nav,.row,.spread,.actions,.swatches{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,header{justify-content:space-between}header{padding-top:25px;padding-bottom:24px}h1,h2,h3,p{margin:0}h1{font-size:20px;letter-spacing:-.7px}h1 b{font:italic 800 24px/1 Arial;letter-spacing:-1.3px;margin-right:12px;color:#ff5a52}h2{font-size:17px;letter-spacing:-.55px}h3{font-size:14px}a{color:#91dfcc;text-underline-offset:4px}small,.note{font-size:12px;color:#a7afb2}.tiny{font:600 11px/1.4 system-ui;letter-spacing:1.1px;color:#9ca9aa}.pill{font-size:12px;background:#272c2e;color:#c4cece;padding:4px 9px;border-radius:5px}button,select,input,textarea{font:inherit;background:#232729;color:#efefed;border:1px solid #3b4144;border-radius:7px;min-width:0;max-width:100%;padding:9px 12px}button,select,input[type=checkbox],input[type=color],summary{cursor:pointer}button:hover{border-color:#afbab9}button:disabled{opacity:.45;cursor:default}button{font-weight:550;white-space:nowrap}.primary{background:#f6e5c9;color:#241e16;border-color:#f6e5c9}.compact{font-size:12px;padding:6px 10px}nav{gap:22px;border-bottom:1px solid #303638;flex-wrap:nowrap;margin-bottom:20px}nav button{background:none;border:none;color:#97a1a1;padding:8px 1px 14px;border-radius:0;box-shadow:0 1px transparent}nav button.on{color:#f5e6ca;box-shadow:0 2px #f5e6ca}main{padding-bottom:45px}.pane{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(270px,1fr);gap:18px;align-items:start}.pane[hidden],[hidden]{display:none!important}.panel{background:#191d1e;border:1px solid #303638;border-radius:13px;padding:20px;min-width:0}.flush{padding:0;overflow:hidden}.inset{padding:16px 19px}.sep{height:1px;background:#323738;margin:17px 0}.flow{display:grid;gap:14px;min-width:0}.row label, .entry{display:grid;gap:5px;color:#b5bbbb;font-size:13px;flex:1;min-width:0}.entry select,.row input,.row select{width:100%;font-size:14px}select{padding-right:6px}.toggle{display:flex;align-items:center;gap:6px;font-size:13px}input[type=checkbox]{accent-color:#ffbda1;width:16px;height:16px}.swatches{justify-content:space-between}.swatches label{display:flex;align-items:center;gap:6px;color:#cfd4d3;font-size:12px}input[type=color]{width:31px;height:30px;padding:3px}.good{color:#7be6c2}.bad{color:#ffad94}.tabular{font-variant-numeric:tabular-nums}#stage{isolation:isolate;position:relative;overflow:hidden;height:clamp(348px,34vw,423px);background:#191c1c;container-type:inline-size}#floor{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.piece{padding:0;background:none;border:0;min-height:43px;position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,calc(var(--fs) * .078cqw),25px);display:grid;align-items:center;letter-spacing:-.25px}.piece span{border:2px solid var(--bd);color:var(--ink);background:var(--fill);line-height:1.35;padding:.12em .48em;box-shadow:0 2px 5px #0008}.piece[aria-pressed=true]::after{content:"";position:absolute;top:calc(50% + 1em + 4px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-top:0;border-bottom:6px solid #eee4d5}.piece:hover span{outline:1px solid #eee;outline-offset:2px}.ray{position:absolute;width:3px;height:128px;transform:translate(-50%,-100%);background:linear-gradient(transparent,var(--hot) 64%,#fff8c9);box-shadow:0 0 5px var(--hot),0 0 15px 5px var(--hot),0 0 32px 8px var(--hot);mask-image:linear-gradient(transparent 0%,black 76%);z-index:-1;pointer-events:none}.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#b9bfbf;font-size:12px}.legend span:before{display:inline-block;content:"";width:13px;height:8px;margin-right:6px;border:2px solid var(--edge);vertical-align:-1px}.details{min-height:90px;border-bottom:1px solid #313639}.details p{margin-top:5px}.headline{font-size:23px;letter-spacing:-.8px}.muted{color:#b0b8b9}#toast{position:fixed;z-index:8;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 16px;border-radius:9px;color:#12221e;background:#c0f2da;max-width:90vw;box-shadow:0 10px 35px #0006}#preview pre,textarea{color:#d7dcda;background:#101415;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;font:12px/1.65 ui-monospace,monospace;width:100%;border-radius:8px;max-height:350px;overflow:auto}textarea{height:330px;resize:vertical}summary{color:#e9decb;font-size:13px}.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.list>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #313537}.list>div:last-child{border:0}.warn{color:#ffcf8e}.results{font-size:24px;font-weight:600;color:#f7db9e;letter-spacing:-.8px}.chip{padding:4px 9px;font-size:12px;background:#253835;color:#97ead3}footer{margin-top:19px;font-size:12px;color:#93a09f;overflow-wrap:anywhere}.file{width:100%;font-size:12px}ol{margin:0;padding-left:20px}li{margin:5px 0}#marketList{max-height:345px;overflow:auto}#watchEntry{width:100%}#watchEntry select{flex:1}.number{width:70px}.nowrap{white-space:nowrap}
-@media(max-width:850px){.pane{grid-template-columns:1fr}main,header{padding-left:15px;padding-right:15px}.actions button{font-size:13px}header{padding-top:18px;padding-bottom:14px}nav{gap:20px}.piece{font-size:max(12px,calc(var(--fs) * .063cqw))}}
-@media(max-width:520px){nav{justify-content:space-between;gap:4px;display:grid;grid-template-columns:1fr 1fr}nav button{font-size:13px;padding:8px 1px}header{gap:15px}.actions{width:100%}.actions button{flex:1}.panel:not(.flush){padding:16px}.inset{padding:13px}.piece{font-size:clamp(11px,calc(var(--fs) * .095cqw),18px);letter-spacing:-.4px}.piece span{padding:.17em .28em}.legend{gap:10px}#stage{height:355px}.ray{height:104px}#dataInfo{word-break:normal}.headline{font-size:21px}input:not([type=color]),select{font-size:16px!important}h1{font-size:17px}.spread select{max-width:100%}.row{gap:9px}.piece[aria-pressed=true]::after{top:calc(50% + 1em + 2px)}}
+*{box-sizing:border-box}
+:root{--gold:#efd39b;--fg:#f4f0e9;--muted:#b5b8c3;--soft:#a2a6b4;--line:#353640;--panel:#191a21;--surface:#22242e;--bronze:#8f7652;color-scheme:dark}
+html{background:#101117;color:var(--fg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 35% -120px,#372b283d,transparent 48%),#101117}
+main,header{max-width:1248px;margin:auto;padding:0 28px}
+header,.brand,h2,nav,.row,.spread,.actions,.swatches,.identity,.toggle,.themes,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.spread,.swatches{justify-content:space-between}
+header{padding-top:22px;padding-bottom:17px}
+h1,h2,h3,p{margin:0}
+h1{font-size:20px;font-weight:650;letter-spacing:-.65px;display:flex;align-items:center;gap:13px}
+h1 b{font:500 27px/1 Georgia,'Times New Roman',serif;letter-spacing:3px;color:var(--gold);border-right:1px solid #5a5040;padding-right:11px}
+h2{font-size:17px;letter-spacing:-.55px;gap:8px}
+h3{font-size:14px}
+a,.on,.ico,summary{color:var(--gold);text-underline-offset:4px}
+.ico{height:18px;width:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;vertical-align:-4px}
+.symbols{position:absolute}
+button .ico{color:inherit;margin-right:7px}
+.compact .ico{width:15px;height:15px;vertical-align:-3px}
+.note,.tiny,footer{font-size:12px;color:var(--soft)}
+.tiny{letter-spacing:.7px;margin-top:5px}
+.pill{font:600 12px/1.5 system-ui,sans-serif;background:#242633;color:#e4d5c3;padding:3px 9px;border-radius:5px}
+button,select,input,textarea{font:inherit;background:var(--surface);color:var(--fg);border:1px solid #3e404d;border-radius:7px;min-width:0;max-width:100%;padding:9px 12px}
+button,select,input[type=checkbox],input[type=color],summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--bronze);background-color:#2a2b33}
+button:disabled{opacity:.5;cursor:default}
+button{font-weight:550;white-space:nowrap}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.actions button{padding:10px 17px}
+.primary{background:var(--gold);color:#211a10;border-color:var(--gold)}
+.primary:hover{background:#ffe3af}
+.compact{font-size:12px;padding:7px 10px}
+nav{gap:30px;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{background:none;border:none;color:#a5a8b5;padding:8px 1px 13px;border-radius:0;font-size:14px;flex-shrink:0}
+nav button:hover{background:transparent;color:#fff}
+nav button.on{box-shadow:0 2px var(--gold)}
+main{padding-bottom:38px}
+.pane{display:grid;grid-template-columns:minmax(0,2.04fr) minmax(310px,1fr);gap:20px;align-items:start}
+[hidden]{display:none!important}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:21px;min-width:0}
+.flush{padding:0;overflow:hidden}
+.inset{padding:16px 20px}
+.sep{height:1px;background:var(--line);margin:5px 0}
+.flow{display:grid;gap:14px;min-width:0}
+.settings{gap:13px}
+.settings .note{margin-top:-6px}
+.row label:not(.toggle),.entry{display:grid;gap:6px;color:#c7c7d2;font-size:13px;flex:1;min-width:0}
+.entry select,.row input,.row select:not(.compact){width:100%;font-size:14px}
+select{padding-right:6px}
+.toggle{flex-wrap:nowrap;gap:7px;font-size:13px}
+input[type=checkbox]{margin:0;accent-color:var(--gold);width:16px;height:16px}
+.swatches label{display:flex;align-items:center;gap:6px;color:#d6d6e0;font-size:13px}
+input[type=color]{width:34px;height:30px;padding:3px}
+.themes{gap:8px}
+.themes button{flex:1;color:#c6c7d0;padding:8px 0;background:#14151c}
+.themes button[aria-pressed=true]{border-color:#af905e;background:#30291f;color:#ffdea8}
+.themes i{display:inline-block;width:29px;height:10px;margin-right:8px;border-radius:2px;transform:skewX(-18deg);background:linear-gradient(90deg,#ff4095 30%,transparent 30% 35%,#ffdd6e 35% 65%,transparent 65% 70%,#5adfdd 70%)}
+.themes [data-theme=classic] i{background:linear-gradient(90deg,#be1f2d 30%,transparent 30% 35%,#c99742 35% 65%,transparent 65% 70%,#349c89 70%)}
+.good{color:#74e6c5}.bad{color:#ffad94}.warn{color:#ffcf8e}
+.tabular{font-variant-numeric:tabular-nums}
+#stage{isolation:isolate;position:relative;overflow:hidden;height:clamp(380px,35vw,480px);background:#11131b;container-type:inline-size;border-block:1px solid #48413a}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#stage #fx{z-index:-1}
+.piece{padding:0;background:none!important;border:0;min-height:42px;position:absolute;transform:translate(-50%,-50%);font-size:clamp(12px,calc(var(--fs)*.073cqw),26px);display:grid;align-items:center;letter-spacing:-.4px}
+.piece span,.sampleLabel{border:2px solid var(--bd);color:var(--ink);background:var(--fill);line-height:1.35;padding:.11em .45em;box-shadow:0 2px 7px #0009;white-space:nowrap}
+.piece[aria-pressed=true]::after{content:"";position:absolute;top:calc(50% + 1em + 5px);left:50%;height:6px;width:6px;transform:translateX(-50%) rotate(45deg);background:#fff2d6;box-shadow:0 0 6px #e9cc8e}
+.piece:hover span{outline:1px solid #eee;outline-offset:3px}
+.piece.is-hidden span{opacity:.68;text-decoration:line-through;color:#bcbcc8;border:1px dashed #757789;background:#0e101a}
+.legend{gap:14px;color:#c1c4d2;font-size:12px}
+.legend span,.sampleInfo{display:flex;align-items:center;gap:6px}
+.mapSymbol{width:16px;height:16px;flex:none;filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 38%,transparent))}
+.details{border-bottom:1px solid var(--line);min-height:90px}
+.identity{gap:15px;flex-wrap:nowrap}
+#selectedIcon{flex:none;display:grid;place-items:center;width:49px;height:49px;border:1px solid #ffffff21;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--light,#aaa) 20%,#17161a),#101015)}
+#selectedIcon svg{height:28px;width:28px}
+.details p{margin-top:5px;font-size:13px}
+.bottomBar{padding-block:13px}
+.muted{color:var(--muted)}
+#toast{position:fixed;z-index:8;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 16px;border-radius:9px;color:#211e1c;background:#f6e1b8;max-width:90vw;box-shadow:0 10px 35px #0006}
+#preview pre,textarea{color:#eae5dc;background:#101118;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;font:12px/1.65 ui-monospace,monospace;width:100%;border-radius:8px;max-height:350px;overflow:auto}
+textarea{height:440px;resize:vertical}
+summary{font-size:13px}
+details p{margin-top:8px}.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.list>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list>div:last-child{border:0}
+.results{font-size:24px;font-weight:600;color:var(--gold);letter-spacing:-.8px}
+.chip{padding:4px 9px;font-size:12px;background:#263736;color:#9ce3d1}
+footer{margin-top:19px;overflow-wrap:anywhere}
+.file{width:100%;font-size:12px;min-width:0}
+ol{margin:0;padding-left:20px}li{margin:7px 0}
+#marketList{max-height:345px;overflow:auto}
+#watchEntry{width:100%}#watchEntry select{flex:1}
+#versus{grid-template-columns:1fr}
+.compareTable h2{font-size:20px;line-height:1.8}
+#styleGrid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.sampleRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px}
+.sampleCell,.sampleHead{display:grid;align-content:center;justify-items:center;gap:9px;position:relative;overflow:hidden;min-width:0;text-align:center}
+.sampleHead{background:#22242c;font-weight:600;padding:10px 0}
+.sampleHead:last-child{color:var(--gold);background:#2e2921}
+.sampleCell{padding:28px 3px 11px;background:radial-gradient(ellipse at 50% 30%,#23242e,#13141c 90%);isolation:isolate}
+.sampleCell .shaft{height:36px;position:absolute;top:0;width:3px;background:linear-gradient(transparent,#fff);box-shadow:0 0 4px 1px var(--light),0 0 14px 4px var(--light),0 0 35px 7px var(--light);z-index:-1}
+.sampleInfo{font-size:12px;color:#c5c5d0}
+.sampleLabel{font-size:clamp(12px,calc(var(--fs)*.04vw),20px);font-weight:600;letter-spacing:-.03em;max-width:98%;white-space:normal;overflow-wrap:anywhere}
+.sampleCell small{display:none;color:var(--soft)}
+.sampleCell .dim{opacity:.65;text-decoration:line-through}
+@media(max-width:960px){
+ .pane{gap:12px;grid-template-columns:minmax(0,1fr) 300px}
+ main,header{padding-inline:16px}
+ .inset{padding:14px}.legend{gap:10px}
+ .settings{padding:15px}
+}
+@media(max-width:840px){
+ .pane{grid-template-columns:1fr}.actions button{font-size:13px;padding:9px 12px}header{padding-top:16px;padding-bottom:12px}
+ nav{gap:20px}#stage{height:clamp(350px,57vw,445px)}
+ .piece{font-size:clamp(12px,calc(var(--fs)*.067cqw),23px)}
+ .sampleInfo{font-size:11px;gap:3px}
+}
+@media(max-width:670px){
+ nav{display:flex;gap:12px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px;margin-bottom:14px}
+ nav button{font-size:13px;padding-bottom:9px}
+ header{gap:13px}.actions{width:100%}.actions button{flex:1}
+ .panel:not(.flush){padding:15px}.inset{padding:13px}
+ .piece{font-size:clamp(11px,calc(var(--fs)*.093cqw),19px);letter-spacing:-.45px}
+ .piece span{padding:.13em .3em}
+ .sampleRow{grid-template-columns:1fr;gap:0}.sampleRow+.sampleRow{border-top:4px solid var(--line)}
+ .sampleRow:first-child{display:none}.sampleCell small{display:block;position:absolute;left:8px;top:6px;font-size:11px}
+ .sampleCell{padding-block:25px 10px;gap:6px}.sampleLabel{font-size:calc(var(--fs)*.36px)}
+ .sampleInfo{font-size:12px}.identity{gap:10px}#selectedIcon{width:36px;height:36px}
+ .details h2{font-size:16px}.details p{font-size:12px}
+ #dataInfo{word-break:normal}
+ .list>div{gap:7px;flex-wrap:wrap}.row label:not(.toggle){min-width:95px}
+}
+@media(max-width:490px){
+ main,header{padding-inline:10px}
+ .brand>svg{width:36px;height:43px}
+ h1{font-size:17px;gap:8px}h1 b{font-size:22px}
+ .stagebar{gap:8px}.stagebar>.row{width:100%}.stagebar select{flex:1}
+ #stage{height:356px}
+ .piece{font-size:clamp(11px,calc(var(--fs)*.086cqw),16px)}
+ .actions{gap:6px}.actions button{padding:9px 7px}
+ .row{gap:7px}.pill{font-size:11px}
+ #toast{width:90%;text-align:center}
+}
+@media(max-width:391px){
+ nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px 8px}
+ nav button{grid-column:span 2;padding:7px 0}
+ nav button:nth-last-child(-n+2){grid-column:span 3}
+}
 </style></head><body>
-<header><div><h1><b>MIN</b>POE2 필터 스튜디오</h1><div class="tiny" style="margin-top:7px">POE2 1.0　 /　 GEFORCE NOW</div></div><div class="actions"><button id="download">.filter 저장</button><button class="primary" id="copy">계정용 코드 복사</button></div></header>
-<main><nav aria-label="필터 도구"><button data-tab="preview" class="on">드롭 미리보기</button><button data-tab="market">시세와 칸당 가치</button><button data-tab="history">검사와 백업</button><button data-tab="publish">적용 방법</button></nav>
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="ico-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="ico-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+ <symbol id="ico-replay" viewBox="0 0 24 24"><path d="M3 3v6h6M4 9a8.5 8.5 0 1 1 0 7"/></symbol>
+ <symbol id="ico-spark" viewBox="0 0 24 24"><path d="M9 4c1 7 2 8 8 9-6 1-7 2-8 9-1-7-2-8-8-9 6-1 7-2 8-9Zm9-3c.5 4 1 4.5 4 5-3 .5-3.5 1-4 5-.5-4-1-4.5-4-5 3-.5 3.5-1 4-5Z"/></symbol>
+ <symbol id="ico-sliders" viewBox="0 0 24 24"><path d="M4 7h3m6 0h7M4 17h8m6 0h2"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+</svg>
+<header>
+ <div class="brand">
+  <svg width="46" height="54" viewBox="0 0 52 60" fill="none" aria-hidden="true">
+   <path d="M26 1 49 30 26 59 3 30Z M26 10 43 30 26 50 9 30Z" stroke="#C4A375" stroke-width="1"/>
+   <path d="M26 5 30 24 44 30 30 36 26 55 22 36 8 30 22 24Z" fill="#FADA9B"/><path d="M26 19 30 30 26 41 22 30Z" fill="#694422"/>
+   <path d="M4 18 14 21M38 21 48 18M4 42 14 39M38 39 48 42" stroke="#C4A375"/>
+  </svg>
+  <div><h1><b>MIN</b>POE2 필터 스튜디오</h1><div class="tiny">내 PC · PC방 · GeForce NOW</div></div>
+ </div>
+ <div class="actions"><button id="download"><svg class="ico"><use href="#ico-save"/></svg>.filter 저장</button><button class="primary" id="copy"><svg class="ico"><use href="#ico-copy"/></svg>계정용 코드 복사</button></div>
+</header>
+<main><nav aria-label="필터 도구"><button data-tab="preview" class="on">드롭 미리보기</button><button data-tab="versus">네버싱크 비교</button><button data-tab="market">시세 조회</button><button data-tab="history">검사와 백업</button><button data-tab="publish">적용 방법</button></nav>
 <section class="pane" id="preview">
  <div class="flow">
  <article class="panel flush">
- <div class="spread inset"><h2>드롭 시뮬레이션</h2><select id="scene" class="compact" aria-label="미리보기 상황"><option value="0">활과 고유 장비</option><option value="1">화폐와 젬</option><option value="2">홈과 타락</option><option value="3">지역 전환</option></select></div>
- <div id="stage"><canvas id="floor" width="1140" height="665" aria-hidden="true"></canvas></div>
- <div class="inset details" aria-live="polite"><div class="spread"><h2 id="selected"></h2><span id="badge" class="pill"></span></div><p id="why" class="note"></p></div>
- <div class="spread inset"><div class="legend"><span style="--edge:#ff5155">최우선</span><span id="legGold">우선</span><span id="legMint">확인</span><span style="--edge:#586467">수집</span></div><span id="shown" class="note"></span></div>
+ <div class="spread inset stagebar">
+  <h2><svg class="ico"><use href="#ico-spark"/></svg>드롭 시뮬레이션</h2>
+  <div class="row">
+   <select id="scene" class="compact" aria-label="미리보기 상황"><option value="0">주요 드롭</option><option value="1">활과 고유 장비</option><option value="2">화폐와 젬</option><option value="3">홈과 타락</option><option value="4">경로석과 파편</option><option value="5">숨김 기준</option><option value="6">지역 전환</option></select>
+   <button class="compact" id="replay"><svg class="ico"><use href="#ico-replay"/></svg>다시 보기</button>
+  </div>
+ </div>
+ <div id="stage"><canvas id="floor" width="1320" height="740" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas></div>
+ <div class="inset details" aria-live="polite">
+  <div class="identity"><div id="selectedIcon" aria-hidden="true"></div><div><div class="row"><h2 id="selected"></h2><span id="badge" class="pill"></span></div><p id="why" class="note"></p></div></div>
+ </div>
+ <div class="spread inset bottomBar"><div id="legend" class="legend"></div><span id="shown" class="note"></span></div>
  </article>
- <div class="panel flow">
- <div class="spread"><h2>지역 레벨에 따른 전환</h2><select class="compact" id="area" aria-label="지역 레벨"><option>54</option><option>64</option><option>65</option><option>78</option><option>79</option><option>80</option><option selected>82</option></select></div>
- <p class="muted" id="zone"></p><p class="note">지역 레벨 선택은 미리보기용이야. 실제 필터는 지역에 들어갈 때 자동으로 전환돼. 예시 아이템의 레벨과 옵션은 고정했어.</p>
+ <div class="panel flow zone">
+ <div class="spread"><h2>지역 레벨</h2><div class="row"><label class="toggle"><input type="checkbox" id="reveal" checked>숨긴 항목 확인</label><select class="compact" id="area" aria-label="지역 레벨"><option>54</option><option>64</option><option>65</option><option>78</option><option>79</option><option>80</option><option selected>82</option></select></div></div>
+ <p class="muted" id="zone"></p><p class="note">지역 레벨은 미리보기용이야. 실제 게임은 현재 지역 레벨을 사용해. 취소선은 게임에서 숨겨질 이름표야.</p>
  <details><summary>선택한 아이템의 적용 규칙</summary><pre id="rule"></pre></details>
- <details><summary>이름표와 미니맵 읽는 법</summary><p>글자색은 게임 기본값을 유지해. 최상위의 강조 배경을 켜면 흰 글자를 써. 미니맵의 별은 최우선, 마름모는 화폐, 삼각형은 식별 후보, 오각형은 제작 베이스, 연 모양은 내 빌드 장비야.</p><p class="note">글자색과 광선은 근사치야. 내장 경고음은 번호와 음량만 표시해. 가격이나 실제 드롭 확률을 나타내지 않아.</p></details>
+ <details><summary id="hideTitle">현재 숨김 기준과 이유</summary>
+  <ul id="hideReasons"></ul>
+  <p class="note">먼저 일치한 표시 규칙이 우선해. 관심 품목에 추가하거나 표시 범위를 ‘전부 표시’로 바꾸면 다시 볼 수 있어. 수집 가치는 리그에 따라 달라져.</p>
+  <button id="seeHidden" class="compact">숨김 예시 확인</button>
+ </details>
+ <details><summary>이름표와 미니맵 읽는 법</summary><p>이름표를 누르면 적용 이유와 미니맵 기호를 확인할 수 있어. 별은 최상위, 마름모는 화폐, 물방울은 젬, 삼각형은 식별 후보, 오각형은 제작 베이스야. 광선은 계속 남거나 드롭 순간에만 나타나.</p><p class="note">색과 광선은 예시야. 반짝임과 바닥의 파동은 스튜디오 연출이고, 게임에서는 내장 효과와 소리만 사용해. 경고음은 게임에서 들을 수 있어.</p></details>
+ <label class="toggle"><input type="checkbox" id="still">미리보기 움직임 줄이기</label>
  </div>
  </div>
- <aside class="panel flow">
- <div class="spread"><h2>필터 설정</h2><button id="reset" class="compact">기본값</button></div>
+ <aside class="panel flow settings">
+ <div class="spread"><h2><svg class="ico"><use href="#ico-sliders"/></svg>필터 설정</h2><button id="reset" class="compact">기본값</button></div>
+ <div class="themes" role="group" aria-label="효과 스타일"><button data-theme="aurora" aria-pressed="true"><i></i>오로라</button><button data-theme="classic" aria-pressed="false"><i></i>클래식</button></div>
  <label class="entry">빌드<select id="build"><option value="bow">차율라 · 얼음 화살</option><option value="summon">소환사 · 셉터와 집중구</option><option value="all">범용</option></select></label>
  <label class="entry">표시 범위<select id="mode"><option value="balanced">균형 · 추천</option><option value="show">전부 표시</option><option value="strict">집중 · 엔드게임</option></select></label>
+ <label class="toggle"><input type="checkbox" id="cleanup">엔드게임 잡템 정리</label>
  <p class="note" id="scope"></p>
- <div class="row"><label>경고음<select id="volume"><option value="full">강하게</option><option value="focus">절제</option><option value="off">추가음 끔</option></select></label><label>글자 크기<select id="size"><option value="0">기본</option><option value="2">크게</option><option value="-2">작게</option></select></label></div>
+ <div class="row"><label>내장 경고음<select id="volume"><option value="full">등급별</option><option value="focus">절제</option><option value="off">추가음 끔</option></select></label><label>글자 크기<select id="size"><option value="0">기본</option><option value="2">크게</option><option value="-2">작게</option></select></label></div>
  <label class="entry">엑잘티드 오브 묶음 강조<select id="stack"></select></label>
- <h3>강조색</h3><div class="swatches"><label><input type="color" id="red">SSS 배경</label><label><input type="color" id="gold">우선 테두리</label><label><input type="color" id="mint">확인 테두리</label></div>
- <label class="toggle"><input type="checkbox" id="fill">최상위에만 강조 배경과 흰 글자</label>
+ <label class="toggle"><input type="checkbox" id="extra">주요 재료·경로석·파편 추가 강조</label>
+ <p class="note" id="extraNote"></p>
+ <div class="sep"></div>
+ <h3>강조색</h3><div class="swatches"><label><input type="color" id="red">최상위</label><label><input type="color" id="gold">우선</label><label><input type="color" id="mint">확인</label></div>
+ <label class="toggle"><input type="checkbox" id="fill"><span id="fillText">최상위·우선 품목에 강조 배경 사용</span></label>
  <details open><summary>직접 챙길 품목</summary>
  <p class="note" style="margin:8px 0">선택한 베이스는 SS 이상으로 표시해. 퀘스트는 전용 표시를 유지해. 최대 20개까지 추가할 수 있어.</p>
  <div class="row" id="watchEntry"><select id="watch" aria-label="관심 품목"></select><button class="compact" id="pin">추가</button></div><div class="group" id="pins" style="margin-top:10px"></div>
  </details>
  <div class="note" id="stats"></div>
  </aside>
+</section>
+<section class="pane" id="versus" hidden>
+ <div class="panel flow compareTable" id="comparePanel">
+  <div class="spread"><div><h2>같은 드롭, 세 가지 표시</h2><p class="note">지역 82 · 네버싱크 세미 스트릭트 기본 스타일 1.0.3b.2026.363.5 기준</p></div>
+   <select class="compact" id="comparison" aria-label="비교할 예시"><option value="loot">화폐와 장비</option><option value="maps">경로석과 파편</option><option value="clutter">숨김 기준</option></select></div>
+  <div id="styleGrid"></div>
+  <p class="note">기호는 미니맵 아이콘, 숫자는 내장음 번호와 음량이야. 이름표와 광선은 규칙을 토대로 그린 예시야. 배열과 시세가 다른 버전에서는 결과가 바뀔 수 있어.</p>
+ </div>
+ <div class="panel flow"><h2>내 필터에서 달라진 점</h2><p id="difference"></p><div class="row"><button data-go="preview">드롭 설정으로</button><button data-go="publish">적용 방법 보기</button></div></div>
 </section>
 <section class="pane" id="market" hidden>
  <div class="panel flow">
@@ -46,7 +235,7 @@
  <div id="marketList" class="list"></div>
  <div class="spread"><button id="applyPrice" disabled>승격안 적용</button><span id="boostCount" class="good"></span></div>
  <p class="note">단가 기준 20신성 이상은 SSS, 3신성 이상은 SS, 0.5신성 이상은 S로 제안해. 시세가 내려가거나 누락돼도 기존 등급을 자동으로 내리지 않아. 기본값 복원과 과거 백업 복구 시에는 해당 설정으로 돌아가.</p>
- <details><summary>조회가 안 될 때 공식 JSON 가져오기</summary>
+ <details id="manualQuote"><summary>조회가 안 될 때 공식 JSON 가져오기</summary>
  <p><a id="sourceLink" target="_blank" rel="noopener">GGG 원본 열기 ↗</a>에서 JSON을 저장하고 아래에서 불러와.</p>
  <input type="file" id="loadPrice" class="file" accept=".json,application/json"><p class="note">24시간을 넘긴 집계, 다른 리그, 5개 미만 거래량은 반영하지 않아. 거래량은 거래된 수량이야. 신성·카오스 환율이 누락되면 전체 갱신을 중단해.</p></details>
  </div>
@@ -79,9 +268,18 @@
 <section class="pane" id="publish" hidden>
  <article class="panel flow"><div class="spread"><h2>계정 등록용 필터</h2><span id="codeLen" class="note"></span></div><textarea aria-label="완성된 필터 본문" id="code" readonly spellcheck="false"></textarea><p class="note">복사가 차단되면 본문을 클릭해서 전체 선택 후 ⌘C 또는 Ctrl+C로 복사해.</p></article>
  <aside class="panel flow">
- <h2>지포스 나우 적용</h2>
- <ol><li>상단의 <b>계정용 코드 복사</b>를 눌러.</li><li>게임과 같은 계정으로 <a href="https://poe.kakaogames.com/" target="_blank" rel="noopener">카카오</a> 또는 <a href="https://pathofexile2.com/my-account/item-filters/create" target="_blank" rel="noopener">글로벌</a>에 로그인해.</li><li>내 계정 → 아이템 필터 → 새 필터 생성에서 POE2를 골라.</li><li>이름은 MIN-POE2로 지정하고 코드 전체를 붙여넣어 검증 후 저장해.</li><li>게임을 다시 실행한 뒤 설정 → 게임 → 아이템 필터에서 MIN-POE2를 선택해.</li></ol>
- <p class="note">옵션 변경 후에는 다시 복사해서 계정 필터 본문을 교체해. 네버싱크 팔로우와 별개로 동작해.</p>
+ <h2>한 계정으로 집과 PC방에서 사용</h2>
+ <ol>
+  <li><b>계정용 코드 복사</b>를 눌러.</li>
+  <li>평소 게임에 쓰는 <a href="https://poe.kakaogames.com/" target="_blank" rel="noopener">카카오</a> 또는 <a href="https://www.pathofexile.com/" target="_blank" rel="noopener">글로벌</a> 계정으로 공식 홈페이지에 로그인해.</li>
+  <li>내 계정의 아이템 필터에서 POE2용 일반 필터를 만들고 이름은 <b>MIN-POE2</b>로 정해. 이미 있다면 해당 필터를 편집해.</li>
+  <li>본문 전체를 붙여넣고 검증한 뒤 저장해. 개인용으로 비공개 상태여도 돼.</li>
+  <li>집·PC방·GeForce NOW에서 같은 계정으로 게임을 시작하고 설정의 아이템 필터에서 <b>MIN-POE2</b>를 선택해. 목록이 갱신되지 않으면 게임을 다시 시작해.</li>
+ </ol>
+ <p class="note">필터 내용이 바뀔 때만 계정에 다시 저장해. 기기별 선택과 게임 음량은 따로 확인해. 게임 내장음만 사용해서 PC방에 파일을 설치할 필요가 없어.</p>
+ <details><summary>내 PC에만 파일로 적용하기</summary>
+ <p>Windows에서 .filter 저장을 누르고 게임 설정의 필터 폴더 열기로 들어가 파일을 넣은 뒤 목록에서 불러와. 로컬 파일은 다른 PC로 동기화되지 않아.</p>
+ <p class="note">다른 컴퓨터에서 스튜디오 설정을 편집하려면 ‘검사와 백업’에서 백업 파일을 저장하고 옮겨. 공용 PC에서는 로그아웃하고 개인 파일을 남기지 마.</p></details>
  <details><summary>기준과 출처</summary><p class="note">2026.12.29 · 정복자 일반 거래 리그 · POE2 1.0 계열. 알림 등급은 MIN 설정이야. 네버싱크의 구간 분리와 후보 분류 방식을 참고했어. 거래소 시세가 필터 자체에서 갱신되지는 않아.</p><p><a href="https://poe.kakaogames.com/item-filter/about" target="_blank" rel="noopener">공식 필터 문법</a> · <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2" target="_blank" rel="noopener">NeverSink POE2</a> · <a href="https://poe2db.tw/kr/" target="_blank" rel="noopener">POE2DB</a> · <a href="https://metabot.gg/en/path-of-exile-2/base-items/warmonger-bow" target="_blank" rel="noopener">장비 크기</a> · <a href="https://www.pathofexile.com/developer/docs/reference" target="_blank" rel="noopener">GGG 거래소</a></p></details>
  </aside>
 </section>
@@ -90,7 +288,15 @@
 <script>
 const catalog={"bases":["Aberrant Sledge","Absent Amulet","Abyss Tablet","Abyssal Cuirass","Abyssal Signet","Acrid Wand","Adaptive Alloy","Adaptive Catalyst","Adept Rune","Adherent Cuffs","Adorned Coat","Adorned Gloves","Aegis Buckler","Aegis Quarterstaff","Aeonic Quarterstaff","Aged Cuffs","Ahn's Citadel","Ailith's Chimes","Akoyan Club","Akoyan Spear","Albino Rhoa Feather","Alchemy Shard","Aldur's Legacy","Aldur's Saga","Alpha Talisman","Altar Robe","Altered Collarbone","Amanamu's Gaze","Amanamu's Tithe","Amber Amulet","Amethyst Charm","Amethyst Ring","Amphora Relic","Amphora Trap","An Audience with the King","Ancestral Mail","Ancestral Sword","Ancestral Tiara","Anchorite Garb","Ancient Buckler","Ancient Collarbone","Ancient Concentrated Liquid Fear","Ancient Concentrated Liquid Isolation","Ancient Concentrated Liquid Suffering","Ancient Crisis Fragment","Ancient Cuffs","Ancient Diluted Liquid Greed","Ancient Diluted Liquid Guilt","Ancient Diluted Liquid Ire","Ancient Gauntlets","Ancient Infuser","Ancient Jawbone","Ancient Leggings","Ancient Liquid Despair","Ancient Liquid Disgust","Ancient Liquid Envy","Ancient Liquid Paranoia","Ancient Mail","Ancient Potent Liquid Contempt","Ancient Potent Liquid Ferocity","Ancient Potent Liquid Melancholy","Ancient Rib","Ancient Rune of Animosity","Ancient Rune of Blades","Ancient Rune of Control","Ancient Rune of Decay","Ancient Rune of Detonation","Ancient Rune of Discovery","Ancient Rune of Dueling","Ancient Rune of Extraction","Ancient Rune of Mechanism","Ancient Rune of Prowess","Ancient Rune of Retaliation","Ancient Rune of Shattering","Ancient Rune of Splinters","Ancient Rune of Witchcraft","Ancient Rune of the Horde","Ancient Rune of the Titan","Ancient Visor","Anemic Flask","Anima Quarterstaff","Animus Exchange","Animus Splinters","Antidote Charm","Antler Focus","Anvil Maul","Apostle Leggings","Arakaali's Lust","Arbiter's Ignition","Arbiter's Reach","Arcane Raiment","Arcanist's Etcher","Arced Blade","Architect's Orb","Archon Crown","Arjun's Medal","Armourer's Scrap","Array Buckler","Arsonist's Trap","Artificer's Orb","Artificer's Shard","Artillery Bow","Ashbark Talisman","Ashen Staff","Assassin Garb","Astrid's Creativity","Atalui's Bloodletting","Atmohua's Soul Core of Retreat","Attuned Focus","Attuned Wand","Atziri's Allure","Atziri's Call","Atziri's Communion","Atziri's Impatience","Atziri's Soul Core of Alacrity","Atziri's Soul Core of Devotion","Atziri's Soul Core of Inoculation","Atziri's Soul Core of Vitality","Aureate Targe","Auric Gold","Austere Garb","Azure Amulet","Balanced Longsword","Banded Wombgift","Barbed Bracers","Barbed Spear","Baroque Targe","Barricade Tower Shield","Barrier Quarterstaff","Bastard Sword","Bat Idol","Beaded Circlet","Bear Idol","Belted Coat","Betrayal of Aldur","Bhatair's Vengeance","Biostatic Ring","Bitter Dead","Blacksmith's Whetstone","Blacksteel Crest Shield","Blacksteel Gauntlets","Blacksteel Sabatons","Blacksteel Tower Shield","Bladed Shoes","Blazing Flux","Blazon Crest Shield","Bloodbound Essence","Bloodletting Dagger","Bloodstone Amulet","Bloodvial of Eldra","Bloodvial of Komaki","Bloodvial of Rithva","Bloodvial of Sevira","Blunt Quiver","Boar Idol","Body Rune","Bold Sabatons","Bolstered Mitts","Bolting Quarterstaff","Bone Raiment","Bone Wand","Bound Cuffs","Bound Sandals","Braced Sabatons","Braced Tower Shield","Breach Ring","Breach Splinter","Breach Tablet","Breachlord Sac","Breachlord's Amalgam","Breachlord's Rift","Breachstone","Breath of Aldur","Brigand Mask","Brimmed Helm","Broadhead Quiver","Bronze Greaves","Bronze Key","Buckled Wraps","Bulwark Greaves","Burnished Gauntlets","Cadigan's Epiphany","Call of the Shadows","Carapace Catalyst","Carved Cunning","Carved Majesty","Carved Mischief","Carved Tenacity","Cat Idol","Cavalry Boots","Cavalry Bow","Celestial Alloy","Chain Mail","Chain Tiara","Champion Cuirass","Champion Helm","Chance Shard","Changeling Talisman","Chaos Orb","Charged Dirk","Charging Rune","Charmed Shoes","Chayula's Catalyst","Chieftain Bow","Chieftain Cuirass","Chilling Flux","Chiming Staff","Cholotl's Soul Core of War","Chronal Sceptre","Cinched Boots","Cinquedea","Cirel's Cultivation","Citaqualotl's Soul Core of Foulness","Citaqualotl's Thesis","Clasped Sceptre","Cleric Vestments","Cloaked Mail","Clockwork Trap","Closed Helm","Coffer Relic","Commander Gauntlets","Commander Sword","Composite Bow","Concentrated Liquid Fear","Concentrated Liquid Isolation","Concentrated Liquid Suffering","Concussive Runes","Condemned Talisman","Conductive Runes","Conjurer Mantle","Conqueror Plate","Conscripted Instrument","Construct Hammer","Core Destabiliser","Corona Amulet","Corsair Cap","Corsair Coat","Corvus Mantle","Countess Seske's Rune of Archery","Courtesan Mannan's Rune of Cruelty","Covered Sabatons","Covert Hood","Covetous Blade","Cowardly Fate","Cowled Helm","Crackling Flux","Craiceann's Rune of Recovery","Craiceann's Rune of Warding","Crescent Dagger","Crescent Quarterstaff","Crescent Targe","Crimson Amulet","Crimson Iron","Crone Knife","Crown Mace","Crucible Tower Shield","Crude Bow","Crumbling Maul","Cryptic Crown","Cryptic Helm","Cryptic Key","Cryptic Leggings","Crystal Focus","Crystallised Corruption","Cultist Crown","Cultist Gauntlets","Cultist Greathammer","Cursed Blade","Cyclonic Alloy","Daggerfoot Shoes","Daresso's Passion","Dark Blade","Darktongue's Reproach","Dastard Armour","Deadly Fate","Death Mail","Death Mantle","Death Mask","Decorated Helm","Defiant Tower Shield","Deified Crest Shield","Delirium Tablet","Desert Buckler","Desert Cap","Desert Rune","Desolate Crossbow","Destroyer Mitts","Detailed Mitts","Detonate Living","Dialla's Desire","Diamond","Diluted Liquid Greed","Diluted Liquid Guilt","Diluted Liquid Ire","Distorted Amulet","Divine Crown","Divine Orb","Djinn Barya","Doedre's Undoing","Dominus' Grasp","Double Belt","Doubled Gauntlets","Dousing Charm","Dragonscale Boots","Drakeskin Boots","Dread Longsword","Dreamer's Knell","Dreaming Quarterstaff","Druidic Crown","Druidic Focus","Druidic Staff","Dualstring Bow","Dueling Wand","Dusk Amulet","Dusk Ring","Dyad Crossbow","Edged Buckler","Effigial Tower Shield","Einhar's Beastrite","Elaborate Sandals","Elegant Crossbow","Elegant Wraps","Elementalist Robe","Elite Greathelm","Emblem Crest Shield","Embossed Boots","Embroidered Boots","Embroidered Gloves","Emerald","Emerald Ring","Emergent Instinct","Emergent Possibility","Emergent Protection","Emergent Vigour","Empyreal Crest Shield","Engraved Bracers","Engraved Crossbow","Engraved Focus","Enlightened Robe","Enriched Bloodstone Amulet","Enriched Crimson Amulet","Eonyr's Thunder","Esh's Catalyst","Esh's Prowess","Esh's Radiance","Esoteric Crossbow","Essence of Abrasion","Essence of Alacrity","Essence of Battle","Essence of Command","Essence of Delirium","Essence of Electricity","Essence of Enhancement","Essence of Flames","Essence of Grounding","Essence of Haste","Essence of Horror","Essence of Hysteria","Essence of Ice","Essence of Insanity","Essence of Insulation","Essence of Opulence","Essence of Ruin","Essence of Seeking","Essence of Sorcery","Essence of Thawing","Essence of the Abyss","Essence of the Body","Essence of the Breach","Essence of the Infinite","Essence of the Mind","Essence of the Sanguar","Estazunti's Soul Core of Convalescence","Eternal Gold","Eternal March","Exalted Orb","Exceptional Verisium","Execratus Hammer","Expansive Alloy","Expedition Logbook","Expedition Tablet","Explorer Armour","Explosive Transmutation","Exquisite Vest","Extravagant Crossbow","Face Mask","Faded Crisis Fragment","Faithful Leggings","Falconer's Jacket","Familial Talisman","Fanatic Bow","Fanatic Greathammer","Fang Talisman","Faridun Mask","Farrul's Rune of Grace","Farrul's Rune of the Chase","Farrul's Rune of the Hunt","Feathered Raiment","Feathered Robe","Feathered Sandals","Feathered Tiara","Featherweight Boots","Felled Greatclub","Felt Cap","Fenumus' Rune of Agony","Fenumus' Rune of Draining","Fenumus' Rune of Spinning","Fierce Greathelm","Fine Belt","Fine Bracers","Fire Quiver","Firm Bracers","Fist of Kalguur","Flamberge","Flanged Mace","Flared Boots","Flax Sandals","Flesh Catalyst","Flexed Crossbow","Flexile Sabatons","Flowing Raiment","Flying Spear","Forge Maul","Forked Spear","Forking Belt","Fortified Hammer","Fortress Sabatons","Fortress Tower Shield","Fox Idol","Fracturing Orb","Fragments of the Past","Frayed Shoes","Freebooter Cap","Frigid Wand","Frostflame Nova","Full Plate","Fungal Talisman","Fur Plate","Furtive Wraps","Gallant Helm","Galvanic Wand","Gargantuan Life Flask","Gargantuan Mana Flask","Garment","Garukhan's Resolve","Gauze Wraps","Gelid Staff","Gemcutter's Prism","Gemini Bow","Gemini Crossbow","Giant Maul","Gilded Vestments","Gilt Leggings","Glacial Fortress","Glacial Rune","Gladiator Armour","Gladiatorial Helm","Glass Shank","Glassblower's Bauble","Gleaming Cuffs","Gloam Amulet","Gloam Ring","Glorious Plate","Gnawed Collarbone","Gnawed Jawbone","Gnawed Rib","Gold","Gold Amulet","Gold Circlet","Gold Key","Gold Ring","Goldcast Cuffs","Golden Charm","Golden Targe","Goliath Greathelm","Gothic Quarterstaff","Gothic Sword","Graceful Quarterstaff","Grand Bracers","Grand Cuisses","Grand Manchettes","Grand Regalia","Grand Spear","Grand Targe","Grand Visage","Grasping Mail","Grasping Ring","Greatbow","Greater Adept Rune","Greater Body Rune","Greater Chaos Orb","Greater Charging Rune","Greater Desert Rune","Greater Essence of Abrasion","Greater Essence of Alacrity","Greater Essence of Battle","Greater Essence of Command","Greater Essence of Electricity","Greater Essence of Enhancement","Greater Essence of Flames","Greater Essence of Grounding","Greater Essence of Haste","Greater Essence of Ice","Greater Essence of Insulation","Greater Essence of Opulence","Greater Essence of Ruin","Greater Essence of Seeking","Greater Essence of Sorcery","Greater Essence of Thawing","Greater Essence of the Body","Greater Essence of the Infinite","Greater Essence of the Mind","Greater Exalted Orb","Greater Glacial Rune","Greater Inspiration Rune","Greater Iron Rune","Greater Jeweller's Orb","Greater Mind Rune","Greater Orb of Augmentation","Greater Orb of Transmutation","Greater Rebirth Rune","Greater Regal Orb","Greater Resolve Rune","Greater Robust Rune","Greater Rune of Alacrity","Greater Rune of Leadership","Greater Rune of Nobility","Greater Rune of Tithing","Greater Stone Rune","Greater Storm Rune","Greater Ward Rune","Greatsword","Greatwolf's Bane","Grim Gloves","Grim Pillars","Grinning Mask","Grounding Charm","Guarded Helm","Guardian Bow","Guardian Greathelm","Guardian Spear","Guatelitzi's Ablation","Guatelitzi's Soul Core of Endurance","Guatelitzi's Thesis","Gutspike Buckler","Hardened Bracers","Hardleather Coat","Hardwood Spear","Hardwood Targe","Havoc Raiment","Hawk Idol","Hayoxi's Fulmination","Hayoxi's Soul Core of Heatproofing","Head of the King","Healing Runes","Heartwood Shortbow","Heavy Belt","Heavy Bow","Heavy Crown","Heavy Trap","Hedgewitch Assandra's Rune of Wisdom","Helbrym's Hide","Helix Spear","Her Declaration","Heraldric Tower Shield","Hermit Garb","Heroic Armour","Hewn Mask","Hexed Blade","Hexer's Robe","Hinekora's Lock","Hollow Shell","Holy Longsword","Honed Dagger","Hooded Mask","Hook Trap","Horned Crown","Hungering Longsword","Hunter Hood","Hunting Shoes","Hunting Spear","Hyrri's Draw","Idol of Alira","Idol of Eeshta","Idol of Egrin","Idol of Eramir","Idol of Estazunti","Idol of Greust","Idol of Grold","Idol of Kraityn","Idol of Maxarius","Idol of Oak","Idol of Ralakesh","Idol of Silk","Idol of Sirrius","Idol of Thruldana","Idol of Yeena","Idol of the Martyr","Idol of the Pharisee","Idol of the Sycophant","Imperial Greathelm","Imperial Sword","Incense Relic","Incurable Hide","Infernal Crossbow","Innocence's Ambition","Inscribed Ultimatum","Inspiration Rune","Intricate Crest Shield","Intricate Crossbow","Intricate Gloves","Invoking Belt","Ire of Aldur","Iron Buckler","Iron Crown","Iron Cuirass","Iron Greaves","Iron Ring","Iron Rune","Ironclad Vestments","Ironhead Spear","Ironwood Greathammer","Ironwood Shortbow","Irradiated Tablet","Ixchel's Torment","Jade Amulet","Jade Talisman","Jade Tiara","Jaw Trap","Jewelled Gloves","Jingling Crest Shield","Jiquani's Soul Core of Abundance","Jiquani's Soul Core of Automation","Jiquani's Soul Core of Malediction","Jiquani's Soul Core of Munitions","Jiquani's Soul Core of Quaking","Jiquani's Soul Core of Radiance","Jiquani's Soul Core of Rallying","Jiquani's Soul Core of Rippling","Jiquani's Soul Core of Severing","Jiquani's Soul Core of Snares","Jiquani's Soul Core of Squalls","Jiquani's Soul Core of Targeting","Jiquani's Soul Core of Thundering","Jiquani's Thesis","Kalguuran Cuffs","Kalguuran Forgehammer","Kalguuran Shortsword","Kalisa's Crescendo","Kamasa's Orb of Sacrifice","Kamasan Tiara","Kaom's Madness","Katla's Gloom","Keth Raiment","Khanda","Khatal's Rejuvenation","Kinetic Ring","Knight Armour","Knightly Mitts","Kolr's Hunt","Kopec's Orb of Sacrifice","Kulemak's Dominion","Kulemak's Invitation","Kurgal's Gaze","Kurgal's Leash","Lace Hood","Laced Boots","Lady Hestra's Rune of Winter","Lamellar Mail","Lament Amulet","Laminate Buckler","Lapis Amulet","Lattice Sandals","Lavish Crown","Lavish Wombgift","Layered Gauntlets","Lazuli Ring","Lead Trap","Leaden Greathammer","Leather Buckler","Leather Vest","Leatherbound Hood","Leatherplate Boots","Lesser Adept Rune","Lesser Body Rune","Lesser Charging Rune","Lesser Desert Rune","Lesser Essence of Abrasion","Lesser Essence of Alacrity","Lesser Essence of Battle","Lesser Essence of Command","Lesser Essence of Electricity","Lesser Essence of Enhancement","Lesser Essence of Flames","Lesser Essence of Grounding","Lesser Essence of Haste","Lesser Essence of Ice","Lesser Essence of Insulation","Lesser Essence of Opulence","Lesser Essence of Ruin","Lesser Essence of Seeking","Lesser Essence of Sorcery","Lesser Essence of Thawing","Lesser Essence of the Body","Lesser Essence of the Infinite","Lesser Essence of the Mind","Lesser Glacial Rune","Lesser Inspiration Rune","Lesser Iron Rune","Lesser Jeweller's Orb","Lesser Mind Rune","Lesser Rebirth Rune","Lesser Resolve Rune","Lesser Robust Rune","Lesser Stone Rune","Lesser Storm Rune","Lesser Ward Rune","Lethal Trap","Leyline Focus","Leylines","Linen Belt","Linen Wraps","Liquid Despair","Liquid Disgust","Liquid Envy","Liquid Paranoia","Liquid Verisium","Lithe Blade","Lizardscale Boots","Loaded Belt","Long Belt","Long Quarterstaff","Lumbering Talisman","Lumen Mace","Lunar Amulet","Lunar Quarterstaff","Lundara's Gale","Luxurious Slippers","Machete","Magus Tiara","Mail Belt","Mail Breaker","Mail Sabatons","Mail Vestments","Maji Platemail","Maji Talisman","Makeshift Crossbow","Mammoth Targe","Marabout Garb","Maraketh Cuirass","Marauding Mace","Marching Mace","Mark of Silas","Martyr Crown","Masked Greathelm","Massive Greathammer","Massive Mitts","Masterwork Rune","Masterwork Trap","Mechanised Trap","Medallion Trap","Medved's Crest of the Circle","Medved's Felling","Medved's Saga","Medved's Tending","Meginord's Pride","Messer","Midnight Dirk","Mind Rune","Mirror of Kalandra","Mnemonic Ring","Molten Hammer","Molten Shortsword","Monastic Garb","Monument Greaves","Morgana's Tempest","Morning Star","Mortuary Sword","Mosaic Targe","Moulded Mitts","Mystic Alloy","Mórrigan's Insight","Necrotic Catalyst","Nettle Talisman","Neural Catalyst","Ngamahu's Fire","Noble Circlet","Noble Sabatons","Oak Greathammer","Obliterator Bow","Oisín's Oath","Olroth's Conviction","Olroth's Crest of the Sun","Olroth's Hubris","Olroth's Reliquary Key","Olroth's Saga","Omen Crest Shield","Omen Sceptre","Omen of Abyssal Echoes","Omen of Amelioration","Omen of Answered Prayers","Omen of Bartering","Omen of Catalysing Exaltation","Omen of Chance","Omen of Corruption","Omen of Dextral Annulment","Omen of Dextral Crystallisation","Omen of Dextral Erasure","Omen of Dextral Exaltation","Omen of Dextral Necromancy","Omen of Gambling","Omen of Greater Exaltation","Omen of Light","Omen of Putrefaction","Omen of Refreshment","Omen of Reinforcements","Omen of Resurgence","Omen of Sanctification","Omen of Secret Compartments","Omen of Sinistral Annulment","Omen of Sinistral Crystallisation","Omen of Sinistral Erasure","Omen of Sinistral Exaltation","Omen of Sinistral Necromancy","Omen of Whittling","Omen of the Ancients","Omen of the Blackblooded","Omen of the Blessed","Omen of the Hunt","Omen of the Liege","Omen of the Sovereign","Oneiric Ring","Opiloti's Soul Core of Assault","Opulent Gloves","Oracular Focus","Orb of Alchemy","Orb of Annulment","Orb of Augmentation","Orb of Chance","Orb of Extraction","Orb of Transmutation","Orichalcum Spear","Origin Cradle","Origin Spark","Ornate Belt","Ornate Buckler","Ornate Gauntlets","Ornate Greaves","Ornate Knife","Ornate Longsword","Ornate Mitts","Ornate Plate","Ornate Ringmail","Ornate Wombgift","Overclad Armour","Overseer Tablet","Owl Idol","Ox Idol","Painted Tower Shield","Panther Idol","Paquate's Pact","Paragon Greathelm","Paralysing Staff","Parrying Dagger","Passion of Aldur","Pathfinder Coat","Pauascale Gloves","Pearl Buckler","Pearl Ring","Pearlescent Amulet","Pelage Targe","Penetrating Quiver","Penumbra Amulet","Penumbra Ring","Perching Staff","Perfect Adept Rune","Perfect Body Rune","Perfect Chaos Orb","Perfect Charging Rune","Perfect Desert Rune","Perfect Essence of Abrasion","Perfect Essence of Alacrity","Perfect Essence of Battle","Perfect Essence of Command","Perfect Essence of Electricity","Perfect Essence of Enhancement","Perfect Essence of Flames","Perfect Essence of Grounding","Perfect Essence of Haste","Perfect Essence of Ice","Perfect Essence of Insulation","Perfect Essence of Opulence","Perfect Essence of Ruin","Perfect Essence of Seeking","Perfect Essence of Sorcery","Perfect Essence of Thawing","Perfect Essence of the Body","Perfect Essence of the Infinite","Perfect Essence of the Mind","Perfect Exalted Orb","Perfect Flux","Perfect Glacial Rune","Perfect Inspiration Rune","Perfect Iron Rune","Perfect Jeweller's Orb","Perfect Mind Rune","Perfect Orb of Augmentation","Perfect Orb of Transmutation","Perfect Rebirth Rune","Perfect Regal Orb","Perfect Resolve Rune","Perfect Robust Rune","Perfect Stone Rune","Perfect Storm Rune","Perfect Ward Rune","Permafrost Staff","Phalanx Tower Shield","Phantom Kris","Piercing Crossbow","Pilgrim Vestments","Pious Leggings","Pious Quarterstaff","Plate Belt","Plate Gauntlets","Plate Piercer","Plated Buckler","Plated Mace","Plated Vestments","Plumed Cap","Pointed Maul","Polished Bracers","Portent Amulet","Potent Liquid Contempt","Potent Liquid Ferocity","Potent Liquid Melancholy","Powered by Verisium","Precise Greathammer","Preserved Collarbone","Preserved Cranium","Preserved Jawbone","Preserved Rib","Primal Markings","Primate Idol","Primed Quiver","Primordial Blade","Prismatic Alloy","Prismatic Ring","Pronged Spear","Protective Alloy","Prototype Seventeen","Pyrophyte Staff","Quickslip Shoes","Quilted Vest","Quipolatl's Soul Core of Flow","Quipolatl's Thesis","Rabbit Idol","Radiant Focus","Raider Plate","Rain of Blades","Rakiata's Flow","Rambler Jacket","Rampart Tower Shield","Ratha's Assault","Rattling Sceptre","Raven's Reflection","Raven-Touched Shard","Ravenous Staff","Raw Bloodstone","Rawhide Belt","Razor Quarterstaff","Reaping Staff","Reaver Catalyst","Rebirth Rune","Reckoner Jacket","Recurve Bow","Reefsteel Greaves","Refined Adaptive Catalyst","Refined Breach Ring","Refined Carapace Catalyst","Refined Chayula's Catalyst","Refined Esh's Catalyst","Refined Flesh Catalyst","Refined Necrotic Catalyst","Refined Neural Catalyst","Refined Reaver Catalyst","Refined Sibilant Catalyst","Refined Skittering Catalyst","Refined Trap","Refined Tul's Catalyst","Refined Uul-Netol's Catalyst","Refined Xoph's Catalyst","Reflecting Staff","Regal Orb","Regal Shard","Regalia Longsword","Remnants of Kalguur","Rending Staff","Repulsion","Resolve Rune","Revelatory Wombgift","Revered Starlit Ore","Revered Vestments","Rhoahide Coat","Ridged Buckler","Righteous Cuffs","Rigwald's Ferocity","Ring","Ringmail Gauntlets","Ritual Dagger","Ritual Tablet","Ritualistic Reliquary Key","Riveted Mitts","Roaring Staff","Roaring Talisman","Robust Rune","Rogue Armour","Romira's Requital","Rope Cuffs","Rotwood Oar","Rough Greaves","Royal Tower Shield","Ruby","Ruby Charm","Ruby Ring","Ruination Maul","Rune of Accumulation","Rune of Confrontation","Rune of Consistency","Rune of Culmination","Rune of Foundations","Rune of Liberation","Rune of Reach","Rune of Renown","Rune of Vital Flame","Rune of Vitality","Rune of the Blossom","Rune of the Hunt","Rune of the Prism","Runeforged Blades","Runic Alloy","Runic Extraction","Runic Fork","Runic Infusion","Runic Reprieve","Runic Shortsword","Rusted Cuirass","Rusted Greathelm","Sabre","Sacral Quiver","Sacramental Robe","Sacred Focus","Sacred Maul","Sacrificial Mantle","Sacrificial Regalia","Saintly Crown","Sanctified Staff","Sanctuary Sword","Sandsworn Sandals","Sanguar Oil","Sanguar Resin","Sanguar Thread","Sanguine Iron","Sapphire","Sapphire Charm","Sapphire Ring","Saqawal's Rune of Erosion","Saqawal's Rune of Memory","Saqawal's Rune of the Sky","Scale Mail","Scalper's Jacket","Scarlet Hide","Scarlet Pendant","Scholar's Raiment","Scouring Flame","Scout's Vest","Scroll of Wisdom","Seaglass Spear","Seal Relic","Searing Wand","Seastorm Mantle","Sectioned Bracers","Secured Leggings","Secured Wraps","Sekhema Sandals","Sekheman Crest Shield","Sentinel Greathelm","Seraph's Heart","Serle's Triumph","Serpentscale Coat","Serrated Quiver","Sevira's Devotion","Sevira's First Signet","Sevira's Malice","Sevira's Second Signet","Sevira's Third Signet","Shabby Hood","Shaded Mask","Shaman Mantle","Shattered Triskelion","Shielded Helm","Shortbow","Shortsword","Shrine Sceptre","Shrouded Vest","Sibilant Catalyst","Sickle Sword","Siege Crossbow","Sigil Crest Shield","Signet Cuffs","Signet Wombgift","Silas' Hunger","Silk Robe","Silk Slippers","Silver Charm","Silver Key","Simple Dagger","Simulacrum","Simulacrum Splinter","Sin's Lament","Sinew Belt","Sinister Quarterstaff","Sione's Temper","Siphoning Wand","Sirenscale Gloves","Skittering Catalyst","Skullcrusher Quarterstaff","Skycrown Tiara","Skyfall","Sleek Jacket","Slim Mace","Slipstrike Vest","Smithing Hammer","Smooth Quarterstaff","Smuggler Coat","Snake Idol","Soaring Mask","Soaring Spear","Soaring Targe","Solar Amulet","Soldier Cuirass","Soldier Greathelm","Solerai's Spite","Solid Mask","Sombre Gloves","Sorcerous Tiara","Soul Core of Atmohua","Soul Core of Azcapa","Soul Core of Cholotl","Soul Core of Citaqualotl","Soul Core of Jiquani","Soul Core of Opiloti","Soul Core of Puhuarte","Soul Core of Quipolatl","Soul Core of Tacati","Soul Core of Ticaba","Soul Core of Topotante","Soul Core of Tzamoto","Soul Core of Vizoma","Soul Core of Xopec","Soul Core of Zalatl","Soul Core of Zantipi","Sovereign Alloy","Sovereign Iron","Spectral Kris","Spiked Buckler","Spiked Club","Spiked Spear","Spined Bracers","Spiny Talisman","Spiral Wraps","Spired Greathelm","Spiritbone Crown","Splintered Tower Shield","Stacked Sabatons","Stag Idol","Stalking Belt","Stalking Bracers","Stalking Spear","Starlit Ore","Staunching Charm","Steel Plate","Steelmail Gauntlets","Steelpoint Quarterstaff","Steelpoint Shoes","Stellar Amulet","Stitched Gloves","Stoat Idol","Stocky Mitts","Stoic Sceptre","Stone Charm","Stone Greaves","Stone Rune","Stone Tower Shield","Storm Dagger","Storm Rune","Stout Crossbow","Straw Sandals","Strider Vest","Strife Pick","Striking Quarterstaff","Striking Spear","Studded Boots","Studded Greatclub","Studded Sandals","Studded Vest","Sturdy Crossbow","Styrn's Ferocity","Styrn's Mountain","Suede Bracers","Swift Alloy","Swiftstalker Coat","Tacati's Ire","Tacati's Soul Core of Affliction","Tangmazu's Reliquary Key","Tangmazu's Thurible","Tapestry Relic","Tasalian Focus","Tasalian Greaves","Tasalio's Rhythm","Tattered Robe","Tawhoa's Tending","Tawhoan Greatclub","Tawhoan Tower Shield","Tecrod's Gaze","Tecrod's Revenge","Tempered Mitts","Temple Maul","Temple Spear","Temple Tablet","Temporal Blade","Tenebrous Amulet","Tenebrous Crown","Tenebrous Ring","Tense Crossbow","Test of Cunning Barya","Test of Strength Barya","Test of Time Barya","Test of Will Barya","Tethering Bands","Thane Girt's Rune of Wildness","Thane Grannell's Rune of Mastery","Thane Leld's Rune of Spring","Thane Mail","Thane Myrk's Rune of Summer","Thaumaturgic Flux (Level 1)","Thaumaturgic Flux (Level 10)","Thaumaturgic Flux (Level 11)","Thaumaturgic Flux (Level 12)","Thaumaturgic Flux (Level 13)","Thaumaturgic Flux (Level 14)","Thaumaturgic Flux (Level 15)","Thaumaturgic Flux (Level 16)","Thaumaturgic Flux (Level 17)","Thaumaturgic Flux (Level 18)","Thaumaturgic Flux (Level 19)","Thaumaturgic Flux (Level 2)","Thaumaturgic Flux (Level 20)","Thaumaturgic Flux (Level 3)","Thaumaturgic Flux (Level 4)","Thaumaturgic Flux (Level 5)","Thaumaturgic Flux (Level 6)","Thaumaturgic Flux (Level 7)","Thaumaturgic Flux (Level 8)","Thaumaturgic Flux (Level 9)","Thawing Charm","The Arbiter's Reliquary Key","The Greatwolf's Rune of Claws","The Greatwolf's Rune of Willpower","The Runebinder's Alloy","The Runefather's Alloy","The Trialmaster's Reliquary Key","The Triskelion Reforged","Threaded Shoes","Thrud's Might","Thunder Talisman","Tideseer Mantle","Time-Lost Diamond","Time-Lost Emerald","Time-Lost Ruby","Time-Lost Sapphire","Timeless Jewel","Titan Mitts","Tonal Focus","Topaz Charm","Topaz Ring","Topotante's Soul Core of Dampening","Torment Club","Torn Gloves","Totemic Greatclub","Totemic Greaves","Tournament Mail","Toxic Quiver","Transcendent Alloy","Transcendent Mana Flask","Transmutation Shard","Trapper Hood","Trarthan Cannon","Tribal Bow","Tribal Mask","Trickster's Shard","Trimmed Greaves","Triskelion Cascade","Tul's Avalanche","Tul's Catalyst","Tul's Stillness","Twig Circlet","Twig Focus","Twilight Longsword","Twilight Reliquary Key","Twilight Tiara","Twisted Amulet","Twisted Wand","Two-Point Quiver","Two-Stone Ring","Tyrant Blade","Tzamoto's Soul Core of Ferocity","Uhtred's Augury","Uhtred's Constellation","Uhtred's Crest of the Chalice","Uhtred's Exodus","Uhtred's Omen","Uhtred's Rite","Uhtred's Saga","Uhtred's Sidereus","Ulaman's Gaze","Ultimate Life Flask","Ultimate Mana Flask","Umbral Garb","Undying Hide","Unset Ring","Urn Relic","Uromoti's Soul Core of Attenuation","Uruk's Smelting","Utility Belt","Utility Wraps","Utzaal Cuirass","Uul-Netol's Catalyst","Uul-Netol's Embrace","Vaal Arcanist's Infuser","Vaal Armourer's Infuser","Vaal Blacksmith's Infuser","Vaal Catalysing Infuser","Vaal Crest Shield","Vaal Cuirass","Vaal Cultivation Orb","Vaal Gloves","Vaal Greaves","Vaal Mitts","Vaal Orb","Vaal Siphoner","Vaal Tower Shield","Vaal Wraps","Vagabond Armour","Vampiric Longsword","Vampiric Sword","Varashta's Blessing","Vase Relic","Veiled Mask","Velour Shoes","Velvet Cap","Venerable Defender","Venerable Starlit Ore","Venerated Mantle","Veridical Chain","Veridical Starlit Ore","Verisium","Verisium Manifestations","Vermeil Circlet","Vermilion Gold","Veteran Sabatons","Vicious Talisman","Victorious Fate","Vile Robe","Vilenta's Propulsion","Viper Cap","Viridi's Lead","Visceral Quiver","Visored Helm","Vitalic Ring","Void Flux","Volant Quiver","Volatile Wand","Voltaic Barrier","Voltaic Staff","Voltaic Trap","Voodoo Focus","Vorana's Carnage","Vorana's Crest of the Scythe","Vorana's Saga","Vorana's Siege","Votive Raiment","Vruun's Aftermath","Vruun's Inevitability","Wanderer Shoes","War Spear","War Wraps","Warbow","Ward Rune","Wardbound Minions","Warded Helm","Warden Bow","Warding Quarterstaff","Warding Rune of Annihilation","Warding Rune of Armature","Warding Rune of Bodyguards","Warding Rune of Courage","Warding Rune of Desperation","Warding Rune of Disintegration","Warding Rune of Equinox","Warding Rune of Glancing","Warding Rune of Heart","Warding Rune of Hollowing","Warding Rune of Nourishment","Warding Rune of Obsession","Warding Rune of Protection","Warding Rune of Reinforcement","Warding Rune of Salvaging","Warding Rune of Stability","Warding Rune of Symbiosis","Warding Starlit Ore","Warlock Leggings","Warlord Cuirass","Warmonger Bow","Warmonger Greathelm","Warpick","Warrior Greathelm","Waxed Jacket","Wayfarer Jacket","Weathered Crisis Fragment","Weaver Leggings","Wicker Tiara","Wide Belt","Wildwood Talisman","Wingbeat Talisman","Winged Dagger","Winged Spear","Withered Wand","Wolf Idol","Wolfskin Mantle","Wooden Buckler","Wooden Club","Woven Cap","Woven Focus","Wrapped Greathelm","Wrapped Quarterstaff","Wrapped Sandals","Wrath Sceptre","Wyrmscale Coat","Xesht's Reliquary Key","Xibaqua's Rending","Xipocado's Soul Core of Dominion","Xopec's Soul Core of Power","Xoph's Catalyst","Xoph's Pyre","Yaomac's Orb of Sacrifice","Yugul's Orb of Sacrifice","Zalatl's Soul Core of Insulation","Zarokh's Refrain","Zarokh's Reliquary Key","Zarokh's Revolt","Zealot Bow","Zenith Vestments","Zerphi's Infamy","Uncut Spirit Gem","Uncut Skill Gem","Origin Core","Azmeri Reliquary Key","Omen of Chaotic Rarity","Omen of Chaotic Effectiveness","Omen of Chaotic Quantity","Omen of Chaotic Monsters"],"classes":["Amulets","Augment","Belts","Body Armours","Boots","Bows","Bucklers","Charms","Coin","Crest Shields","Crossbows","Daggers","Fishing Rods","Foci","Gloves","Helmets","Incubators","Instance Local Items","Jewels","Life Flasks","Mana Flasks","Omen","One Hand Maces","One Hand Swords","Pinnacle Keys","Quarterstaves","Quest Items","Quivers","Rings","Sceptres","Skill Gems","Spears","Stackable Currency","Staves","Support Gems","Talismans","Targes","Tower Shields","Traps","Two Hand Maces","Two Hand Swords","Vault Keys","Wands","Waystones","Wombgifts"]},exchange={"Ancient Jawbone":["고대 턱뼈","Metadata/Items/Currency/AbyssalBenchTicketWeaponHigh"],"Artificer's Orb":["숙련공의 오브","Metadata/Items/Currency/CurrencyAddEquipmentSocket"],"Auric Gold":["금빛 골드","Metadata/Items/Currency/ConquerorsReforgeJewellery"],"Chaos Orb":["카오스 오브","Metadata/Items/Currency/CurrencyRerollRare"],"Divine Orb":["신성한 오브","Metadata/Items/Currency/CurrencyModValues"],"Essence of Horror":["경악의 에센스","Metadata/Items/Currency/CurrencyCorruptedEssenceHorror"],"Essence of Hysteria":["발작의 에센스","Metadata/Items/Currency/CurrencyCorruptedEssenceHysteria"],"Eternal Gold":["영원의 골드","Metadata/Items/Currency/ConquerorsReforgeJewelleryHigh"],"Exalted Orb":["엑잘티드 오브","Metadata/Items/Currency/CurrencyAddModToRare"],"Fracturing Orb":["분열의 오브","Metadata/Items/Currency/CurrencyFractureRare"],"Gemcutter's Prism":["세공사의 프리즘","Metadata/Items/Currency/CurrencyGemQuality"],"Greater Chaos Orb":["상위 카오스 오브","Metadata/Items/Currency/CurrencyRerollRare2"],"Greater Exalted Orb":["상위 엑잘티드 오브","Metadata/Items/Currency/CurrencyAddModToRare2"],"Greater Jeweller's Orb":["상위 쥬얼러 오브","Metadata/Items/Currency/CurrencyAddSkillGemSocket4"],"Greater Regal Orb":["상위 제왕의 오브","Metadata/Items/Currency/CurrencyUpgradeMagicToRare2"],"Hinekora's Lock":["히네코라의 머리카락","Metadata/Items/Currency/CurrencyHinekorasLock"],"Incurable Hide":["보존 불가능한 가죽","Metadata/Items/Currency/ConquerorsReforgeArmour"],"Lesser Jeweller's Orb":["하위 쥬얼러 오브","Metadata/Items/Currency/CurrencyAddSkillGemSocket3"],"Mark of Silas":["실라스의 징표","Metadata/Items/Currency/ConquerorsBloodmoon"],"Mirror of Kalandra":["칼란드라의 거울","Metadata/Items/Currency/CurrencyDuplicate"],"Omen of Chance":["기회의 징조","Metadata/Items/Currency/OmenOnChanceNotDestroy"],"Omen of Light":["빛의 징조","Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod"],"Omen of Whittling":["절사의 징조","Metadata/Items/Currency/OmenOnChaosLowestLevelMod"],"Orb of Alchemy":["연금술의 오브","Metadata/Items/Currency/CurrencyUpgradeToRare"],"Orb of Annulment":["소멸의 오브","Metadata/Items/Currency/CurrencyRemoveMod"],"Orb of Augmentation":["확장의 오브","Metadata/Items/Currency/CurrencyAddModToMagic"],"Orb of Chance":["기회의 오브","Metadata/Items/Currency/CurrencyUpgradeRandomly"],"Orb of Transmutation":["진화의 오브","Metadata/Items/Currency/CurrencyUpgradeToMagic"],"Perfect Chaos Orb":["완벽한 카오스 오브","Metadata/Items/Currency/CurrencyRerollRare3"],"Perfect Exalted Orb":["완벽한 엑잘티드 오브","Metadata/Items/Currency/CurrencyAddModToRare3"],"Perfect Jeweller's Orb":["완벽한 쥬얼러 오브","Metadata/Items/Currency/CurrencyAddSkillGemSocket5"],"Perfect Regal Orb":["완벽한 제왕의 오브","Metadata/Items/Currency/CurrencyUpgradeMagicToRare3"],"Regal Orb":["제왕의 오브","Metadata/Items/Currency/CurrencyUpgradeMagicToRare"],"Sanguine Iron":["핏빛철","Metadata/Items/Currency/ConquerorsReforgeWeapon"],"Sovereign Iron":["군왕철","Metadata/Items/Currency/ConquerorsReforgeWeaponHigh"],"Undying Hide":["죽지 않는 가죽","Metadata/Items/Currency/ConquerorsReforgeArmourHigh"],"Vaal Orb":["바알 오브","Metadata/Items/Currency/CurrencyCorrupt"]};
 'use strict';
-const defaults={mode:'balanced',build:'bow',volume:'full',stack:10,red:'#C40029',gold:'#FFD161',mint:'#46DAB4',size:0,fill:true,watch:[],boost:{}};
+const classicDefaults={mode:'balanced',build:'bow',volume:'full',stack:10,red:'#C40029',gold:'#FFD161',mint:'#46DAB4',size:0,fill:true,watch:[],boost:{}};
+const palettes={
+ aurora:{red:'#B50656',gold:'#FFDB70',mint:'#4EEBDF'},
+ classic:{red:classicDefaults.red,gold:classicDefaults.gold,mint:classicDefaults.mint}
+};
+const defaults={...classicDefaults,theme:'aurora',extra:true,cleanup:true,...palettes.aurora};
+const retiredFlasks=['Lesser','Medium','Greater','Grand','Giant','Colossal','Gargantuan','Transcendent']
+ .flatMap(tier=>['Life','Mana'].map(pool=>tier+' '+pool+' Flask'));
+for(const name of retiredFlasks)if(!catalog.bases.includes(name))catalog.bases.push(name);
 const qWords=s=>s.split('|').map(x=>'"'+x+'"').join(' ');
 const base=s=>'BaseType == '+qWords(s),cls=s=>'Class == '+qWords(s);
 const rgb=(hex,a=255)=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(' ')+' '+a;
@@ -103,7 +309,8 @@ const priorityGear='Warmonger Bow|Obliterator Bow|Primed Quiver|Visceral Quiver|
 const low='Wooden Club|Felled Greatclub|Simple Dagger|Shortsword|Crude Bow|Makeshift Crossbow|Wrapped Quarterstaff|Withered Wand|Ashen Staff|Hardwood Spear|Wooden Buckler|Splintered Tower Shield|Twig Focus|Rusted Greathelm|Shabby Hood|Twig Circlet|Rusted Cuirass|Tattered Robe|Torn Gloves|Rope Cuffs|Rough Greaves|Straw Sandals';
 const typeMap={money:'Diamond',material:'Hexagon',candidate:'Triangle',build:'Kite',craft:'Pentagon',key:'Square',quest:'Cross',misc:'Circle',gem:'Raindrop'};
 const bandNames={SSS:'즉시 획득',SS:'우선 획득',S:'확인',A:'일반 수집',B:'낮은 우선순위',Q:'퀘스트',KEEP:'기본 표시',HIDE:'숨김'};
-function getStyle(band,type,c,opts={}){
+// Keep the original emitter for byte-for-byte restoration of pre-theme backups.
+function classicStyle(band,type,c,opts){
  if(band==='HIDE'||band==='KEEP')return [];
  const top=band==='SSS', big=band==='SS', medium=band==='S', quest=band==='Q', candidate=type==='candidate';
  const scale=Number(c.size), fg=top&&c.fill, bg=fg?c.red:'#080a0d';
@@ -127,13 +334,72 @@ function getStyle(band,type,c,opts={}){
  }
  return lines;
 }
+function luminance(channels){
+ const [r,g,b]=channels.slice(0,3).map(x=>+x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+ return r*.2126+g*.7152+b*.0722;
+}
+function legibleInk(hex){
+ return luminance(rgb(hex).split(' '))>.179?'#000000':'#ffffff';
+}
+// Size and the light's lifetime express priority. Colour and shape identify the drop.
+function auroraStyle(tier,kind,c,opts){
+ if(tier==='KEEP'||tier==='HIDE')return [];
+ const top=tier==='SSS', high=tier==='SS', mid=tier==='S', quest=tier==='Q';
+ const size=top?45:Math.min(44,Math.max(24,(opts.size||{SS:42,S:37,A:32,B:27,Q:38}[tier])+c.size));
+ let fill='#080a10',border=null,ink=null,light=null,tone=null;
+ let shape=typeMap[kind],temporary=false,beam=false;
+ if(top){
+   light='Pink';shape='Star';beam=true;
+   border=c.fill?'#FFE0F3':'#FF5BAC';
+   if(c.fill){fill=c.red;ink=legibleInk(fill)}
+   tone=[6,255,160];
+ }else if(high){
+   beam=true;
+   const gem=kind==='gem',candidate=kind==='candidate',craft=kind==='craft'||kind==='build';
+   light=candidate?'Orange':gem||craft?'Purple':'Yellow';
+   border=candidate?'#FFA051':gem?'#D7A8FF':craft?'#BA93FF':c.gold;
+   fill=candidate?'#241008':gem||craft?'#1C1034':'#201705';
+   if(c.fill&&(kind==='money'||kind==='material'||kind==='key'||gem)){
+     fill=border;ink=legibleInk(fill);border=gem?'#F5E3FF':'#FFF4CD';
+   }
+   tone=candidate?[4,130,75]:gem?[5,185,105]:craft?[8,150,85]:[3,200,115];
+ }else if(mid){
+   light='Cyan';border=c.mint;fill='#05181F';
+   beam=!!opts.beam||kind==='money';temporary=!opts.beam||opts.beam==='temp';
+   if(kind==='money'){ink='#A7FFF5';fill='#05232B'}
+   if(opts.chime||kind==='money'&&opts.beam==='temp')tone=[2,90,0];
+ }else if(quest){
+   border='#B8FD79';fill='#0A2117';light='Green';beam=true;temporary=true;
+ }else if(tier==='A')border=kind==='money'?'#92846A':'#586467';
+ if(opts.variant==='map'){
+   light='Blue';fill='#101B3E';border=high?'#BDDCFF':'#699FFF';ink='#DAECFF';tone=high?[7,160,95]:[7,85,0];
+ }else if(opts.variant==='splinter'){
+   light='Purple';fill='#200F38';border='#BF8AFF';ink='#E6CFFF';
+ }else if(opts.variant==='gold'){
+   light='Orange';fill='#241808';border='#E7A848';ink='#FFE1A8';shape='Cross';
+ }
+ const lines=['SetFontSize '+size];
+ if(ink)lines.push('SetTextColor '+rgb(ink));
+ lines.push('SetBackgroundColor '+rgb(fill,top||high||mid?255:tier==='B'?182:235));
+ lines.push('SetBorderColor '+(border?rgb(border):'0 0 0 0'));
+ if(beam)lines.push('PlayEffect '+light+(temporary?' Temp':''));
+ if(light)lines.push('MinimapIcon '+(top||high?'0':'1')+' '+light+' '+shape);
+ if(tone&&c.volume!=='off'){
+   const gain=c.volume==='focus'?tone[2]:tone[1];
+   if(gain)lines.push((mid?'PlayAlertSoundPositional ':'PlayAlertSound ')+tone[0]+' '+gain,'DisableDropSoundIfAlertSound');
+ }
+ return lines;
+}
 function generate(c=defaults){
- const out=['# MIN / Path of Exile 2 1.0 / GFN / 2026-12-29',
- '# Standalone. Native label colours except the optional SSS treatment.',
+ const aurora=c.theme==='aurora';
+ const out=[aurora?'# MIN / Path of Exile 2 / Aurora / Account + PC':'# MIN / Path of Exile 2 1.0 / GFN / 2026-12-29',
+ aurora?'# Pink star: top | Yellow: valuables | Purple: gems & craft | Orange: inspect | Cyan: check':'# Standalone. Native label colours except the optional SSS treatment.',
  '# Mode '+c.mode+' | Build '+c.build+' | Sound '+c.volume+' | Exalted threshold '+c.stack,
  '# Priority is a user preference. No price feed or external sound files.',''];
+ if(c.extra)out.splice(3,0,'# Additional highlights enabled for materials, waystones, splinters and special drops.');
+ if(c.cleanup&&c.mode!=='show')out.splice(3,0,'# Endgame cleanup enabled. Level 65+ only. Pinned bases and protected items take priority.');
  function add(tier,kind,title,when,opts={}){
-  const a=getStyle(tier,kind,c,opts);
+  const a=(aurora?auroraStyle:classicStyle)(tier,kind,c,opts);
   out.push('# ['+tier+'] '+title,(tier==='HIDE'?'Hide':'Show'),...when.concat(a).map(l=>'    '+l),'');
  }
  const put=(tier,kind,title,names,extra=[],opts={})=>add(tier,kind,title,[base(names),...extra],opts);
@@ -176,6 +442,23 @@ function generate(c=defaults){
  add('SS','craft','퀄리티 30 이상 제작 검토',[cls(mainGear),...gear,'Quality >= 30'],{size:43});
  promote('SS');
  if(c.watch.length)put('SS','build','직접 고정한 관심 품목',c.watch.join('|'));
+ if(c.extra){
+   add('SS','key','16등급 이상 경로석',[cls('Waystones'),'WaystoneTier >= 16'],{variant:'map',size:44});
+   add('SS','candidate','이중 타락 고유 장비',['Rarity Unique','TwiceCorrupted True']);
+   add('SS','candidate','퀄리티 21 이상 고유 장비',['Rarity Unique','Quality >= 21']);
+   for(const [classes,sockets] of [[two,3],[one,2]]){
+     add('SS','candidate','추가 홈 고유 장비 · '+sockets+'홈 이상',[cls(classes),'Rarity Unique','Sockets >= '+sockets]);
+   }
+   add('SS','gem','이중 타락 젬',[cls('Skill Gems|Support Gems'),'TwiceCorrupted True']);
+   add('S','key','15등급 경로석',[cls('Waystones'),'WaystoneTier = 15'],{variant:'map',size:40,beam:true,chime:true});
+   add('S','misc','골드 5,000개 이상',[base('Gold'),'StackSize >= 5000'],{variant:'gold',beam:true,size:38});
+   add('S','misc','골드 2,000개 이상',[base('Gold'),'StackSize >= 2000'],{variant:'gold',beam:'temp',size:34});
+   for(const [n,size] of [[20,42],[8,39],[4,36]]){
+     put('S','material','균열·복제된 영토 파편 '+n+'개 이상','Breach Splinter|Simulacrum Splinter',
+       [cls('Stackable Currency'),'StackSize >= '+n],{variant:'splinter',beam:n>=8?true:'temp',chime:n>=20,size});
+   }
+   put('S','material','복제된 영토 파편 수집','Simulacrum Splinter',[cls('Stackable Currency')],{variant:'splinter',beam:'temp',size:35});
+ }
  put('S','gem','8레벨 미가공 정신력 젬','Uncut Spirit Gem',['GemLevel = 8'],signal);
  put('S','material','정복자 재료와 에센스','Sanguine Iron|Auric Gold|Incurable Hide|Essence of Horror|Essence of Hysteria',[],signal);
  put('S','money','완벽한 화폐 및 세공',"Perfect Jeweller's Orb|Perfect Exalted Orb|Perfect Chaos Orb|Perfect Regal Orb|Perfect Orb of Augmentation|Perfect Orb of Transmutation",[],signal);
@@ -207,6 +490,16 @@ function generate(c=defaults){
  add('S','key','높은 등급의 경로석',[cls('Waystones'),'WaystoneTier >= 14'],{beam:'temp'});
  add('S','key','보관실과 보스 열쇠',[cls('Vault Keys|Pinnacle Keys')],{beam:'temp'});
  promote('S');
+ // A manual shortlist of easy-to-miss bases. Existing priorities and personal pins win.
+ if(c.extra){
+   put('S','money','추가 확인 · 제작 화폐',"Orb of Annulment|Orb of Extraction|Architect's Orb|Kamasa's Orb of Sacrifice|Vaal Cultivation Orb",[cls('Stackable Currency|Incubators')],signal);
+   put('S','material','추가 확인 · 제작 재료',"Perfect Flux|Transcendent Alloy|Celestial Alloy|Core Destabiliser|Vaal Blacksmith's Infuser|Vaal Catalysing Infuser|Crystallised Corruption|Preserved Cranium|Altered Collarbone|Albino Rhoa Feather",[cls('Stackable Currency|Incubators')],signal);
+   put('S','material','추가 확인 · 촉매와 액체','Refined Necrotic Catalyst|Ancient Potent Liquid Contempt|Potent Liquid Ferocity',[cls('Stackable Currency')],signal);
+   put('S','material','추가 확인 · 징조',"Head of the King|Aldur's Saga",[cls('Omen')],signal);
+   put('S','gem','추가 확인 · 혈통 보조 젬',"Arbiter's Ignition|Amanamu's Tithe|Esh's Prowess|Breachlord's Rift|Breachlord's Amalgam|Garukhan's Resolve|Greatwolf's Bane|Hyrri's Draw|Zerphi's Infamy|Uhtred's Rite|Uhtred's Constellation|Sione's Temper|Mórrigan's Insight|Medved's Felling|Lundara's Gale",[cls('Support Gems|Skill Gems')],signal);
+   put('S','material','추가 확인 · 룬과 영혼 핵',"Perfect Mind Rune|Perfect Stone Rune|Perfect Rebirth Rune|Perfect Adept Rune|Greater Rune of Alacrity|Greater Rune of Leadership|Soul Core of Jiquani|Jiquani's Soul Core of Severing|Jiquani's Soul Core of Quaking|Jiquani's Soul Core of Malediction|Quipolatl's Soul Core of Flow|Atziri's Soul Core of Vitality",[cls('Augment')],signal);
+   put('S','material','추가 확인 · 장착 재료',"Idol of Sirrius|Idol of Ralakesh|Idol of Greust|Bat Idol|Primate Idol|Aldur's Legacy|Astrid's Creativity|Cadigan's Epiphany|Serle's Triumph|Uhtred's Sidereus|Carved Tenacity|Carved Cunning|Carved Majesty|Emergent Vigour|Emergent Protection|Emergent Possibility",[cls('Augment')],signal);
+ }
  add('A','gem','19레벨 미가공 젬',[base('Uncut Spirit Gem|Uncut Skill Gem'),'GemLevel = 19'],{size:34});
  if(build)add('A','build','육성 중 무기와 보조 장비',[cls(build),'AreaLevel < 65']);
  add('A','build','육성 중 장화와 장신구',[cls('Boots|Amulets|Rings|Belts|Charms|Life Flasks|Mana Flasks'),'AreaLevel < 65']);
@@ -221,6 +514,15 @@ function generate(c=defaults){
  add('KEEP','misc','기본 표시 보호 대상',['AlwaysShow True']);
  if(c.mode!=='show'){
    const harmless=[...clean,'Sockets = 0','Quality = 0'];
+   if(c.cleanup){
+     add('KEEP','misc','인챈트 장비 보호',['AnyEnchantment True']);
+     add('KEEP','misc','분열 장비 보호',['FracturedItem True']);
+     add('KEEP','misc','미확인 상위 등급 보호',['UnidentifiedItemTier >= 2']);
+     add('HIDE','misc','65 이상 지역 · 감정 주문서 낱장',[cls('Stackable Currency'),base('Scroll of Wisdom'),'AreaLevel >= 65','StackSize = 1']);
+     add('HIDE','misc','65 이상 지역 · 하위 생명력 및 마나 플라스크',[cls('Life Flasks|Mana Flasks'),base(retiredFlasks.join('|')),'AreaLevel >= 65','Rarity Normal Magic',...harmless]);
+     add('HIDE','misc','65 이상 지역 · 드롭 레벨 30 이하 일반 장비',[cls(mainGear),'AreaLevel >= 65','DropLevel <= 30','Rarity Normal',...harmless]);
+     if(c.mode==='strict')add('HIDE','misc','80 이상 지역 · 진화의 파편 낱개',[cls('Stackable Currency'),base('Transmutation Shard'),'AreaLevel >= 80','StackSize = 1']);
+   }
    add('HIDE','misc','65 이상 지역 · 초반 일반 장비만 숨김',[base(low),'AreaLevel >= 65','Rarity Normal',...harmless]);
    if(c.mode==='strict'){
     add('HIDE','misc','80 이상 지역 · 초반 마법 장비 숨김',[base(low),'AreaLevel >= 80','Rarity Magic',...harmless]);
@@ -283,7 +585,7 @@ function safetyAudit(code, classes) {
       }
     } else if (k==='Rarity') {
       if (v.length && v.every(x=>rarities.includes(x))) test=x=>v.includes(x.Rarity);
-    } else if (/^(Corrupted|Mirrored|Identified|HasVaalUniqueMod|IsVaalUnique|AlwaysShow)$/.test(k)) {
+    } else if (/^(Corrupted|TwiceCorrupted|Mirrored|Identified|HasVaalUniqueMod|IsVaalUnique|AlwaysShow|AnyEnchantment|FracturedItem)$/.test(k)) {
       if (/^(True|False)$/.test(val)) test=x=>Boolean(x[k])===(val==='True');
     } else if (/^(AreaLevel|ItemLevel|DropLevel|Sockets|Quality|StackSize|GemLevel|WaystoneTier|UnidentifiedItemTier)$/.test(k)) {
       if (v.length===2 && /^(=|>=|<=|>|<)$/.test(v[0]) && number(v[1],0,1000000)) {
@@ -295,7 +597,10 @@ function safetyAudit(code, classes) {
       }
     } else if (/^Set(Text|Background|Border)Color$/.test(k)) {
       valid=(v.length===3||v.length===4) && v.every(x=>number(x,0,255));
-      if (k==='SetTextColor' && (b.tag!=='SSS'||!/^255 255 255( 255)?$/.test(val))) fail(ln+'행 기본 글자색 변경');
+      if (k==='SetTextColor'){
+        const allowed={SSS:['255 255 255','0 0 0'],SS:['255 255 255','0 0 0','218 236 255'],S:['167 255 245','218 236 255','230 207 255','255 225 168']};
+        if (!allowed[b.tag]?.includes(v.slice(0,3).join(' ')) || v[3] && v[3]!=='255')fail(ln+'행 허용 범위를 벗어난 글자색');
+      }
     } else if (k==='SetFontSize') {
       valid=number(val,1,45);
     } else if (k==='MinimapIcon') {
@@ -321,8 +626,14 @@ function safetyAudit(code, classes) {
     const c=r.when;
     if (!r.hide) {
       if (!r.tests.length && r!==last) fail(r.ln+'행 전체 표시가 후속 규칙 차단');
-      if (r.tag==='SSS' && (!(c.BaseType instanceof Set) || r.style.SetFontSize!=='45' ||
-            r.style.MinimapIcon!=='0 Red Star' || r.style.PlayEffect!=='Red')) fail(r.ln+'행 최상위 표시 오류');
+      const st=r.style;
+      if (r.tag==='SSS' && (!(c.BaseType instanceof Set) || st.SetFontSize!=='45' ||
+            !['Red','Pink'].includes(st.PlayEffect) || st.MinimapIcon!=='0 '+st.PlayEffect+' Star')) fail(r.ln+'행 최상위 표시 오류');
+      if(st.SetTextColor && st.SetBackgroundColor && st.PlayEffect!=='Red'){
+        const a=luminance(st.SetTextColor.split(' ')), b=luminance(st.SetBackgroundColor.split(' '));
+        if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<4.5)fail(r.ln+'행 이름표 대비 부족');
+      }
+      if(st.MinimapIcon && st.PlayEffect && st.MinimapIcon.split(' ')[1]!==st.PlayEffect.split(' ')[0])fail(r.ln+'행 광선과 아이콘 색 불일치');
       continue;
     }
     hides.push(r);
@@ -330,9 +641,15 @@ function safetyAudit(code, classes) {
     const clean=c.Corrupted==='False' && c.Mirrored==='False' && c.Sockets==='= 0' && c.Quality==='= 0';
     const selected=base && r.keys.size===7 && [...base].every(x=>low.has(x)) &&
       ((c.AreaLevel==='>= 65' && c.Rarity==='Normal') || (c.AreaLevel==='>= 80' && c.Rarity==='Magic'));
-    const strict=group && r.keys.size===8 && [...group].every(x=>equip.has(x)) &&
-      c.AreaLevel==='>= 80' && c.DropLevel==='<= 50' && c.Rarity==='Normal';
-    if (!clean || !(selected||strict)) fail(r.ln+'행 허용 범위를 벗어난 Hide');
+    const gear=group && r.keys.size===8 && [...group].every(x=>equip.has(x)) && c.Rarity==='Normal' &&
+      ((c.AreaLevel==='>= 80' && c.DropLevel==='<= 50')||(c.AreaLevel==='>= 65' && c.DropLevel==='<= 30'));
+    const flasks=base && group && r.keys.size===8 && c.AreaLevel==='>= 65' && c.Rarity==='Normal Magic' &&
+      [...group].every(x=>['Life Flasks','Mana Flasks'].includes(x)) &&
+      [...base].every(x=>/^(Lesser|Medium|Greater|Grand|Giant|Colossal|Gargantuan|Transcendent) (Life|Mana) Flask$/.test(x));
+    const single=base?.size===1 && group?.size===1 && group.has('Stackable Currency') && r.keys.size===4 &&
+      c.StackSize==='= 1' && ((base.has('Scroll of Wisdom') && c.AreaLevel==='>= 65') ||
+       (base.has('Transmutation Shard') && c.AreaLevel==='>= 80'));
+    if (!single && !(clean && (selected||gear||flasks))) fail(r.ln+'행 허용 범위를 벗어난 Hide');
   }
   if (errors.length) return result();
 
@@ -366,11 +683,26 @@ function safetyAudit(code, classes) {
     ['Tattered Robe','Body Armours','KEEP',{Sockets:1}],
     ['Tattered Robe','Body Armours','KEEP',{Corrupted:true}],
     ['Tattered Robe','Body Armours','KEEP',{Mirrored:true}],
+    ['Tattered Robe','Body Armours','KEEP',{Rarity:'Rare'}],
+    ['Scroll of Wisdom','Stackable Currency','KEEP',{AlwaysShow:true}],
+    ['Gargantuan Life Flask','Life Flasks','S',{Rarity:'Unique'}],
+    ['Gargantuan Mana Flask','Mana Flasks','KEEP',{Quality:1}],
+    ['Ultimate Life Flask','Life Flasks','KEEP'],
+    ['Ultimate Mana Flask','Mana Flasks','KEEP'],
+    ['Scroll of Wisdom','Stackable Currency','KEEP',{StackSize:2}],
+    ['Transmutation Shard','Stackable Currency','KEEP',{StackSize:2}],
+    ['Chance Shard','Stackable Currency','KEEP'],
+    ['Exalted Orb','Stackable Currency','A'],
     ["Sevira's First Signet",'Quest Items','Q'],
     ["Sevira's First Signet",'Pinnacle Keys','SS'],
     ['__future_quest__','Quest Items','Q'],
     ['__future_base__','__future_class__','KEEP']
   ];
+  if(hides.some(r=>r.when.StackSize||r.when.Rarity==='Normal Magic'||r.when.DropLevel==='<= 30')){
+    for(const flag of ['AnyEnchantment','FracturedItem','UnidentifiedItemTier']){
+      examples.push(['Tattered Robe','Body Armours','KEEP',{[flag]:flag==='UnidentifiedItemTier'?2:true}]);
+    }
+  }
   for (const AreaLevel of zones) for (const [BaseType,Class,tier,props] of examples) {
     const item={BaseType,Class,AreaLevel,ItemLevel:82,DropLevel:1,StackSize:1,Rarity:'Normal',...props};
     const first=blocks.find(r=>hit(r,item));
@@ -417,6 +749,9 @@ function preflight(text){
  res.ok=!res.errors.length;return res;
 }
 function validSettings(c){
+ if(c?.cleanup!==undefined&&typeof c.cleanup!=='boolean')return false;
+ if(c?.extra!==undefined&&typeof c.extra!=='boolean')return false;
+ if(c?.theme!==undefined&&!['aurora','classic'].includes(c.theme))return false;
  if(!c||!['balanced','show','strict'].includes(c.mode)||!['bow','summon','all'].includes(c.build)||!['full','focus','off'].includes(c.volume))return false;
  if(!Number.isInteger(c.stack)||c.stack<2||c.stack>10||![-2,0,2].includes(c.size)||typeof c.fill!=='boolean')return false;
  if(![c.red,c.gold,c.mint].every(x=>typeof x==='string'&&/^#[a-fA-F0-9]{6}$/.test(x)))return false;
@@ -484,12 +819,34 @@ const bow=s=>item('Warmonger Bow','Bows',{Sockets:s});
 const gem=(lvl,spirit=true)=>item(spirit?'Uncut Spirit Gem':'Uncut Skill Gem','Skill Gems',{GemLevel:lvl});
 const belt=rarity=>item('Heavy Belt','Belts',{Rarity:rarity});
 const robes=item('Tattered Robe','Body Armours',{DropLevel:1,ItemLevel:30});
-const scenes=[
- [[bow(3),50,46],[money(div),21,27],[belt('Unique'),77,28],[money(ex,10),21,66],[belt('Normal'),79,57],[item('Breach Ring','Rings',{Rarity:'Magic'}),31,86],[item('Warmonger Bow','Bows',{Rarity:'Rare'}),69,82]],
- [[money('Mirror of Kalandra'),50,46],[money(ex),21,26],[money(ex,10),76,26],[gem(8),24,67],[gem(8,false),77,66],[money('Sovereign Iron'),47,86]],
- [[bow(2),21,28],[bow(3),77,28],[item('Greatsword','Two Hand Swords',{Sockets:2}),47,46],[item('Dueling Wand','Wands',{Sockets:2}),19,65],[item('Vile Robe','Body Armours',{Sockets:3}),78,61],[item('Greatsword','Two Hand Swords',{Sockets:3,Corrupted:true}),47,84]],
- [[robes,46,48],[gem(8),25,27],[money(ex),77,27],[belt('Normal'),23,70],[item('Warmonger Bow','Bows',{Rarity:'Rare'}),72,72],[money("Artificer's Orb"),48,88]]
-];
+const mapStone=n=>item('Waystone','Waystones',{WaystoneTier:n});
+const mirror=money('Mirror of Kalandra'), divine=money(div);
+const flask=attrs=>item('Gargantuan Life Flask','Life Flasks',attrs);
+const maps=[mapStone(14),mapStone(15),mapStone(16),money('Breach Splinter',4),money('Simulacrum Splinter',20),item('Gold','Stackable Currency',{StackSize:5000})];
+const junk=[money('Scroll of Wisdom'),money('Scroll of Wisdom',3),flask({}),flask({Quality:10}),money('Transmutation Shard'),money('Chance Shard')];
+Object.assign(labels,{'Scroll of Wisdom':'감정 주문서','Gold':'골드','Gargantuan Life Flask':'가르강튀아 생명력 플라스크','Waystone':'경로석','Transmutation Shard':'진화의 파편','Chance Shard':'기회의 파편','Simulacrum Splinter':'복제된 영토 파편','Breach Splinter':'균열 파편'});
+function scenesFor(stack){
+ const bigger=money(ex,stack),smaller=money(ex,stack-1);
+ return [
+  [mirror,divine,gem(20),bigger,belt('Unique'),money(ex)],
+  [bow(3),divine,belt('Unique'),bigger,belt('Normal'),item('Breach Ring','Rings',{Rarity:'Magic'}),item('Warmonger Bow','Bows',{Rarity:'Rare'})],
+  [money('Orb of Annulment'),smaller,bigger,gem(8),gem(8,false),money('Sovereign Iron')],
+  [item('Greatsword','Two Hand Swords',{Sockets:2}),bow(2),bow(3),item('Dueling Wand','Wands',{Sockets:2}),item('Vile Robe','Body Armours',{Sockets:3}),item('Greatsword','Two Hand Swords',{Sockets:3,Corrupted:true})],
+  [maps[2],maps[0],maps[1],maps[3],maps[4],maps[5]],
+  junk,
+  [robes,{...robes,Rarity:'Magic'},item('Tattered Robe','Body Armours',{Quality:1}),belt('Normal'),item('Warmonger Bow','Bows',{Rarity:'Rare'}),money("Artificer's Orb")]
+ ];
+}
+function labelName(a){
+ const name=asName(a.BaseType);
+ if(a.WaystoneTier)return name+' T'+a.WaystoneTier;
+ if(a.Quality)return '+'+a.Quality+'% '+name;
+ return (a.StackSize>1?fmt(a.StackSize)+'× ':'')+name;
+}
+const wideLayout=[[50,48],[20,29],[79,29],[21,71],[79,70],[50,87]];
+const sevenLayout=[[50,47],[20,28],[79,28],[21,62],[79,60],[30,85],[70,84]];
+const slimLayout=[[50,42],[27,17],[71,28],[29,60],[74,71],[48,88]];
+const narrowSeven=[[50,40],[27,15],[72,25],[29,54],[74,65],[28,79],[73,89]];
 
 function stone(canvas){const g=canvas.getContext('2d');let seed=801;
  const rng=()=>{seed=seed*16807%2147483647;return seed/2147483647};
@@ -524,6 +881,108 @@ function stone(canvas){const g=canvas.getContext('2d');let seed=801;
   }
  }
 }
+const lights={Red:'#FF4747',Yellow:'#FFC84C',Pink:'#FF47A6',Purple:'#B37AFF',Orange:'#FF8837',Cyan:'#36E9E0',Green:'#89F670',Blue:'#52A4FF',White:'#F7F8FF'};
+const shapeNames={Star:'별',Triangle:'삼각형',Diamond:'마름모',Hexagon:'육각형',Square:'사각형',Pentagon:'오각형',Kite:'연 모양',Raindrop:'물방울',Cross:'십자',Circle:'원'};
+const lightNames={Red:'빨간색',Yellow:'금빛',Pink:'분홍색',Purple:'보라색',Orange:'주황색',Cyan:'청록색',Green:'녹색',Blue:'파란색',White:'흰색'};
+const shapePaths={
+ Star:'M12 1 15.2 8 23 9 17 14.4 18.8 22 12 18 5.2 22 7 14.4 1 9 8.8 8Z',
+ Diamond:'M12 1 22 12 12 23 2 12Z',Triangle:'M12 2 23 21 1 21Z',Square:'M3 3H21V21H3Z',
+ Cross:'M9 2H15V9H22V15H15V22H9V15H2V9H9Z',Pentagon:'M12 1 23 9 19 22 5 22 1 9Z',
+ Hexagon:'M12 1 22 6 22 18 12 23 2 18 2 6Z',Kite:'M12 1 21 9 12 23 3 9Z',
+ Raindrop:'M12 1C9 6 4 10 4 15a8 8 0 0 0 16 0C20 10 15 6 12 1Z',
+ Circle:'M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20'
+};
+function mapIcon(icon){
+ const [size=0,color,shape]=icon||[];
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const path=document.createElementNS(svg.namespaceURI,'path');
+ svg.setAttribute('class','mapSymbol');
+ const pad=+size*3;
+ svg.setAttribute('viewBox',[-pad,-pad,24+2*pad,24+2*pad].join(' '));
+ svg.style.color=lights[color]||'#9a9cac';svg.setAttribute('aria-hidden','true');
+ path.setAttribute('d',shapePaths[shape]||'M2 11H22V13H2Z');path.setAttribute('fill','currentColor');
+ svg.append(path);return svg;
+}
+const rgba=x=>x?'rgba('+x.slice(0,3).join(',')+','+(+(x[3]??255)/255)+')':'transparent';
+const inkFor=a=>a.Class==='Stackable Currency'?native.currency:a.Class==='Skill Gems'?native.gem:native[a.Rarity];
+function setLabel(el,a,st){
+ const v=el.style;
+ v.setProperty('--fs',st.SetFontSize?.[0]||29);
+ v.setProperty('--ink',st.SetTextColor?rgba(st.SetTextColor):inkFor(a));
+ v.setProperty('--bd',rgba(st.SetBorderColor));
+ v.setProperty('--fill',st.SetBackgroundColor?rgba(st.SetBackgroundColor):'#08090de6');
+}
+function soundName(st){
+ const cue=st.PlayAlertSound||st.PlayAlertSoundPositional;
+ return cue?(st.PlayAlertSoundPositional?'방향음 ':'알림 ')+cue[0]+'번 / '+cue[1]:'추가음 없음';
+}
+function beamName(st){
+ const ray=st.PlayEffect;
+ return ray?lightNames[ray[0]]+(ray[1]?' 순간광':' 지속광'):'광선 없음';
+}
+// Painted preview of native effects. The exported file contains no image or audio assets.
+let fxRequest=0;
+function playLight(drops,still){
+ const canvas=$('fx'),w=canvas.clientWidth,h=canvas.clientHeight;
+ cancelAnimationFrame(fxRequest);
+ if(!w||!h||document.hidden)return;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+ const g=canvas.getContext('2d');g.scale(dpr,dpr);
+ const lamps=drops.filter(d=>d.r.style.PlayEffect&&d.r.action!=='Hide');
+ function halo(x,y,rx,ry,tint,alpha){
+   g.save();g.translate(x,y);g.scale(rx,ry);
+   const glow=g.createRadialGradient(0,0,0,0,0,1);
+   glow.addColorStop(0,tint);glow.addColorStop(.32,tint+'80');glow.addColorStop(1,tint+'00');
+   g.globalAlpha=alpha;g.fillStyle=glow;g.fillRect(-1,-1,2,2);g.restore();
+ }
+ function emit(d,t,i){
+   const st=d.r.style,[name,temp]=st.PlayEffect,hot=lights[name];
+   const top=d.r.band==='SSS',small=d.r.band==='S',s=(top?1.3:small ? .72 : 1)*Math.min(1,w/540);
+   const x=d.left*w/100,y=d.top*h/100+Math.max(10,16*s);
+   const power=temp?Math.max(0,Math.min(1,(2.45-t)*1.35)):1;
+   if(!power)return;
+   const len=Math.min(y+24,(top ? .59 : small ? .30 : d.top>54 ? .32 : .44)*h),m=.94+.06*Math.sin(4*t+i);
+   g.save();g.translate(x,y);g.globalCompositeOperation='lighter';
+   halo(0,0,136*s,40*s,hot,.49*power);
+   halo(0,-len*.25,82*s,len*.84,hot,.23*power);
+   halo(0,-len*.35,19*s,len*.87,hot,.61*power);
+   for(const [rad,alpha] of [[32,.08],[14,.22],[5,.53],[1.4,.97]]){
+     const light=g.createLinearGradient(0,-len,0,0);
+     light.addColorStop(0,hot+'00');light.addColorStop(.55,hot+'9c');light.addColorStop(.92,hot);light.addColorStop(1,'#FFFFFF');
+     const r=rad*s;
+     g.globalAlpha=alpha*power*m;g.fillStyle=light;g.beginPath();
+     g.moveTo(-r*.63,0);g.lineTo(-r*1.35,-len);g.lineTo(r*1.35,-len);g.lineTo(r*.63,0);g.fill();
+   }
+   for(let k=0;k<3;k++){
+     g.strokeStyle=hot;g.lineWidth=k?1:1.7;
+     const p=(t*.45+k*.33)%1;
+     g.globalAlpha=(1-p)*power*.38;
+     g.beginPath();g.ellipse(0,0,(24+74*p)*s,(8+20*p)*s,0,0,Math.PI*2);g.stroke();
+   }
+   const seed=k=>Math.abs(Math.sin(k*55.023+66.432*i+1.25)*9823.4)%1;
+   for(let k=0;k<(top?50:27);k++){
+     const p=(seed(k)+t*(.14+.2*seed(k+5)))%1;
+     const px=(seed(11*k+2)-.5)*72*s*(.55+p)+Math.sin(p*8+k)*s*6;
+     const r=(.36+seed(k+11)*1.1)*s;
+     g.globalAlpha=Math.sin(p*Math.PI)*power*.91;
+     g.fillStyle=k%3?hot:'#FFF5D5';
+     g.fillRect(px,-p*len,r,r*(k%4?1.45:3));
+     if(k%9===0)g.fillRect(px-1.7*r,-p*len+1.1*r,4.4*r,.65*r);
+   }
+   g.restore();
+ }
+ const start=performance.now();let last=-42;
+ function frame(time){
+   const t=(time-start)/1000;
+   if(time-last>=32||still){
+    last=time;g.clearRect(0,0,w,h);
+    lamps.forEach((d,i)=>emit(d,still ? .82 : t,i));
+   }
+   if(!still&&lamps.length&&t<4.5&&!document.hidden)fxRequest=requestAnimationFrame(frame);
+ }
+ frame(start);
+}
 const $=id=>document.getElementById(id);
 const make=(tag,str='',cl='')=>{const a=document.createElement(tag);a.textContent=str;if(cl)a.className=cl;return a};
 const button=(text,fn,cl='compact')=>{const b=make('button',text,cl);b.onclick=fn;return b};
@@ -540,15 +999,23 @@ function download(text,name,type='text/plain;charset=utf-8'){
 function tab(id){
  document.querySelectorAll('section.pane').forEach(p=>p.hidden=p.id!==id);
  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',id===b.dataset.tab);b.setAttribute('aria-pressed',String(id===b.dataset.tab))});
+ if(id==='preview')draw();
+ else cancelAnimationFrame(fxRequest);
+ if(id==='versus')drawComparison();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tab(b.dataset.go);document.querySelector('nav .on').focus()});
 const saved=get(LIVEKEY), past=get(NOWKEY);
 let historyList=Array.isArray(past)?past.slice(0,5).filter(verified):[];
 let state=validSettings(saved)?saved:historyList[0]?.config||structuredClone(defaults);
+if(!state.theme&&generate(state)===generate(classicDefaults))state=structuredClone(defaults);
 let source='',rules=[],audit=null,scene=0,pick=0,quote=get(PXKEY),tentative={},comparison=[];
-const ctrl=['build','mode','volume','stack','size','red','gold','mint','fill'];
+const ctrl=['build','mode','volume','stack','size','red','gold','mint','fill','extra','cleanup'];
 function sync(){
- for(const id of ctrl)if(id==='fill')$(id).checked=state.fill;else $(id).value=state[id];
+ for(const id of ctrl)if($(id).type==='checkbox')$(id).checked=!!state[id];else $(id).value=state[id];
+ for(const b of document.querySelectorAll('[data-theme]'))b.setAttribute('aria-pressed',String(b.dataset.theme===(state.theme||'classic')));
+ $('cleanup').disabled=state.mode==='show';
+ $('fillText').textContent=state.theme==='aurora'?'최상위·우선 품목에 강조 배경 사용':'최상위에만 강조 배경과 흰 글자';
 }
 function activate(next){
  if(!validSettings(next))throw Error('설정 형식이 잘못됐어.');
@@ -566,52 +1033,156 @@ function paintAudit(){
  $('auditMeta').textContent=audit.classes+'개 분류 · '+fmt(audit.checks)+'개 검사 항목 · 규칙 '+rules.length+'개';
 }
 function render(){
- $('stats').textContent='규칙 '+rules.length+'개 · 숨김 규칙 '+rules.filter(r=>r.action==='Hide').length+'개 · '+(loss?'저장 공간 제한':'검사 통과');
- $('scope').textContent=({show:'숨김 없이 강조와 크기만 조절해.',balanced:'지역 65부터 지정한 초반 일반 장비만 숨겨. 홈, 퀄리티, 타락, 복제, 빌드 예외는 계속 보여.',strict:'균형 기준에 더해 지역 80부터 지정한 초반 마법 장비와 드롭 레벨 50 이하 일반 장비도 선별해.'})[state.mode];
- $('legMint').style.setProperty('--edge',state.mint);$('legGold').style.setProperty('--edge',state.gold);
+ const strict=state.mode==='strict', aurora=state.theme==='aurora';
+ $('stats').textContent='규칙 '+rules.length+'개 · 숨김 '+rules.filter(r=>r.action==='Hide').length+'개 · '+(loss?'창을 닫기 전에 백업 파일을 저장해.':'검사 통과');
+ $('scope').textContent=state.mode==='show'?'모든 아이템을 표시해.':(state.cleanup?
+   '지역 65부터 초반 일반 장비, 드롭 레벨 30 이하 일반 장비, 하위 플라스크, 감정 주문서 낱장을 숨겨.':
+   '지역 65부터 지정한 초반 일반 장비만 숨겨.')+
+   (strict?' 지역 80부터 초반 마법 장비와 드롭 레벨 50 이하 일반 장비'+(state.cleanup?', 진화의 파편 낱개':'')+'도 숨겨.':'')+' 홈·퀄리티·타락·복제·관심 품목은 보호해.';
+ $('extraNote').textContent=state.extra?'추가 품목 63종, 상위 경로석, 파편 묶음, 골드, 특수 고유 장비와 젬을 따로 강조해.':'추가 강조를 끄면 초안의 등급 기준을 사용해.';
+ const reasons=[];
+ if(state.mode!=='show'){
+   reasons.push('지역 65부터 지정된 초반 일반 장비 22종을 정리해. 빌드에 맞는 무기와 보조 장비는 남겨.');
+   if(state.cleanup)reasons.push(
+    '지역 65부터 감정 주문서 낱장만 숨겨. 정복자 일반 리그 거래 표본에서 1엑잘당 약 112장이었어.',
+    '지역 65부터 하위 생명력·마나 플라스크 중 일반·마법만 숨겨. 레벨 60에 쓰는 최상급과 고유 플라스크는 남겨.',
+    '지역 65부터 드롭 레벨 30 이하의 일반 무기와 방어구를 정리해. 드롭 레벨은 그 장비가 처음 등장하는 레벨이야.');
+   if(strict){
+     reasons.push('지역 80부터 지정된 초반 마법 장비도 숨겨.','지역 80부터 일반 장비의 드롭 레벨 기준을 50으로 높여.');
+     if(state.cleanup)reasons.push('지역 80부터 진화의 파편 낱개만 숨겨. 오브를 만들려면 10개가 필요해서 묶음은 남겨.');
+   }
+ }
+ $('hideTitle').textContent='현재 숨김 기준과 이유 · '+reasons.length+'개';
+ $('hideReasons').replaceChildren(...reasons.map(reason=>make('li',reason,'note')));
+ const legend=aurora?[['Pink','Star','최상위'],['Yellow','Diamond','화폐'],['Purple','Raindrop','젬'],['Orange','Triangle','식별'],['Cyan','Diamond','확인']]:
+ [['Red','Star','최상위'],['Yellow','Diamond','우선'],['Cyan','Diamond','확인'],['Green','Cross','퀘스트']];
+ $('legend').replaceChildren(...legend.map(([c,s,k])=>{const el=make('span');el.append(mapIcon([0,c,s]),k);return el}));
  $('code').value=source;$('codeLen').textContent=source.trimEnd().split('\n').length+'줄';
  $('pins').replaceChildren(...state.watch.map(n=>button(asName(n)+' ×',()=>safeUpdate({...state,watch:state.watch.filter(x=>x!==n)}),'chip')));
  paintAudit();draw();listBackups();paintMarket();
+ if(!$('versus').hidden)drawComparison();
 }
-function draw(){
- const stage=$('stage'),area=+$('area').value,examples=scenes[scene];
- stage.querySelectorAll('.piece,.ray').forEach(x=>x.remove());
- let shown=0;const drops=examples.map(([x,left,top])=>{const a={...x,AreaLevel:area};return {a,left,top,r:resolve(rules,a)}});
- const ink=a=>a.Class==='Stackable Currency'?native.currency:a.Class==='Skill Gems'?native.gem:native[a.Rarity];
- const rgba=x=>x?'rgba('+x.slice(0,3).join(',')+','+(+(x[3]||255)/255)+')':'transparent';
- const color={Red:'#ff2024',Yellow:'#ffc942',Cyan:'#54eed0',Green:'#93ff68'};
- drops.forEach(({a,left,top,r},i)=>{
-   const style=r.style,hidden=r.action==='Hide';if(!hidden)shown++;
-   const loc='left:'+left+'%;top:'+top+'%;';
-   if(style.PlayEffect&&!style.PlayEffect.includes('Temp')){
-    const ray=make('div','','ray');ray.style.cssText=loc+'--hot:'+color[style.PlayEffect[0]];stage.append(ray)
-   }
-   const b=button('',()=>{pick=i;draw()},'piece');
-   const label=(a.StackSize>1?a.StackSize+'× ':'')+asName(a.BaseType);
-   b.style.cssText=loc+'--fs:'+(style.SetFontSize?.[0]||29)+';--ink:'+(hidden?'#9da4a7':style.SetTextColor?rgba(style.SetTextColor):ink(a))+';--bd:'+rgba(style.SetBorderColor)+';--fill:'+(style.SetBackgroundColor?rgba(style.SetBackgroundColor):'#07090bcc');
-   const inner=make('span',hidden?'숨김 · '+label:label);
-   if(hidden){inner.style.textDecoration='line-through';inner.style.opacity='.72'}
-   b.append(inner);b.setAttribute('aria-pressed',String(i===pick));b.setAttribute('aria-label',label+' '+r.desc);stage.append(b);
+function draw(focusPick=false){
+ if(!rules.length||$('preview').hidden)return;
+ const stage=$('stage'),area=+$('area').value,examples=scenesFor(state.stack)[scene];
+ stage.querySelectorAll('.piece').forEach(el=>el.remove());
+ const seven=examples.length===7;
+ const layout=stage.clientWidth<510?(seven?narrowSeven:slimLayout):(seven?sevenLayout:wideLayout);
+ const drops=examples.map((obj,i)=>{
+   const a={...obj,AreaLevel:area},[left,top]=layout[i];
+   return {a,left,top,r:resolve(rules,a)};
  });
- const {a,r}=drops[pick],st=r.style;
- const kind=a.GemLevel?a.GemLevel+'레벨':a.Class==='Stackable Currency'?a.StackSize+'개':({Normal:'일반',Magic:'마법',Rare:'희귀',Unique:'미확인 고유'})[a.Rarity]+' · i'+a.ItemLevel+(a.Sockets?' · '+a.Sockets+'홈':'')+(a.Corrupted?' · 타락':'');
- $('selected').textContent=asName(a.BaseType)+'　'+kind;
+ const visible=d=>d.r.action!=='Hide'||$('reveal').checked;
+ if(!drops[pick]||!visible(drops[pick]))pick=drops.findIndex(visible);
+ drops.forEach((drop,i)=>{
+  if(!visible(drop))return;
+  const {a,r,left,top}=drop,hidden=r.action==='Hide',label=labelName(a);
+  const b=button('',()=>{pick=i;draw(true)},'piece'+(hidden?' is-hidden':''));
+  b.style.left=left+'%';b.style.top=top+'%';
+  setLabel(b,a,r.style);
+  b.append(make('span',label));b.setAttribute('aria-pressed',String(i===pick));
+  b.setAttribute('aria-label',label+' · '+bandNames[r.band]+' · '+r.desc);
+  stage.append(b);
+  if(focusPick&&i===pick)b.focus({preventScroll:true});
+ });
+ // Fit long Korean labels within the playfield on narrow screens.
+ const width=stage.clientWidth;
+ let k=0;const els=stage.querySelectorAll('.piece');
+ for(const d of drops.filter(visible)){
+   const b=els[k++],half=b.offsetWidth/2+6;
+   d.left=Math.max(half,Math.min(width-half,width*d.left/100))*100/width;
+   b.style.left=d.left+'%';
+ }
+ playLight(drops,$('still').checked);
+ const {a,r}=drops[pick],st=r.style,icon=st.MinimapIcon;
+ const kind=a.GemLevel?a.GemLevel+'레벨':a.WaystoneTier?'T'+a.WaystoneTier:a.Class==='Stackable Currency'?fmt(a.StackSize)+'개':
+   ({Normal:'일반',Magic:'마법',Rare:'희귀',Unique:'미확인 고유'})[a.Rarity]+' · i'+a.ItemLevel+(a.Sockets?' · '+a.Sockets+'홈':'')+(a.Quality?' · 퀄리티 '+a.Quality+'%':'')+(a.Corrupted?' · 타락':'');
+ $('selected').textContent=asName(a.BaseType)+' · '+kind;
  $('badge').textContent=(r.band==='HIDE'?'':r.band+' · ')+bandNames[r.band];
- const icon={Star:'별',Triangle:'삼각형',Diamond:'마름모',Hexagon:'육각형',Square:'사각형',Pentagon:'오각형',Kite:'연 모양',Raindrop:'물방울',Cross:'십자',Circle:'원'};
- $('why').textContent=[r.desc,st.MinimapIcon?icon[st.MinimapIcon[2]]:'아이콘 없음',st.PlayEffect?st.PlayEffect.includes('Temp')?'순간광':'지속광':'광선 없음',st.PlayAlertSound?'경고음 '+st.PlayAlertSound[0]+'번 · '+st.PlayAlertSound[1]:'추가 경고음 없음'].join('　/　');
+ const tint=lights[icon?.[1]]||'#c0c0cb';
+ $('badge').style.color=tint;
+ $('selectedIcon').style.setProperty('--light',tint);$('selectedIcon').replaceChildren(mapIcon(icon));
+ $('why').textContent=[r.desc,icon?shapeNames[icon[2]]:'아이콘 없음',beamName(st),soundName(st)].join('  ·  ');
  $('rule').textContent='# '+r.ln+'행 · '+r.desc+'\n'+r.raw.join('\n');
+ const shown=drops.filter(d=>d.r.action!=='Hide').length;
  $('shown').textContent=shown+'개 표시 · '+(examples.length-shown)+'개 숨김';
  $('zone').textContent=area<65?'캠페인 · 육성 장비와 소모품을 넉넉히 표시해.':area<79?'전환 구간 · 빌드 장비를 보호하고 일반 장비를 작게 표시해.':area===79?'지역 79 · 미확인 희귀 3등급부터 강조해.':'엔드게임 · 미확인 희귀 4등급부터 강조하고 선호 베이스는 3등급도 챙겨.';
+}
+// Reference observations for these specific level-82 examples, not an alternate filter.
+// NeverSink 2-SEMI-STRICT DEFAULT 1.0.3b.2026.363.5, ordinary unenchanted drops.
+function comparisonData(view){
+ function sample(size,fg,bg,edge,beam,icon,cue){
+   const color=hex=>hex?rgb('#'+hex).split(' '):undefined;
+   return {action:'Show',style:{SetFontSize:[size],SetTextColor:color(fg),SetBackgroundColor:color(bg),
+     SetBorderColor:color(edge),PlayEffect:beam?.split(' '),MinimapIcon:icon?.split(' '),PlayAlertSound:cue?[cue,300]:undefined}};
+ }
+ const jackpot=sample(45,'ff0000','ffffff','ff0000','Red','0 Red Star',6);
+ const exalt=sample(40,'000000','f0b464','000000','White','2 White Circle',2);
+ const hide={action:'Hide',style:{}};
+ if(view==='maps')return [
+  [maps[0],sample(40,'000000','c8c8c8','000000','Yellow Temp','1 Yellow Square',4),3489],
+  [maps[1],sample(42,'000000','ebebeb','000000','Yellow','1 Red Square',5),3478],
+  [maps[2],sample(42,'911edc','ebdcf5','911edc','Red','0 Purple Square',5),3468],
+  [maps[3],sample(42,'000000','b44be1','000000','Purple','1 Orange Kite',2),4386],
+  [maps[4],sample(45,'ffffff','dc00ff','ffffff','Red','0 Red Kite',1),4362],
+  [maps[5],sample(40,'ffffff','141400','ffffff','Orange','1 Yellow Cross'),127]
+ ];
+ if(view==='clutter')return [
+  [junk[0],hide,3773],[junk[1],hide,3773],[junk[2],hide,2064],
+  [junk[3],sample(38,null,null,'b4b4b4'),1961],[junk[4],hide,3773],
+  [junk[5],sample(42,'000000','f58b57','000000','White','1 Yellow Circle',2),3735]
+ ];
+ return [
+   [mirror,jackpot,3702],[divine,jackpot,3702],[gem(20),jackpot,2910],
+   [money(ex),exalt,3746],[money(ex,10),exalt,3746],
+   [money('Orb of Annulment'),jackpot,3702],
+   [belt('Unique'),sample(42,'000000','bc6025','000000','Blue','1 Blue Star',3),4200]
+ ];
+}
+function drawComparison(){
+ const grid=$('styleGrid'),view=$('comparison').value;
+ const names=['네버싱크','MIN 초안',state.theme==='aurora'?'MIN 오로라 · 현재':'MIN 클래식 · 현재'];
+ const fixed=parseFilter(generate(classicDefaults));
+ const hdr=make('div','','sampleRow');
+ hdr.append(...names.map(title=>make('div',title,'sampleHead')));grid.replaceChildren(hdr);
+ for(const [a,ref,line] of comparisonData(view)){
+   const row=make('div','','sampleRow');
+   [ref,resolve(fixed,a),resolve(rules,a)].forEach((r,i)=>{
+     const cell=make('div','','sampleCell'),st=r.style,hidden=r.action==='Hide';
+     cell.append(make('small',names[i]));
+     const txt=(a.GemLevel?'Lv.'+a.GemLevel+' ':'')+labelName(a);
+     const label=make('div',txt,'sampleLabel'+(hidden?' dim':''));
+     setLabel(label,a,st);
+     const icon=st.MinimapIcon,meta=make('span',hidden?'숨김':beamName(st)+' · '+soundName(st),'sampleInfo');
+     cell.title=i===0?'첨부본 '+line+'행':r.desc;
+     if(icon){
+       meta.prepend(mapIcon(icon));
+       meta.setAttribute('aria-label','미니맵 '+lightNames[icon[1]]+' '+shapeNames[icon[2]]+' · '+meta.textContent);
+     }
+     if(st.PlayEffect){
+       const shaft=make('div','','shaft');shaft.style.setProperty('--light',lights[st.PlayEffect[0]]);
+       cell.append(shaft);
+     }
+     cell.append(label,meta);row.append(cell);
+   });
+   grid.append(row);
+ }
+ const notes={
+  loot:'네버싱크는 거울·신성한 오브·20레벨 정신력 젬에 같은 색과 알림을 사용해. 오로라 기본 설정은 별·마름모·물방울과 6·3·5번 소리로 구별해. 엑잘은 '+state.stack+'개부터 묶음 강조가 적용돼.',
+  maps:'추가 강조를 켜면 14등급은 순간광, 15등급부터 지속광으로 경로석을 구분해. 균열·복제된 영토 파편은 4·8·20개에서 강조가 달라져. 복제된 영토 파편은 낱개도 빛나.',
+  clutter:'균형 모드에서 잡템 정리를 켜면 지역 65부터 감정 주문서 낱장과 퀄리티가 없는 하위 플라스크가 숨겨져. 묶음, 고유 장비와 기회의 파편은 계속 보여.'
+ };
+ $('difference').textContent=notes[view]+' 비교 기준은 각 필터의 기본값이고, 마지막 열에는 현재 설정과 관심 품목도 반영돼.';
 }
 function listBackups(){
  const el=$('backups');el.replaceChildren();
  if(!historyList.length)el.append(make('p','새 버전을 저장하면 여기에 표시돼.','note'));
  for(const pack of historyList){
   const row=make('div'),left=make('div'),c=pack.config;
-  left.append(make('strong',stamp(pack.t)),make('p',({bow:'활',summon:'소환사',all:'범용'})[c.build]+' · '+({balanced:'균형',show:'전부 표시',strict:'집중'})[c.mode]+' · '+c.stack+'엑 · 관심 '+c.watch.length+'개','note'));
+  left.append(make('strong',stamp(pack.t)),make('p',(c.theme==='aurora'?'오로라':'클래식')+' · '+({bow:'활',summon:'소환사',all:'범용'})[c.build]+' · '+({balanced:'균형',show:'전부 표시',strict:'집중'})[c.mode]+' · '+c.stack+'엑 · 관심 '+c.watch.length+'개','note'));
   row.append(left,button('복구',()=>{
    if(!verified(pack)){notice('백업 무결성 검사에 실패했어.');return}
-   if(confirm('이 버전의 색상, 소리, 관심 품목, 시세 승격 설정으로 되돌릴까?')&&safeUpdate(structuredClone(pack.config)))notice('복구했어. 게임 반영은 계정용 코드 복사 후 저장해.')
+   if(confirm('이 버전의 색상, 소리, 관심 품목, 시세 승격 설정으로 되돌릴까?')&&safeUpdate({theme:'classic',...structuredClone(pack.config)}))notice('복구했어. 게임 반영은 계정용 코드 복사 후 저장해.')
   }),button('저장',()=>download(pack.text,'Min-POE2-backup.filter')));
   el.append(row);
  }
@@ -622,8 +1193,8 @@ function backup(){
  try{historyList=rotate(historyList,state,source);save(NOWKEY,historyList);listBackups();return true}
  catch(e){notice(e.message);return false}
 }
-$('backup').onclick=()=>{if(backup())notice('검사한 현재 버전을 백업했어.')};
-$('download').onclick=()=>{if(backup()){download(source,'Min-POE2.filter');notice('정상본을 백업하고 필터 저장을 요청했어.')}};
+$('backup').onclick=()=>{if(backup())notice(loss?'이 창에서만 보관돼. 백업 파일 저장을 눌러 줘.':'검사한 현재 버전을 백업했어.')};
+$('download').onclick=()=>{if(backup()){download(source,'Min-POE2.filter');notice(loss?'필터 저장을 요청했어. 백업 목록은 이 창에서만 보관돼.':'정상본을 백업하고 필터 저장을 요청했어.')}};
 $('copy').onclick=async()=>{
  if(!backup())return;
  const text=source;
@@ -695,7 +1266,7 @@ function acceptQuote(data){
  if(quote&&quote.end>data.end)throw Error('이미 더 최근 집계가 있어.');
  propose(data,state);quote=data;save(PXKEY,quote);paintMarket();if(Object.hasOwn(exchange,$('calcName').value))setCalcName();
 }
-function quoteFailure(e){paintMarket();$('priceStatus').textContent=(e.name==='AbortError'||e instanceof TypeError?'공식 시세 조회 실패':e.message)+' · 기존 등급 유지. 공식 JSON도 불러올 수 있어.';$('applyPrice').disabled=true}
+function quoteFailure(e){$('manualQuote').open=true;paintMarket();$('priceStatus').textContent=(e.name==='AbortError'||e instanceof TypeError?'공식 시세 조회 실패':e.message)+' · 기존 등급 유지. 공식 JSON도 불러올 수 있어.';$('applyPrice').disabled=true}
 $('fetch').onclick=async()=>{
  const h=digestHour();$('sourceLink').href=urlHour(h);
  if(quote?.end===h+3600){paintMarket();notice('이 시간대의 정상 집계가 이미 있어.');return}
@@ -708,13 +1279,31 @@ $('applyPrice').onclick=()=>{try{const add=propose(quote,state);if(!Object.keys(
  }catch(e){quoteFailure(e)}};
 $('pin').onclick=()=>{const n=$('watch').value;if(!n||state.watch.includes(n))return;if(state.watch.length>=20){notice('관심 품목은 20개까지 가능해.');return}safeUpdate({...state,watch:state.watch.concat(n)})};
 $('reset').onclick=()=>{if(confirm('기존 설정을 백업하고 시세 승격과 관심 목록을 포함한 모든 설정을 초기화할까?')&&backup())safeUpdate(structuredClone(defaults))};
-$('scene').onchange=()=>{scene=+$('scene').value;pick=0;draw()};$('area').onchange=draw;
+$('scene').onchange=()=>{scene=+$('scene').value;pick=0;draw()};
+for(const id of ['area','reveal','still'])$(id).onchange=()=>draw();
+$('still').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('replay').onclick=()=>draw();
+$('seeHidden').onclick=()=>{
+ $('reveal').checked=true;
+ $('scene').value=state.cleanup?'5':'6';$('scene').onchange();
+ $('stage').scrollIntoView({block:'center'});
+};
+$('comparison').onchange=()=>drawComparison();
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{
+ const theme=b.dataset.theme,old=state.theme||'classic';
+ if(theme===old)return;
+ const next={...state,theme};
+ for(const k of ['red','gold','mint'])if(state[k].toUpperCase()===palettes[old][k])next[k]=palettes[theme][k];
+ safeUpdate(next);
+});
+new ResizeObserver(()=>draw()).observe($('stage'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(fxRequest);else draw()});
 for(let i=2;i<=10;i++)option('stack',i,i+'개 이상');
 for(const n of catalog.bases.slice().sort((a,b)=>(!!labels[b])-(!!labels[a])||asName(a).localeCompare(asName(b),'ko')))option('watch',n,asName(n));
 $('watch').value='Warmonger Bow';
 for(const n of [...Object.keys(sizes),...Object.keys(exchange)])option('calcName',n,asName(n));
 option('calcName','other','직접 입력');
-for(const id of ctrl)$(id).onchange=()=>safeUpdate({...state,[id]:id==='fill'?$(id).checked:['size','stack'].includes(id)?+$(id).value:$(id).value});
+for(const id of ctrl)$(id).onchange=()=>safeUpdate({...state,[id]:$(id).type==='checkbox'?$(id).checked:['size','stack'].includes(id)?+$(id).value:$(id).value});
 $('sourceLink').href=urlHour(digestHour());
 stone($('floor'));tab('preview');
 if(!safeUpdate(state))safeUpdate(structuredClone(defaults));
