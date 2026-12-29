@@ -1,6 +1,7 @@
 # MIN / Path of Exile 2 / Aurora / Account + PC
 # Pink star: top | Yellow: valuables | Purple: gems & craft | Orange: inspect | Cyan: check
 # Mode balanced | Build bow | Sound full | Exalted threshold 10
+# Persistent orb beams: Exalted Cyan | Annulment Blue
 # Endgame cleanup enabled. Level 65+ only. Pinned bases and protected items take priority.
 # Additional highlights enabled for materials, waystones, splinters and special drops.
 # Priority is a user preference. No price feed or external sound files.
@@ -610,18 +611,31 @@ Show
 Show
     BaseType == "Exalted Orb"
     StackSize >= 10
-    SetFontSize 37
+    SetFontSize 41
     SetTextColor 167 255 245 255
     SetBackgroundColor 5 35 43 255
     SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
+    PlayEffect Cyan
     MinimapIcon 1 Cyan Diamond
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 주요 화폐 묶음 · 소멸의 오브
+Show
+    BaseType == "Orb of Annulment"
+    StackSize >= 3
+    SetFontSize 39
+    SetTextColor 200 230 255 255
+    SetBackgroundColor 10 33 86 255
+    SetBorderColor 90 167 255 255
+    PlayEffect Blue
+    MinimapIcon 1 Blue Diamond
     PlayAlertSoundPositional 2 90
     DisableDropSoundIfAlertSound
 
 # [S] 주요 화폐 묶음
 Show
-    BaseType == "Chaos Orb" "Orb of Annulment" "Greater Exalted Orb" "Greater Chaos Orb"
+    BaseType == "Chaos Orb" "Greater Exalted Orb" "Greater Chaos Orb"
     StackSize >= 3
     SetFontSize 37
     SetTextColor 167 255 245 255
@@ -901,9 +915,22 @@ Show
     PlayEffect Cyan Temp
     MinimapIcon 1 Cyan Square
 
+# [S] 추가 확인 · 제작 화폐 · 소멸의 오브
+Show
+    BaseType == "Orb of Annulment"
+    Class == "Stackable Currency" "Incubators"
+    SetFontSize 39
+    SetTextColor 200 230 255 255
+    SetBackgroundColor 10 33 86 255
+    SetBorderColor 90 167 255 255
+    PlayEffect Blue
+    MinimapIcon 1 Blue Diamond
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
 # [S] 추가 확인 · 제작 화폐
 Show
-    BaseType == "Orb of Annulment" "Orb of Extraction" "Architect's Orb" "Kamasa's Orb of Sacrifice" "Vaal Cultivation Orb"
+    BaseType == "Orb of Extraction" "Architect's Orb" "Kamasa's Orb of Sacrifice" "Vaal Cultivation Orb"
     Class == "Stackable Currency" "Incubators"
     SetFontSize 37
     SetTextColor 167 255 245 255
@@ -1042,9 +1069,29 @@ Show
     SetBackgroundColor 8 10 16 235
     SetBorderColor 88 100 103 255
 
+# [A] 실사용 화폐 · 엑잘티드 오브
+Show
+    BaseType == "Exalted Orb"
+    SetFontSize 37
+    SetTextColor 167 255 245 255
+    SetBackgroundColor 5 35 43 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 2 Cyan Diamond
+
+# [A] 실사용 화폐 · 소멸의 오브
+Show
+    BaseType == "Orb of Annulment"
+    SetFontSize 37
+    SetTextColor 200 230 255 255
+    SetBackgroundColor 10 33 86 255
+    SetBorderColor 90 167 255 255
+    PlayEffect Blue
+    MinimapIcon 2 Blue Diamond
+
 # [A] 실사용 화폐
 Show
-    BaseType == "Exalted Orb" "Chaos Orb" "Orb of Annulment" "Artificer's Orb" "Greater Jeweller's Orb" "Lesser Jeweller's Orb" "Greater Exalted Orb" "Greater Chaos Orb" "Greater Regal Orb" "Orb of Chance" "Regal Orb" "Vaal Orb" "Orb of Alchemy"
+    BaseType == "Chaos Orb" "Artificer's Orb" "Greater Jeweller's Orb" "Lesser Jeweller's Orb" "Greater Exalted Orb" "Greater Chaos Orb" "Greater Regal Orb" "Orb of Chance" "Regal Orb" "Vaal Orb" "Orb of Alchemy"
     SetFontSize 32
     SetBackgroundColor 8 10 16 235
     SetBorderColor 146 132 106 255

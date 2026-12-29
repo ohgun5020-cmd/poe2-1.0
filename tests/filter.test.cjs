@@ -34,9 +34,47 @@ assert.equal(has(gem(20), 'MinimapIcon'), '0 Purple Raindrop');
 assert.equal(has(mirror, 'PlayAlertSound'), '6 255');
 assert.equal(has(money(div), 'PlayAlertSound'), '3 200');
 assert.equal(has(gem(20), 'PlayAlertSound'), '5 185');
-assert.equal(has(money(ex, 1), 'PlayEffect'), undefined);
+const annul = 'Orb of Annulment';
+const previous = { ...defaults };
+delete previous.orbPillars;
+const previousText = generate(previous);
+assert.equal(createHash('sha256').update(previousText).digest('hex'), '514c8eef4da6588e6bdd29ff0fb095bfb0d81003d18bdcc8783b7a0180fa39d5');
+assert(verified({t:1, config:previous, text:previousText}));
+assert.equal(generate({...defaults,orbPillars:false}),previousText);
+assert(!validSettings({...defaults,orbPillars:'no'}));
+const former = rulesFor(previous);
+for (const key of ['SetFontSize','SetTextColor','SetBackgroundColor','SetBorderColor','PlayEffect']) {
+  assert.equal(has(money(ex), key), resolve(former, money(annul)).style[key].join(' '),key);
+}
+assert.equal(has(money(ex), 'MinimapIcon'), '2 Cyan Diamond');
+assert.equal(has(money(ex, 10), 'MinimapIcon'), '1 Cyan Diamond');
+assert.equal(has(money(ex), 'PlayAlertSoundPositional'), undefined);
 assert.equal(has(money(ex, 10), 'PlayAlertSoundPositional'), '2 90');
-assert.equal(has(money('Orb of Annulment'), 'PlayEffect'), 'Cyan');
+assert.equal(has(money(annul), 'PlayEffect'), 'Blue');
+assert.equal(has(money(annul), 'SetBackgroundColor'), '10 33 86 255');
+assert.equal(has(money(annul), 'SetTextColor'), '200 230 255 255');
+assert.equal(has(money(annul), 'SetBorderColor'), '90 167 255 255');
+assert.equal(has(money(annul), 'MinimapIcon'), '1 Blue Diamond');
+assert(!preflight(generate().replace('PlayEffect Cyan\n    MinimapIcon 2 Cyan Diamond', 'PlayEffect Cyan Temp\n    MinimapIcon 2 Cyan Diamond')).ok);
+assert(!preflight(generate().replace('PlayEffect Blue\n    MinimapIcon 1 Blue Diamond', 'PlayEffect Blue Temp\n    MinimapIcon 1 Blue Diamond')).ok);
+for (const theme of ['aurora','classic']) for (const extra of [true,false]) {
+  for (const overrides of [{}, {watch:[ex,annul,'Chaos Orb']}, ...['S','SS','SSS'].map(t=>({boost:{[ex]:t,[annul]:t,'Chaos Orb':t}}))]) {
+    const config = {...defaults,...palettes[theme],theme,extra,...overrides};
+    const after = rulesFor(config), before = rulesFor({...config,orbPillars:false});
+    const audit = preflight(generate(config));
+    assert(audit.ok, audit.errors.join(', '));
+    for(const [name,cap,color] of [[ex,10,'Cyan'],[annul,20,'Blue']])for(let n=1;n<=cap;n++){
+      const drop=money(name,n), a=resolve(after,drop), b=resolve(before,drop);
+      assert.equal(a.band,b.band);
+      assert.equal(a.style.PlayEffect.join(' '),color);
+      assert.equal(a.style.MinimapIcon[1],color);
+      for(const k of ['PlayAlertSound','PlayAlertSoundPositional','DisableDropSoundIfAlertSound'])assert.deepEqual(a.style[k],b.style[k]);
+    }
+    for(const name of ['Chaos Orb','Greater Exalted Orb','Perfect Exalted Orb','Orb of Extraction'])for(const n of [1,3,10]){
+      assert.deepEqual(resolve(after,money(name,n)).style,resolve(before,money(name,n)).style);
+    }
+  }
+}
 for (const [n, light] of [[13, undefined], [14, 'Cyan Temp'], [15, 'Blue'], [16, 'Blue'], [17, 'Blue']]) {
   assert.equal(has(mapStone(n), 'PlayEffect'), light);
 }
@@ -145,6 +183,9 @@ for(let stack=2;stack<=10;stack++){
   assert(!text.includes('CustomAlertSound') && !text.includes('Import '));
   assert.equal(resolve(rules,money(ex,stack-1)).band,'A');
   assert.equal(resolve(rules,money(ex,stack)).band,'S');
+  assert.equal(resolve(rules,money(ex,stack-1)).style.PlayEffect.join(' '),'Cyan');
+  assert.equal(resolve(rules,money(ex,stack)).style.PlayEffect.join(' '),'Cyan');
+  for(const n of [1,2,3,20])assert.equal(resolve(rules,money(annul,n)).style.PlayEffect.join(' '),'Blue');
   for(const r of rules){
     assert.equal(!!(r.style.PlayAlertSound||r.style.PlayAlertSoundPositional),!!r.style.DisableDropSoundIfAlertSound);
     if (volume==='focus'&&r.band==='S') assert(!r.style.PlayAlertSound&&!r.style.PlayAlertSoundPositional);

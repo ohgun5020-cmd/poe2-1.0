@@ -205,6 +205,8 @@ ol{margin:0;padding-left:20px}li{margin:7px 0}
  <p class="note" id="scope"></p>
  <div class="row"><label>내장 경고음<select id="volume"><option value="full">등급별</option><option value="focus">절제</option><option value="off">추가음 끔</option></select></label><label>글자 크기<select id="size"><option value="0">기본</option><option value="2">크게</option><option value="-2">작게</option></select></label></div>
  <label class="entry">엑잘티드 오브 묶음 강조<select id="stack"></select></label>
+ <label class="toggle"><input type="checkbox" id="orbPillars">엑잘·소멸 전용 색상과 지속광</label>
+ <p class="note" id="orbNote">엑잘은 청록색, 소멸은 파란색으로 한 개부터 계속 빛나.</p>
  <label class="toggle"><input type="checkbox" id="extra">주요 재료·경로석·파편 추가 강조</label>
  <p class="note" id="extraNote"></p>
  <div class="sep"></div>
@@ -293,7 +295,7 @@ const palettes={
  aurora:{red:'#B50656',gold:'#FFDB70',mint:'#4EEBDF'},
  classic:{red:classicDefaults.red,gold:classicDefaults.gold,mint:classicDefaults.mint}
 };
-const defaults={...classicDefaults,theme:'aurora',extra:true,cleanup:true,...palettes.aurora};
+const defaults={...classicDefaults,theme:'aurora',extra:true,cleanup:true,orbPillars:true,...palettes.aurora};
 const retiredFlasks=['Lesser','Medium','Greater','Grand','Giant','Colossal','Gargantuan','Transcendent']
  .flatMap(tier=>['Life','Mana'].map(pool=>tier+' '+pool+' Flask'));
 for(const name of retiredFlasks)if(!catalog.bases.includes(name))catalog.bases.push(name);
@@ -390,6 +392,20 @@ function auroraStyle(tier,kind,c,opts){
  }
  return lines;
 }
+// Preserve the matching rule's audio, even for a watchlist or a market promotion.
+const orbPalette={
+ 'Exalted Orb':{name:'엑잘티드 오브',color:'Cyan',ink:'#A7FFF5',bg:'#05232B',edge:'#4EEBDF'},
+ 'Orb of Annulment':{name:'소멸의 오브',color:'Blue',ink:'#C8E6FF',bg:'#0A2156',edge:'#5AA7FF'}
+};
+function orbStyle(orb,tier,c,normal){
+ const p=orbPalette[orb],star=tier==='SSS';
+ const size=star?45:Math.min(44,({SS:43,S:orb==='Exalted Orb'?41:39,A:37}[tier])+c.size);
+ const edge=p.color==='Cyan'&&c.theme==='aurora'?c.mint:p.edge;
+ const scale=star||tier==='SS'?0:tier==='A'?2:1;
+ return ['SetFontSize '+size,'SetTextColor '+rgb(p.ink),'SetBackgroundColor '+rgb(p.bg),
+  'SetBorderColor '+rgb(edge),'PlayEffect '+p.color,'MinimapIcon '+scale+' '+p.color+(star?' Star':' Diamond'),
+  ...normal.filter(s=>s.startsWith('PlayAlertSound')||s==='DisableDropSoundIfAlertSound')];
+}
 function generate(c=defaults){
  const aurora=c.theme==='aurora';
  const out=[aurora?'# MIN / Path of Exile 2 / Aurora / Account + PC':'# MIN / Path of Exile 2 1.0 / GFN / 2026-12-29',
@@ -398,11 +414,22 @@ function generate(c=defaults){
  '# Priority is a user preference. No price feed or external sound files.',''];
  if(c.extra)out.splice(3,0,'# Additional highlights enabled for materials, waystones, splinters and special drops.');
  if(c.cleanup&&c.mode!=='show')out.splice(3,0,'# Endgame cleanup enabled. Level 65+ only. Pinned bases and protected items take priority.');
+ if(c.orbPillars)out.splice(3,0,'# Persistent orb beams: Exalted Cyan | Annulment Blue');
  function add(tier,kind,title,when,opts={}){
-  const a=(aurora?auroraStyle:classicStyle)(tier,kind,c,opts);
+  const normal=(aurora?auroraStyle:classicStyle)(tier,kind,c,opts);
+  const a=opts.orb?orbStyle(opts.orb,tier,c,normal):normal;
   out.push('# ['+tier+'] '+title,(tier==='HIDE'?'Hide':'Show'),...when.concat(a).map(l=>'    '+l),'');
  }
- const put=(tier,kind,title,names,extra=[],opts={})=>add(tier,kind,title,[base(names),...extra],opts);
+ function put(tier,kind,title,names,extra=[],opts={}){
+   // Split only exact base names, preserving priority and every stack/class condition.
+   const rest=[];
+   for(const name of names.split('|')){
+     if(!c.orbPillars||!Object.hasOwn(orbPalette,name)){rest.push(name);continue}
+     const label=title.includes(orbPalette[name].name)?title:title+' · '+orbPalette[name].name;
+     add(tier,kind,label,[base(name),...extra],{...opts,orb:name});
+   }
+   if(rest.length)add(tier,kind,title,[base(rest.join('|')),...extra],opts);
+ }
  const signal={chime:true,beam:true};
  function promote(b){
    const names=Object.keys(c.boost||{}).filter(n=>c.boost[n]===b).sort();
@@ -599,7 +626,10 @@ function safetyAudit(code, classes) {
       valid=(v.length===3||v.length===4) && v.every(x=>number(x,0,255));
       if (k==='SetTextColor'){
         const allowed={SSS:['255 255 255','0 0 0'],SS:['255 255 255','0 0 0','218 236 255'],S:['167 255 245','218 236 255','230 207 255','255 225 168']};
-        if (!allowed[b.tag]?.includes(v.slice(0,3).join(' ')) || v[3] && v[3]!=='255')fail(ln+'행 허용 범위를 벗어난 글자색');
+        const bases=b.when.BaseType,ink=v.slice(0,3).join(' ');
+        const orb=bases?.size===1 && ((bases.has('Exalted Orb')&&ink==='167 255 245') ||
+                                     (bases.has('Orb of Annulment')&&ink==='200 230 255'));
+        if ((!orb&&!allowed[b.tag]?.includes(ink)) || v[3] && v[3]!=='255')fail(ln+'행 허용 범위를 벗어난 글자색');
       }
     } else if (k==='SetFontSize') {
       valid=number(val,1,45);
@@ -627,8 +657,9 @@ function safetyAudit(code, classes) {
     if (!r.hide) {
       if (!r.tests.length && r!==last) fail(r.ln+'행 전체 표시가 후속 규칙 차단');
       const st=r.style;
+      const orbColor=c.BaseType?.size===1 && (c.BaseType.has('Exalted Orb')?'Cyan':c.BaseType.has('Orb of Annulment')?'Blue':null);
       if (r.tag==='SSS' && (!(c.BaseType instanceof Set) || st.SetFontSize!=='45' ||
-            !['Red','Pink'].includes(st.PlayEffect) || st.MinimapIcon!=='0 '+st.PlayEffect+' Star')) fail(r.ln+'행 최상위 표시 오류');
+            (!['Red','Pink'].includes(st.PlayEffect)&&st.PlayEffect!==orbColor) || st.MinimapIcon!=='0 '+st.PlayEffect+' Star')) fail(r.ln+'행 최상위 표시 오류');
       if(st.SetTextColor && st.SetBackgroundColor && st.PlayEffect!=='Red'){
         const a=luminance(st.SetTextColor.split(' ')), b=luminance(st.SetBackgroundColor.split(' '));
         if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<4.5)fail(r.ln+'행 이름표 대비 부족');
@@ -664,6 +695,15 @@ function safetyAudit(code, classes) {
   }
   // Independently resolve the first matching rule, allowing promotions.
   const rank={KEEP:0,B:1,A:2,S:3,SS:4,SSS:5,Q:6};
+  if(code.includes('# Persistent orb beams:')){
+    for(const [BaseType,max,color] of [['Exalted Orb',10,'Cyan'],['Orb of Annulment',20,'Blue']]){
+      for(let StackSize=1;StackSize<=max;StackSize++){
+        const first=blocks.find(r=>hit(r,{BaseType,StackSize,Class:'Stackable Currency',AreaLevel:82,Rarity:'Normal'}));
+        ++checks;
+        if(first?.style.PlayEffect!==color || first?.style.MinimapIcon?.split(' ')[1]!==color)fail(BaseType+' 지속광 또는 아이콘 오류');
+      }
+    }
+  }
   const examples=[
     ['Mirror of Kalandra','Stackable Currency','SSS'],
     ["Hinekora's Lock",'Stackable Currency','SSS'],
@@ -749,6 +789,7 @@ function preflight(text){
  res.ok=!res.errors.length;return res;
 }
 function validSettings(c){
+ if(c?.orbPillars!==undefined&&typeof c.orbPillars!=='boolean')return false;
  if(c?.cleanup!==undefined&&typeof c.cleanup!=='boolean')return false;
  if(c?.extra!==undefined&&typeof c.extra!=='boolean')return false;
  if(c?.theme!==undefined&&!['aurora','classic'].includes(c.theme))return false;
@@ -828,7 +869,7 @@ Object.assign(labels,{'Scroll of Wisdom':'감정 주문서','Gold':'골드','Gar
 function scenesFor(stack){
  const bigger=money(ex,stack),smaller=money(ex,stack-1);
  return [
-  [mirror,divine,gem(20),bigger,belt('Unique'),money(ex)],
+  [mirror,divine,gem(20),money(ex),money('Orb of Annulment'),bigger],
   [bow(3),divine,belt('Unique'),bigger,belt('Normal'),item('Breach Ring','Rings',{Rarity:'Magic'}),item('Warmonger Bow','Bows',{Rarity:'Rare'})],
   [money('Orb of Annulment'),smaller,bigger,gem(8),gem(8,false),money('Sovereign Iron')],
   [item('Greatsword','Two Hand Swords',{Sockets:2}),bow(2),bow(3),item('Dueling Wand','Wands',{Sockets:2}),item('Vile Robe','Body Armours',{Sockets:3}),item('Greatsword','Two Hand Swords',{Sockets:3,Corrupted:true})],
@@ -1009,12 +1050,14 @@ const saved=get(LIVEKEY), past=get(NOWKEY);
 let historyList=Array.isArray(past)?past.slice(0,5).filter(verified):[];
 let state=validSettings(saved)?saved:historyList[0]?.config||structuredClone(defaults);
 if(!state.theme&&generate(state)===generate(classicDefaults))state=structuredClone(defaults);
+state={orbPillars:true,...state};
 let source='',rules=[],audit=null,scene=0,pick=0,quote=get(PXKEY),tentative={},comparison=[];
-const ctrl=['build','mode','volume','stack','size','red','gold','mint','fill','extra','cleanup'];
+const ctrl=['build','mode','volume','stack','size','red','gold','mint','fill','extra','cleanup','orbPillars'];
 function sync(){
  for(const id of ctrl)if($(id).type==='checkbox')$(id).checked=!!state[id];else $(id).value=state[id];
  for(const b of document.querySelectorAll('[data-theme]'))b.setAttribute('aria-pressed',String(b.dataset.theme===(state.theme||'classic')));
  $('cleanup').disabled=state.mode==='show';
+ $('orbNote').hidden=!state.orbPillars;
  $('fillText').textContent=state.theme==='aurora'?'최상위·우선 품목에 강조 배경 사용':'최상위에만 강조 배경과 흰 글자';
 }
 function activate(next){
@@ -1168,7 +1211,7 @@ function drawComparison(){
    grid.append(row);
  }
  const notes={
-  loot:'네버싱크는 거울·신성한 오브·20레벨 정신력 젬에 같은 색과 알림을 사용해. 오로라 기본 설정은 별·마름모·물방울과 6·3·5번 소리로 구별해. 엑잘은 '+state.stack+'개부터 묶음 강조가 적용돼.',
+  loot:'네버싱크 기본판은 엑잘티드 오브(D)에 흰색, 소멸의 오브(S)에 빨간색 지속광을 사용해. '+(state.orbPillars?'MIN은 한 개부터 엑잘은 청록색, 소멸은 파란색 기둥이 남아. ':'')+'엑잘은 '+state.stack+'개부터 묶음 강조가 적용돼.',
   maps:'추가 강조를 켜면 14등급은 순간광, 15등급부터 지속광으로 경로석을 구분해. 균열·복제된 영토 파편은 4·8·20개에서 강조가 달라져. 복제된 영토 파편은 낱개도 빛나.',
   clutter:'균형 모드에서 잡템 정리를 켜면 지역 65부터 감정 주문서 낱장과 퀄리티가 없는 하위 플라스크가 숨겨져. 묶음, 고유 장비와 기회의 파편은 계속 보여.'
  };
@@ -1182,7 +1225,7 @@ function listBackups(){
   left.append(make('strong',stamp(pack.t)),make('p',(c.theme==='aurora'?'오로라':'클래식')+' · '+({bow:'활',summon:'소환사',all:'범용'})[c.build]+' · '+({balanced:'균형',show:'전부 표시',strict:'집중'})[c.mode]+' · '+c.stack+'엑 · 관심 '+c.watch.length+'개','note'));
   row.append(left,button('복구',()=>{
    if(!verified(pack)){notice('백업 무결성 검사에 실패했어.');return}
-   if(confirm('이 버전의 색상, 소리, 관심 품목, 시세 승격 설정으로 되돌릴까?')&&safeUpdate({theme:'classic',...structuredClone(pack.config)}))notice('복구했어. 게임 반영은 계정용 코드 복사 후 저장해.')
+   if(confirm('이 버전의 색상, 소리, 관심 품목, 시세 승격 설정으로 되돌릴까?')&&safeUpdate({theme:'classic',orbPillars:false,...structuredClone(pack.config)}))notice('복구했어. 게임 반영은 계정용 코드 복사 후 저장해.')
   }),button('저장',()=>download(pack.text,'Min-POE2-backup.filter')));
   el.append(row);
  }
