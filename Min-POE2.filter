@@ -1,10 +1,36 @@
 # MIN / Path of Exile 2 / Aurora / Account + PC
 # Pink star: top | Yellow: valuables | Purple: gems & craft | Orange: inspect | Cyan: check
 # Mode balanced | Build bow | Sound full | Exalted threshold 10
+# Priority drops enabled for uncommon bases, unique candidates and secondary supplies.
+# Crafting beams (SSS SS S): Red Green White
 # Persistent orb beams: Exalted Cyan | Annulment Blue
 # Endgame cleanup enabled. Level 65+ only. Pinned bases and protected items take priority.
 # Additional highlights enabled for materials, waystones, splinters and special drops.
 # Priority is a user preference. No price feed or external sound files.
+
+# Adapted tier data from NeverSink's Filter for PoE2 (1.0.3b.2026.363.5)
+# https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2
+# MIT License
+#
+# Copyright (c) 2026 NeverSink
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 
 # [Q] 퀘스트와 지역 전용 아이템
 Show
@@ -82,10 +108,10 @@ Show
     Sockets >= 3
     SetFontSize 45
     SetTextColor 255 255 255 255
-    SetBackgroundColor 181 6 86 255
-    SetBorderColor 255 224 243 255
-    PlayEffect Pink
-    MinimapIcon 0 Pink Star
+    SetBackgroundColor 148 13 41 255
+    SetBorderColor 255 174 150 255
+    PlayEffect Red
+    MinimapIcon 0 Red Star
     PlayAlertSound 6 255
     DisableDropSoundIfAlertSound
 
@@ -194,12 +220,13 @@ Show
     Mirrored False
     ItemLevel >= 82
     Sockets >= 3
-    SetFontSize 42
-    SetBackgroundColor 28 16 52 255
-    SetBorderColor 186 147 255 255
-    PlayEffect Purple
-    MinimapIcon 0 Purple Pentagon
-    PlayAlertSound 8 150
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
     DisableDropSoundIfAlertSound
 
 # [SS] 82레벨 이상 일반 2홈 제작 베이스
@@ -210,12 +237,13 @@ Show
     Mirrored False
     ItemLevel >= 82
     Sockets >= 2
-    SetFontSize 42
-    SetBackgroundColor 28 16 52 255
-    SetBorderColor 186 147 255 255
-    PlayEffect Purple
-    MinimapIcon 0 Purple Pentagon
-    PlayAlertSound 8 150
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
     DisableDropSoundIfAlertSound
 
 # [SS] 80레벨 이상 일반 3홈 대검
@@ -226,12 +254,13 @@ Show
     Mirrored False
     ItemLevel >= 80
     Sockets >= 3
-    SetFontSize 42
-    SetBackgroundColor 28 16 52 255
-    SetBorderColor 186 147 255 255
-    PlayEffect Purple
-    MinimapIcon 0 Purple Pentagon
-    PlayAlertSound 8 150
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
     DisableDropSoundIfAlertSound
 
 # [SS] 일반 3홈 끔찍한 로브
@@ -241,12 +270,644 @@ Show
     Corrupted False
     Mirrored False
     Sockets >= 3
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 82레벨 이상 일반 3홈 활 또는 쇠뇌
+Show
+    BaseType == "Obliterator Bow" "Extravagant Crossbow"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    ItemLevel >= 82
+    Sockets >= 3
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 82레벨 이상 일반 2홈 단검 또는 셉터
+Show
+    BaseType == "Spectral Kris" "Rattling Sceptre"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    ItemLevel >= 82
+    Sockets >= 2
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 기회의 오브용 일반 허리띠
+Show
+    BaseType == "Heavy Belt" "Utility Belt"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 아이템 레벨 81 이상 · 일반 대검과 황금 목걸이
+Show
+    BaseType == "Greatsword" "Gold Amulet"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    ItemLevel >= 81
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 아이템 레벨 82 이상 · 일반 상위 제작 베이스
+Show
+    BaseType == "Warmonger Bow" "Sinister Quarterstaff" "Vile Robe" "Sekhema Sandals" "Ancestral Tiara" "Crescent Dagger" "Plate Piercer" "Massive Mitts" "Tasalian Greaves" "Prismatic Ring" "Solar Amulet" "Golden Charm" "Ruby Charm" "Refined Breach Ring"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    ItemLevel >= 82
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 일반 무기와 방어구 · 퀄리티 25% 이상
+Show
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Quality >= 25
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 우선 식별 · 상위 고유 베이스
+Show
+    BaseType == "Aberrant Sledge" "Abyss Tablet" "Anemic Flask" "Chain Tiara" "Commander Sword" "Composite Bow" "Conqueror Plate" "Crucible Tower Shield" "Cursed Blade" "Emerald" "Gargantuan Mana Flask" "Golden Charm" "Grand Manchettes" "Incense Relic" "Lamellar Mail" "Lavish Crown" "Maji Platemail" "Ornate Gauntlets" "Ornate Ringmail" "Ring" "Ruby" "Runic Fork" "Sacred Focus" "Sapphire" "Silver Charm" "Stone Charm" "Tethering Bands" "Time-Lost Diamond" "Timeless Jewel" "Transcendent Mana Flask" "Unset Ring" "Vampiric Longsword" "Vase Relic" "Vermeil Circlet" "Winged Dagger"
+    Rarity Unique
     SetFontSize 42
-    SetBackgroundColor 28 16 52 255
-    SetBorderColor 186 147 255 255
-    PlayEffect Purple
-    MinimapIcon 0 Purple Pentagon
-    PlayAlertSound 8 150
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 상위 서판과 보스 입장 재료
+Show
+    BaseType == "Abyss Tablet" "Ritual Tablet" "An Audience with the King" "Deadly Fate" "Raven's Reflection" "Victorious Fate"
+    Rarity Normal Magic Rare
+    SetFontSize 42
+    SetTextColor 0 0 0 255
+    SetBackgroundColor 255 219 112 255
+    SetBorderColor 255 244 205 255
+    PlayEffect Yellow
+    MinimapIcon 0 Yellow Square
+    PlayAlertSound 3 200
+    DisableDropSoundIfAlertSound
+
+# [SS] 올로스와 의식의 보관실 열쇠
+Show
+    BaseType == "Olroth's Reliquary Key" "Ritualistic Reliquary Key"
+    SetFontSize 42
+    SetTextColor 0 0 0 255
+    SetBackgroundColor 255 219 112 255
+    SetBorderColor 255 244 205 255
+    PlayEffect Yellow
+    MinimapIcon 0 Yellow Square
+    PlayAlertSound 3 200
+    DisableDropSoundIfAlertSound
+
+# [SS] 보상이 붙은 새겨진 결전
+Show
+    BaseType == "Inscribed Ultimatum"
+    Rarity Magic Rare Unique
+    SetFontSize 42
+    SetTextColor 0 0 0 255
+    SetBackgroundColor 255 219 112 255
+    SetBorderColor 255 244 205 255
+    PlayEffect Yellow
+    MinimapIcon 0 Yellow Square
+    PlayAlertSound 3 200
+    DisableDropSoundIfAlertSound
+
+# [SS] 특수 주화와 낚싯대
+Show
+    Class == "Coin" "Fishing Rods"
+    Rarity Normal Magic Rare
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 이중 타락한 장비
+Show
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands" "Quivers" "Amulets" "Belts" "Rings" "Charms" "Jewels"
+    Rarity Normal Magic Rare
+    TwiceCorrupted True
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 특수 제작 베이스 · 일반 등급
+Show
+    BaseType == "Aberrant Sledge" "Absent Amulet" "Abyssal Signet" "Ancient Gauntlets" "Ancient Leggings" "Ancient Mail" "Ancient Visor" "Anemic Flask" "Biostatic Ring" "Corona Amulet" "Diamond" "Distorted Amulet" "Dusk Amulet" "Dusk Ring" "Enriched Bloodstone Amulet" "Enriched Crimson Amulet" "Forking Belt" "Glacial Fortress" "Gloam Amulet" "Gloam Ring" "Grasping Mail" "Grasping Ring" "Heartwood Shortbow" "Invoking Belt" "Kinetic Ring" "Lament Amulet" "Loaded Belt" "Mnemonic Ring" "Oneiric Ring" "Ornate Ringmail" "Pearlescent Amulet" "Penumbra Amulet" "Penumbra Ring" "Perching Staff" "Portent Amulet" "Primal Markings" "Primordial Blade" "Refined Breach Ring" "Reflecting Staff" "Runic Fork"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 특수 제작 베이스 · 일반 등급
+Show
+    BaseType == "Sacrificial Regalia" "Scarlet Pendant" "Sinew Belt" "Stalking Belt" "Tenebrous Amulet" "Tenebrous Crown" "Tenebrous Ring" "Time-Lost Diamond" "Twisted Amulet" "Twisted Wand" "Two-Stone Ring" "Venerable Defender" "Veridical Chain" "Vitalic Ring" "Warding Quarterstaff"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 특수 베이스 확인
+Show
+    BaseType == "Aberrant Sledge" "Absent Amulet" "Abyssal Signet" "Ancient Gauntlets" "Ancient Leggings" "Ancient Mail" "Ancient Visor" "Anemic Flask" "Biostatic Ring" "Corona Amulet" "Diamond" "Distorted Amulet" "Dusk Amulet" "Dusk Ring" "Enriched Bloodstone Amulet" "Enriched Crimson Amulet" "Forking Belt" "Glacial Fortress" "Gloam Amulet" "Gloam Ring" "Grasping Mail" "Grasping Ring" "Heartwood Shortbow" "Invoking Belt" "Kinetic Ring" "Lament Amulet" "Loaded Belt" "Mnemonic Ring" "Oneiric Ring" "Ornate Ringmail" "Pearlescent Amulet" "Penumbra Amulet" "Penumbra Ring" "Perching Staff" "Portent Amulet" "Primal Markings" "Primordial Blade" "Refined Breach Ring" "Reflecting Staff" "Runic Fork"
+    Rarity Normal Magic Rare
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 특수 베이스 확인
+Show
+    BaseType == "Sacrificial Regalia" "Scarlet Pendant" "Sinew Belt" "Stalking Belt" "Tenebrous Amulet" "Tenebrous Crown" "Tenebrous Ring" "Time-Lost Diamond" "Twisted Amulet" "Twisted Wand" "Two-Stone Ring" "Venerable Defender" "Veridical Chain" "Vitalic Ring" "Warding Quarterstaff"
+    Rarity Normal Magic Rare
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 82레벨 이상 일반 균열 반지
+Show
+    BaseType == "Breach Ring"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    ItemLevel >= 82
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 82레벨 이상 마법 균열 반지
+Show
+    BaseType == "Breach Ring"
+    Rarity Magic
+    ItemLevel >= 82
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 82레벨 이상 일반 호신부 · 퀄리티 18% 이상
+Show
+    Class == "Charms"
+    AreaLevel >= 65
+    ItemLevel >= 82
+    Quality >= 18
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 82레벨 이상 마법 호신부 · 퀄리티 18% 이상
+Show
+    Class == "Charms"
+    AreaLevel >= 65
+    ItemLevel >= 82
+    Quality >= 18
+    Rarity Magic
+    Corrupted False
+    Mirrored False
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 기회의 오브용 일반 베이스 · 퀄리티 24% 이상
+Show
+    BaseType == "Aberrant Sledge" "Abyss Tablet" "Anemic Flask" "Chain Tiara" "Commander Sword" "Composite Bow" "Conqueror Plate" "Crucible Tower Shield" "Cursed Blade" "Emerald" "Gargantuan Mana Flask" "Golden Charm" "Grand Manchettes" "Incense Relic" "Lamellar Mail" "Lavish Crown" "Maji Platemail" "Ornate Gauntlets" "Ornate Ringmail" "Ring" "Ruby" "Runic Fork" "Sacred Focus" "Sapphire" "Silver Charm" "Stone Charm" "Tethering Bands" "Time-Lost Diamond" "Timeless Jewel" "Transcendent Mana Flask" "Unset Ring" "Vampiric Longsword" "Vase Relic" "Vermeil Circlet" "Winged Dagger" "Adorned Coat" "Aeonic Quarterstaff" "Amethyst Charm" "Array Buckler" "Ashbark Talisman"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Quality >= 24
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 기회의 오브용 일반 베이스 · 퀄리티 24% 이상
+Show
+    BaseType == "Barbed Spear" "Blacksteel Tower Shield" "Brimmed Helm" "Broadhead Quiver" "Burnished Gauntlets" "Chronal Sceptre" "Condemned Talisman" "Covetous Blade" "Death Mask" "Decorated Helm" "Deified Crest Shield" "Diamond" "Embroidered Gloves" "Engraved Bracers" "Featherweight Boots" "Felt Cap" "Fierce Greathelm" "Fine Bracers" "Furtive Wraps" "Garment" "Giant Maul" "Glacial Fortress" "Glass Shank" "Goliath Greathelm" "Grand Regalia" "Hardwood Spear" "Heartwood Shortbow" "Heavy Crown" "Intricate Crest Shield" "Iron Crown" "Ironclad Vestments" "Lattice Sandals" "Mail Belt" "Morning Star" "Moulded Mitts" "Perching Staff" "Plumed Cap" "Primed Quiver" "Primordial Blade" "Pyrophyte Staff"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Quality >= 24
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 기회의 오브용 일반 베이스 · 퀄리티 24% 이상
+Show
+    BaseType == "Ritual Tablet" "Riveted Mitts" "Scalper's Jacket" "Searing Wand" "Shaman Mantle" "Shortbow" "Shrine Sceptre" "Siphoning Wand" "Spired Greathelm" "Stocky Mitts" "Studded Boots" "Temple Tablet" "Thawing Charm" "Totemic Greatclub" "Trarthan Cannon" "Trimmed Greaves" "Twilight Longsword" "Twisted Wand" "Two-Stone Ring" "Ultimate Mana Flask" "Viper Cap"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Quality >= 24
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 상위 마법·희귀 베이스 · 퀄리티 27% 이상
+Show
+    BaseType == "Abyssal Cuirass" "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Amphora Trap" "Ancestral Tiara" "Assassin Garb" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Chiming Staff" "Chronal Sceptre" "Cinquedea" "Conjurer Mantle" "Corsair Coat" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dark Blade" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dreaming Quarterstaff" "Dueling Wand" "Extravagant Crossbow" "Falconer's Jacket" "Flanged Mace" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Giant Maul" "Gladiatorial Helm" "Golden Targe" "Greatsword" "Grinning Mask" "Holy Longsword" "Honed Dagger"
+    Rarity Magic Rare
+    Corrupted False
+    Mirrored False
+    Quality >= 27
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 상위 마법·희귀 베이스 · 퀄리티 27% 이상
+Show
+    BaseType == "Imperial Greathelm" "Jade Talisman" "Kalguuran Shortsword" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Masterwork Trap" "Mechanised Trap" "Messer" "Molten Shortsword" "Obliterator Bow" "Omen Sceptre" "Plate Piercer" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Slipstrike Vest" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Tyrant Blade" "Vile Robe" "Visceral Quiver" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
+    Rarity Magic Rare
+    Corrupted False
+    Mirrored False
+    Quality >= 27
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
+Show
+    BaseType == "Abyssal Cuirass" "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Amphora Trap" "Ancestral Tiara" "Assassin Garb" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Chiming Staff" "Chronal Sceptre" "Cinquedea" "Conjurer Mantle" "Corsair Coat" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dark Blade" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dreaming Quarterstaff" "Dueling Wand" "Extravagant Crossbow" "Falconer's Jacket" "Flanged Mace" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Giant Maul" "Gladiatorial Helm" "Golden Targe" "Greatsword" "Grinning Mask" "Holy Longsword" "Honed Dagger"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
+    Sockets >= 3
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
+Show
+    BaseType == "Imperial Greathelm" "Jade Talisman" "Kalguuran Shortsword" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Masterwork Trap" "Mechanised Trap" "Messer" "Molten Shortsword" "Obliterator Bow" "Omen Sceptre" "Plate Piercer" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Slipstrike Vest" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Tyrant Blade" "Vile Robe" "Visceral Quiver" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle" "Aberrant Sledge" "Abyss Tablet"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
+    Sockets >= 3
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
+Show
+    BaseType == "Anemic Flask" "Chain Tiara" "Commander Sword" "Composite Bow" "Conqueror Plate" "Crucible Tower Shield" "Cursed Blade" "Emerald" "Gargantuan Mana Flask" "Golden Charm" "Grand Manchettes" "Incense Relic" "Lamellar Mail" "Lavish Crown" "Maji Platemail" "Ornate Gauntlets" "Ornate Ringmail" "Ring" "Ruby" "Runic Fork" "Sacred Focus" "Sapphire" "Silver Charm" "Stone Charm" "Tethering Bands" "Time-Lost Diamond" "Timeless Jewel" "Transcendent Mana Flask" "Unset Ring" "Vampiric Longsword" "Vase Relic" "Vermeil Circlet" "Winged Dagger" "Adorned Coat" "Aeonic Quarterstaff" "Amethyst Charm" "Array Buckler" "Ashbark Talisman" "Barbed Spear" "Blacksteel Tower Shield"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
+    Sockets >= 3
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
+Show
+    BaseType == "Brimmed Helm" "Broadhead Quiver" "Burnished Gauntlets" "Condemned Talisman" "Covetous Blade" "Death Mask" "Decorated Helm" "Deified Crest Shield" "Diamond" "Embroidered Gloves" "Engraved Bracers" "Featherweight Boots" "Felt Cap" "Fierce Greathelm" "Fine Bracers" "Furtive Wraps" "Garment" "Glacial Fortress" "Glass Shank" "Goliath Greathelm" "Grand Regalia" "Hardwood Spear" "Heartwood Shortbow" "Heavy Crown" "Intricate Crest Shield" "Iron Crown" "Ironclad Vestments" "Lattice Sandals" "Mail Belt" "Morning Star" "Moulded Mitts" "Perching Staff" "Plumed Cap" "Primordial Blade" "Pyrophyte Staff" "Ritual Tablet" "Riveted Mitts" "Scalper's Jacket" "Searing Wand" "Shaman Mantle"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
+    Sockets >= 3
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 3홈 이상
+Show
+    BaseType == "Shortbow" "Shrine Sceptre" "Siphoning Wand" "Spired Greathelm" "Stocky Mitts" "Studded Boots" "Temple Tablet" "Thawing Charm" "Totemic Greatclub" "Trarthan Cannon" "Trimmed Greaves" "Twilight Longsword" "Twisted Wand" "Two-Stone Ring" "Ultimate Mana Flask" "Viper Cap"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
+    Sockets >= 3
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 상위 마법·희귀 베이스 · 3홈 이상
+Show
+    BaseType == "Abyssal Cuirass" "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Amphora Trap" "Ancestral Tiara" "Assassin Garb" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Chiming Staff" "Chronal Sceptre" "Cinquedea" "Conjurer Mantle" "Corsair Coat" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dark Blade" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dreaming Quarterstaff" "Dueling Wand" "Extravagant Crossbow" "Falconer's Jacket" "Flanged Mace" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Giant Maul" "Gladiatorial Helm" "Golden Targe" "Greatsword" "Grinning Mask" "Holy Longsword" "Honed Dagger"
+    Rarity Magic Rare
+    Corrupted False
+    Mirrored False
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
+    Sockets >= 3
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 상위 마법·희귀 베이스 · 3홈 이상
+Show
+    BaseType == "Imperial Greathelm" "Jade Talisman" "Kalguuran Shortsword" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Masterwork Trap" "Mechanised Trap" "Messer" "Molten Shortsword" "Obliterator Bow" "Omen Sceptre" "Plate Piercer" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Slipstrike Vest" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Tyrant Blade" "Vile Robe" "Visceral Quiver" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
+    Rarity Magic Rare
+    Corrupted False
+    Mirrored False
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
+    Sockets >= 3
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
+Show
+    BaseType == "Abyssal Cuirass" "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Amphora Trap" "Ancestral Tiara" "Assassin Garb" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Chiming Staff" "Chronal Sceptre" "Cinquedea" "Conjurer Mantle" "Corsair Coat" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dark Blade" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dreaming Quarterstaff" "Dueling Wand" "Extravagant Crossbow" "Falconer's Jacket" "Flanged Mace" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Giant Maul" "Gladiatorial Helm" "Golden Targe" "Greatsword" "Grinning Mask" "Holy Longsword" "Honed Dagger"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Sockets >= 2
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
+Show
+    BaseType == "Imperial Greathelm" "Jade Talisman" "Kalguuran Shortsword" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Masterwork Trap" "Mechanised Trap" "Messer" "Molten Shortsword" "Obliterator Bow" "Omen Sceptre" "Plate Piercer" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Slipstrike Vest" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Tyrant Blade" "Vile Robe" "Visceral Quiver" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle" "Aberrant Sledge" "Abyss Tablet"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Sockets >= 2
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
+Show
+    BaseType == "Anemic Flask" "Chain Tiara" "Commander Sword" "Composite Bow" "Conqueror Plate" "Crucible Tower Shield" "Cursed Blade" "Emerald" "Gargantuan Mana Flask" "Golden Charm" "Grand Manchettes" "Incense Relic" "Lamellar Mail" "Lavish Crown" "Maji Platemail" "Ornate Gauntlets" "Ornate Ringmail" "Ring" "Ruby" "Runic Fork" "Sacred Focus" "Sapphire" "Silver Charm" "Stone Charm" "Tethering Bands" "Time-Lost Diamond" "Timeless Jewel" "Transcendent Mana Flask" "Unset Ring" "Vampiric Longsword" "Vase Relic" "Vermeil Circlet" "Winged Dagger" "Adorned Coat" "Aeonic Quarterstaff" "Amethyst Charm" "Array Buckler" "Ashbark Talisman" "Barbed Spear" "Blacksteel Tower Shield"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Sockets >= 2
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
+Show
+    BaseType == "Brimmed Helm" "Broadhead Quiver" "Burnished Gauntlets" "Condemned Talisman" "Covetous Blade" "Death Mask" "Decorated Helm" "Deified Crest Shield" "Diamond" "Embroidered Gloves" "Engraved Bracers" "Featherweight Boots" "Felt Cap" "Fierce Greathelm" "Fine Bracers" "Furtive Wraps" "Garment" "Glacial Fortress" "Glass Shank" "Goliath Greathelm" "Grand Regalia" "Hardwood Spear" "Heartwood Shortbow" "Heavy Crown" "Intricate Crest Shield" "Iron Crown" "Ironclad Vestments" "Lattice Sandals" "Mail Belt" "Morning Star" "Moulded Mitts" "Perching Staff" "Plumed Cap" "Primordial Blade" "Pyrophyte Staff" "Ritual Tablet" "Riveted Mitts" "Scalper's Jacket" "Searing Wand" "Shaman Mantle"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Sockets >= 2
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 추가 홈이 있는 상위 일반 베이스 · 2홈 이상
+Show
+    BaseType == "Shortbow" "Shrine Sceptre" "Siphoning Wand" "Spired Greathelm" "Stocky Mitts" "Studded Boots" "Temple Tablet" "Thawing Charm" "Totemic Greatclub" "Trarthan Cannon" "Trimmed Greaves" "Twilight Longsword" "Twisted Wand" "Two-Stone Ring" "Ultimate Mana Flask" "Viper Cap"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Sockets >= 2
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 4 61 41 255
+    SetBorderColor 88 255 160 255
+    PlayEffect Green
+    MinimapIcon 0 Green Pentagon
+    PlayAlertSound 8 230
+    DisableDropSoundIfAlertSound
+
+# [SS] 상위 마법·희귀 베이스 · 2홈 이상
+Show
+    BaseType == "Abyssal Cuirass" "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Amphora Trap" "Ancestral Tiara" "Assassin Garb" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Chiming Staff" "Chronal Sceptre" "Cinquedea" "Conjurer Mantle" "Corsair Coat" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dark Blade" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dreaming Quarterstaff" "Dueling Wand" "Extravagant Crossbow" "Falconer's Jacket" "Flanged Mace" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Giant Maul" "Gladiatorial Helm" "Golden Targe" "Greatsword" "Grinning Mask" "Holy Longsword" "Honed Dagger"
+    Rarity Magic Rare
+    Corrupted False
+    Mirrored False
+    Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Sockets >= 2
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 상위 마법·희귀 베이스 · 2홈 이상
+Show
+    BaseType == "Imperial Greathelm" "Jade Talisman" "Kalguuran Shortsword" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Masterwork Trap" "Mechanised Trap" "Messer" "Molten Shortsword" "Obliterator Bow" "Omen Sceptre" "Plate Piercer" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Slipstrike Vest" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Tyrant Blade" "Vile Robe" "Visceral Quiver" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
+    Rarity Magic Rare
+    Corrupted False
+    Mirrored False
+    Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Sockets >= 2
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 주요 미확인 장신구 4등급 이상
+Show
+    BaseType == "Amethyst Ring" "Breach Ring" "Gold Amulet" "Prismatic Ring" "Solar Amulet"
+    Rarity Magic Rare
+    AreaLevel >= 65
+    Identified False
+    UnidentifiedItemTier >= 4
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
+    DisableDropSoundIfAlertSound
+
+# [SS] 미확인 마법 장비 5등급 이상
+Show
+    Rarity Magic
+    AreaLevel >= 65
+    Identified False
+    UnidentifiedItemTier >= 5
+    SetFontSize 42
+    SetBackgroundColor 36 16 8 255
+    SetBorderColor 255 160 81 255
+    PlayEffect Orange
+    MinimapIcon 0 Orange Triangle
+    PlayAlertSound 4 130
     DisableDropSoundIfAlertSound
 
 # [SS] 고가 고유 가능성 · 식별 필요
@@ -266,7 +927,7 @@ Show
 # [SS] 제련된 균열 반지 확인
 Show
     BaseType == "Refined Breach Ring"
-    Rarity Normal Magic Rare
+    Rarity Magic Rare
     Corrupted False
     Mirrored False
     ItemLevel >= 82
@@ -324,7 +985,7 @@ Show
 # [SS] 추가 홈과 높은 퀄리티 중첩 · 3홈
 Show
     Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
-    Rarity Normal Magic Rare
+    Rarity Magic Rare
     Corrupted False
     Mirrored False
     Sockets >= 3
@@ -340,7 +1001,7 @@ Show
 # [SS] 추가 홈과 높은 퀄리티 중첩 · 2홈
 Show
     Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
-    Rarity Normal Magic Rare
+    Rarity Magic Rare
     Corrupted False
     Mirrored False
     Sockets >= 2
@@ -356,7 +1017,7 @@ Show
 # [SS] 퀄리티 30 이상 제작 검토
 Show
     Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
-    Rarity Normal Magic Rare
+    Rarity Magic Rare
     Corrupted False
     Mirrored False
     Quality >= 30
@@ -368,17 +1029,46 @@ Show
     PlayAlertSound 8 150
     DisableDropSoundIfAlertSound
 
+# [SS] 인챈트가 있는 14등급 이상 경로석
+Show
+    Class == "Waystones"
+    WaystoneTier >= 14
+    AnyEnchantment True
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 102 14 36 255
+    SetBorderColor 255 148 138 255
+    PlayEffect Red
+    MinimapIcon 0 Red Square
+    PlayAlertSound 7 185
+    DisableDropSoundIfAlertSound
+
+# [SS] 속성이 많은 타락 경로석 · 14등급 이상
+Show
+    Class == "Waystones"
+    WaystoneTier >= 14
+    Corrupted True
+    HasExplicitMod >=7 "a" "e" "i" "o" "u" "y"
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 102 14 36 255
+    SetBorderColor 255 148 138 255
+    PlayEffect Red
+    MinimapIcon 0 Red Square
+    PlayAlertSound 7 185
+    DisableDropSoundIfAlertSound
+
 # [SS] 16등급 이상 경로석
 Show
     Class == "Waystones"
     WaystoneTier >= 16
     SetFontSize 44
-    SetTextColor 218 236 255 255
-    SetBackgroundColor 16 27 62 255
-    SetBorderColor 189 220 255 255
-    PlayEffect Blue
-    MinimapIcon 0 Blue Square
-    PlayAlertSound 7 160
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 102 14 36 255
+    SetBorderColor 255 148 138 255
+    PlayEffect Red
+    MinimapIcon 0 Red Square
+    PlayAlertSound 7 185
     DisableDropSoundIfAlertSound
 
 # [SS] 이중 타락 고유 장비
@@ -457,6 +1147,33 @@ Show
     PlayAlertSoundPositional 7 85
     DisableDropSoundIfAlertSound
 
+# [S] 인챈트가 있는 경로석
+Show
+    Class == "Waystones"
+    AnyEnchantment True
+    SetFontSize 39
+    SetTextColor 218 236 255 255
+    SetBackgroundColor 16 27 62 255
+    SetBorderColor 105 159 255 255
+    PlayEffect Blue
+    MinimapIcon 1 Blue Square
+    PlayAlertSoundPositional 7 85
+    DisableDropSoundIfAlertSound
+
+# [S] 속성이 많은 타락 경로석
+Show
+    Class == "Waystones"
+    Corrupted True
+    HasExplicitMod >=7 "a" "e" "i" "o" "u" "y"
+    SetFontSize 39
+    SetTextColor 218 236 255 255
+    SetBackgroundColor 16 27 62 255
+    SetBorderColor 105 159 255 255
+    PlayEffect Blue
+    MinimapIcon 1 Blue Square
+    PlayAlertSoundPositional 7 85
+    DisableDropSoundIfAlertSound
+
 # [S] 골드 5,000개 이상
 Show
     BaseType == "Gold"
@@ -479,18 +1196,42 @@ Show
     PlayEffect Orange Temp
     MinimapIcon 1 Orange Cross
 
-# [S] 균열·복제된 영토 파편 20개 이상
+# [S] 육성 초반 골드 500개 이상
+Show
+    BaseType == "Gold"
+    StackSize >= 500
+    AreaLevel <= 24
+    SetFontSize 34
+    SetTextColor 255 225 168 255
+    SetBackgroundColor 36 24 8 255
+    SetBorderColor 231 168 72 255
+    PlayEffect Orange Temp
+    MinimapIcon 1 Orange Cross
+
+# [S] 캠페인 골드 1,000개 이상
+Show
+    BaseType == "Gold"
+    StackSize >= 1000
+    AreaLevel <= 64
+    SetFontSize 34
+    SetTextColor 255 225 168 255
+    SetBackgroundColor 36 24 8 255
+    SetBorderColor 231 168 72 255
+    PlayEffect Orange Temp
+    MinimapIcon 1 Orange Cross
+
+# [SS] 균열·복제된 영토 파편 20개 이상
 Show
     BaseType == "Breach Splinter" "Simulacrum Splinter"
     Class == "Stackable Currency"
     StackSize >= 20
-    SetFontSize 42
-    SetTextColor 230 207 255 255
-    SetBackgroundColor 32 15 56 255
-    SetBorderColor 191 138 255 255
-    PlayEffect Purple
-    MinimapIcon 1 Purple Hexagon
-    PlayAlertSoundPositional 2 90
+    SetFontSize 44
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 104 14 73 255
+    SetBorderColor 255 171 220 255
+    PlayEffect Pink
+    MinimapIcon 0 Pink Hexagon
+    PlayAlertSound 5 185
     DisableDropSoundIfAlertSound
 
 # [S] 균열·복제된 영토 파편 8개 이상
@@ -498,35 +1239,654 @@ Show
     BaseType == "Breach Splinter" "Simulacrum Splinter"
     Class == "Stackable Currency"
     StackSize >= 8
-    SetFontSize 39
+    SetFontSize 41
     SetTextColor 230 207 255 255
     SetBackgroundColor 32 15 56 255
     SetBorderColor 191 138 255 255
     PlayEffect Purple
-    MinimapIcon 1 Purple Hexagon
+    MinimapIcon 0 Purple Hexagon
+    PlayAlertSoundPositional 2 120
+    DisableDropSoundIfAlertSound
 
 # [S] 균열·복제된 영토 파편 4개 이상
 Show
     BaseType == "Breach Splinter" "Simulacrum Splinter"
     Class == "Stackable Currency"
     StackSize >= 4
-    SetFontSize 36
+    SetFontSize 39
     SetTextColor 230 207 255 255
     SetBackgroundColor 32 15 56 255
     SetBorderColor 191 138 255 255
-    PlayEffect Purple Temp
+    PlayEffect Purple
     MinimapIcon 1 Purple Hexagon
+    PlayAlertSoundPositional 2 80
+    DisableDropSoundIfAlertSound
 
-# [S] 복제된 영토 파편 수집
+# [S] 균열·복제된 영토 파편 2개 이상
+Show
+    BaseType == "Breach Splinter" "Simulacrum Splinter"
+    Class == "Stackable Currency"
+    StackSize >= 2
+    SetFontSize 36
+    SetBackgroundColor 23 25 42 255
+    SetBorderColor 191 184 218 255
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
+    PlayAlertSoundPositional 2 55
+    DisableDropSoundIfAlertSound
+
+# [S] 복제된 영토 파편 낱개
 Show
     BaseType == "Simulacrum Splinter"
     Class == "Stackable Currency"
-    SetFontSize 35
-    SetTextColor 230 207 255 255
-    SetBackgroundColor 32 15 56 255
-    SetBorderColor 191 138 255 255
-    PlayEffect Purple Temp
-    MinimapIcon 1 Purple Hexagon
+    SetFontSize 34
+    SetBackgroundColor 23 25 42 255
+    SetBorderColor 191 184 218 255
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
+    PlayAlertSoundPositional 2 40
+    DisableDropSoundIfAlertSound
+
+# [S] 균열 파편 낱개
+Show
+    BaseType == "Breach Splinter"
+    Class == "Stackable Currency"
+    SetFontSize 34
+    SetBackgroundColor 23 25 42 255
+    SetBorderColor 191 184 218 255
+    PlayEffect White Temp
+    MinimapIcon 2 White Hexagon
+
+# [S] 아이템 레벨 79 이상 · 일반 황금 장신구
+Show
+    BaseType == "Gold Amulet" "Gold Ring"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    ItemLevel >= 79
+    SetFontSize 42
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 25 36 59 255
+    SetBorderColor 229 242 255 255
+    PlayEffect White
+    MinimapIcon 1 White Circle
+    PlayAlertSoundPositional 2 150
+    DisableDropSoundIfAlertSound
+
+# [S] 아이템 레벨 81 이상 · 일반 제작 베이스
+Show
+    BaseType == "Warmonger Bow" "Sinister Quarterstaff" "Ritual Dagger" "Golden Charm"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    ItemLevel >= 81
+    SetFontSize 42
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 25 36 59 255
+    SetBorderColor 229 242 255 255
+    PlayEffect White
+    MinimapIcon 1 White Circle
+    PlayAlertSoundPositional 2 150
+    DisableDropSoundIfAlertSound
+
+# [S] 아이템 레벨 82 이상 · 일반 제작 베이스
+Show
+    BaseType == "Amethyst Ring" "Ruby Ring" "Sapphire Ring" "Topaz Ring" "Plate Belt" "Blacksteel Sabatons" "Sirenscale Gloves" "Slipstrike Vest" "Vaal Greaves" "Vaal Mitts" "Warlord Cuirass" "Chronal Sceptre" "Dreaming Quarterstaff" "Flanged Mace" "Holy Longsword" "Honed Dagger" "Khanda" "Marauding Mace" "Massive Greathammer" "Obliterator Bow" "Ornate Knife" "Rattling Sceptre" "Spectral Kris" "Storm Dagger"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    ItemLevel >= 82
+    SetFontSize 42
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 25 36 59 255
+    SetBorderColor 229 242 255 255
+    PlayEffect White
+    MinimapIcon 1 White Circle
+    PlayAlertSoundPositional 2 150
+    DisableDropSoundIfAlertSound
+
+# [S] 일반 장비 추가 홈 · 3홈 이상
+Show
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Sockets >= 3
+    SetFontSize 42
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 25 36 59 255
+    SetBorderColor 229 242 255 255
+    PlayEffect White
+    MinimapIcon 1 White Circle
+    PlayAlertSoundPositional 2 150
+    DisableDropSoundIfAlertSound
+
+# [S] 일반 장비 추가 홈 · 2홈 이상
+Show
+    Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    Sockets >= 2
+    SetFontSize 42
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 25 36 59 255
+    SetBorderColor 229 242 255 255
+    PlayEffect White
+    MinimapIcon 1 White Circle
+    PlayAlertSoundPositional 2 150
+    DisableDropSoundIfAlertSound
+
+# [S] 식별 확인 · 주요 고유 베이스
+Show
+    BaseType == "Adorned Coat" "Aeonic Quarterstaff" "Amethyst Charm" "Array Buckler" "Ashbark Talisman" "Barbed Spear" "Blacksteel Tower Shield" "Brimmed Helm" "Broadhead Quiver" "Burnished Gauntlets" "Chronal Sceptre" "Condemned Talisman" "Covetous Blade" "Death Mask" "Decorated Helm" "Deified Crest Shield" "Diamond" "Embroidered Gloves" "Engraved Bracers" "Featherweight Boots" "Felt Cap" "Fierce Greathelm" "Fine Bracers" "Furtive Wraps" "Garment" "Giant Maul" "Glacial Fortress" "Glass Shank" "Goliath Greathelm" "Grand Regalia" "Hardwood Spear" "Heartwood Shortbow" "Heavy Crown" "Intricate Crest Shield" "Iron Crown" "Ironclad Vestments" "Lattice Sandals" "Mail Belt" "Morning Star" "Moulded Mitts"
+    Rarity Unique
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Triangle
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 식별 확인 · 주요 고유 베이스
+Show
+    BaseType == "Perching Staff" "Plumed Cap" "Primed Quiver" "Primordial Blade" "Pyrophyte Staff" "Ritual Tablet" "Riveted Mitts" "Scalper's Jacket" "Searing Wand" "Shaman Mantle" "Shortbow" "Shrine Sceptre" "Siphoning Wand" "Spired Greathelm" "Stocky Mitts" "Studded Boots" "Temple Tablet" "Thawing Charm" "Totemic Greatclub" "Trarthan Cannon" "Trimmed Greaves" "Twilight Longsword" "Twisted Wand" "Two-Stone Ring" "Ultimate Mana Flask" "Viper Cap"
+    Rarity Unique
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Triangle
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 여러 고유 아이템이 있는 베이스
+Show
+    BaseType == "Irradiated Tablet" "Leather Vest" "Tribal Mask" "Heavy Belt" "Utility Belt"
+    Rarity Unique
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Triangle
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 타임로스트 주얼
+Show
+    BaseType == "Time-Lost Emerald" "Time-Lost Ruby" "Time-Lost Sapphire"
+    Rarity Normal Magic Rare
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 타락 인챈트 주얼
+Show
+    Class == "Jewels"
+    Rarity Normal Magic Rare
+    Corrupted True
+    AnyEnchantment True
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 시련 유물
+Show
+    BaseType == "Amphora Relic" "Coffer Relic" "Incense Relic" "Seal Relic" "Tapestry Relic" "Urn Relic" "Vase Relic"
+    Rarity Normal Magic
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Triangle
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 기회의 오브용 호신부와 가면
+Show
+    BaseType == "Silver Charm" "Tribal Mask"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    SetFontSize 42
+    SetTextColor 255 255 255 255
+    SetBackgroundColor 25 36 59 255
+    SetBorderColor 229 242 255 255
+    PlayEffect White
+    MinimapIcon 1 White Circle
+    PlayAlertSoundPositional 2 150
+    DisableDropSoundIfAlertSound
+
+# [S] 상위 시련 입장권
+Show
+    BaseType == "Djinn Barya" "Inscribed Ultimatum"
+    ItemLevel >= 80
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Square
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 제작 재료
+Show
+    BaseType == "Raw Bloodstone" "Sanguar Oil"
+    Rarity Normal Magic Rare
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Hexagon
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 장착 재료
+Show
+    BaseType == "Atziri's Soul Core of Alacrity" "Atziri's Soul Core of Devotion" "Atziri's Soul Core of Inoculation" "Betrayal of Aldur" "Carved Mischief" "Citaqualotl's Thesis" "Countess Seske's Rune of Archery" "Craiceann's Rune of Warding" "Farrul's Rune of the Chase" "Fox Idol" "Greater Rune of Nobility" "Greater Rune of Tithing" "Guatelitzi's Soul Core of Endurance" "Hawk Idol" "Hedgewitch Assandra's Rune of Wisdom" "Idol of Eeshta" "Idol of Egrin" "Idol of Maxarius" "Idol of the Martyr" "Idol of the Sycophant" "Jiquani's Soul Core of Abundance" "Jiquani's Soul Core of Munitions" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Rallying" "Jiquani's Soul Core of Rippling" "Jiquani's Soul Core of Squalls" "Jiquani's Soul Core of Thundering" "Katla's Gloom" "Kolr's Hunt" "Kurgal's Gaze" "Masterwork Rune" "Medved's Tending" "Owl Idol" "Ox Idol" "Perfect Body Rune" "Perfect Charging Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Iron Rune"
+    Class == "Augment"
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Hexagon
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 장착 재료
+Show
+    BaseType == "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Perfect Ward Rune" "Rabbit Idol" "Rune of Foundations" "Rune of Liberation" "Rune of Reach" "Rune of Renown" "Rune of the Hunt" "Saqawal's Rune of the Sky" "Soul Core of Atmohua" "Soul Core of Cholotl" "Soul Core of Citaqualotl" "Soul Core of Opiloti" "Soul Core of Puhuarte" "Soul Core of Quipolatl" "Soul Core of Tacati" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Vizoma" "Soul Core of Xopec" "Soul Core of Zalatl" "Soul Core of Zantipi" "The Greatwolf's Rune of Willpower" "Thrud's Might" "Topotante's Soul Core of Dampening" "Vorana's Carnage" "Xopec's Soul Core of Power"
+    Class == "Augment"
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Hexagon
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 생명의 결실
+Show
+    BaseType == "Revelatory Wombgift"
+    Class == "Wombgifts"
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Hexagon
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 혈통 보조 젬
+Show
+    BaseType == "Ahn's Citadel" "Arbiter's Reach" "Atziri's Allure" "Atziri's Call" "Doedre's Undoing" "Dominus' Grasp" "Dreamer's Knell" "Hayoxi's Fulmination" "Ixchel's Torment" "Kalisa's Crescendo" "Kaom's Madness" "Meginord's Pride" "Prototype Seventeen" "Styrn's Ferocity" "Tecrod's Revenge" "Trickster's Shard" "Xibaqua's Rending"
+    Class == "Skill Gems" "Support Gems"
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Raindrop
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 제작 화폐와 재료
+Show
+    BaseType == "Ancient Infuser" "Blazing Flux" "Chilling Flux" "Cryptic Key" "Greater Chaos Orb" "Kopec's Orb of Sacrifice" "Liquid Verisium" "Olroth's Crest of the Sun" "Orb of Chance" "Preserved Collarbone" "Prismatic Alloy" "Protective Alloy" "Revered Starlit Ore" "Runic Alloy" "Shattered Triskelion" "Sovereign Alloy" "Thaumaturgic Flux (Level 16)" "Thaumaturgic Flux (Level 18)" "Thaumaturgic Flux (Level 19)" "Thaumaturgic Flux (Level 20)" "The Runebinder's Alloy" "The Runefather's Alloy" "Vaal Armourer's Infuser" "Veridical Starlit Ore" "Void Flux" "Warding Starlit Ore" "Yaomac's Orb of Sacrifice" "Yugul's Orb of Sacrifice"
+    Class == "Incubators" "Stackable Currency"
+    SetFontSize 37
+    SetTextColor 167 255 245 255
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Diamond
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 액체
+Show
+    BaseType == "Ancient Concentrated Liquid Fear" "Ancient Concentrated Liquid Isolation" "Ancient Concentrated Liquid Suffering" "Ancient Potent Liquid Ferocity" "Ancient Potent Liquid Melancholy" "Concentrated Liquid Fear" "Liquid Despair" "Liquid Disgust" "Potent Liquid Contempt"
+    Class == "Stackable Currency"
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Hexagon
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 촉매
+Show
+    BaseType == "Adaptive Catalyst" "Esh's Catalyst" "Flesh Catalyst" "Necrotic Catalyst" "Reaver Catalyst" "Refined Carapace Catalyst" "Refined Chayula's Catalyst" "Refined Esh's Catalyst" "Refined Reaver Catalyst" "Refined Sibilant Catalyst" "Refined Skittering Catalyst" "Refined Tul's Catalyst" "Refined Xoph's Catalyst" "Sibilant Catalyst" "Skittering Catalyst" "Tul's Catalyst" "Xoph's Catalyst"
+    Class == "Stackable Currency"
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Hexagon
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 에센스
+Show
+    BaseType == "Bloodbound Essence" "Essence of Abrasion" "Essence of Delirium" "Essence of Insanity" "Essence of Opulence" "Essence of the Abyss" "Essence of the Breach" "Greater Essence of Opulence" "Perfect Essence of Battle" "Perfect Essence of Enhancement" "Perfect Essence of Haste"
+    Class == "Stackable Currency"
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Hexagon
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 징조
+Show
+    BaseType == "Medved's Saga" "Olroth's Saga" "Omen of Amelioration" "Omen of Answered Prayers" "Omen of Catalysing Exaltation" "Omen of Corruption" "Omen of Dextral Crystallisation" "Omen of Dextral Exaltation" "Omen of Dextral Necromancy" "Omen of Reinforcements" "Omen of Sanctification" "Omen of Sinistral Crystallisation" "Omen of Sinistral Exaltation" "Omen of Sinistral Necromancy" "Omen of the Blessed" "Uhtred's Saga" "Vorana's Saga"
+    Class == "Omen"
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Hexagon
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 추가 등급 · 보스 입장 재료와 서판
+Show
+    BaseType == "Breach Tablet" "Breachstone" "Cowardly Fate" "Delirium Tablet" "Expedition Tablet" "Idol of Estazunti" "Irradiated Tablet" "Overseer Tablet" "The Triskelion Reforged"
+    Rarity Normal Magic Rare
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Square
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 주요 미확인 장신구 2등급 이상
+Show
+    BaseType == "Amethyst Ring" "Breach Ring" "Gold Amulet" "Prismatic Ring" "Solar Amulet"
+    Rarity Magic Rare
+    AreaLevel >= 65
+    Identified False
+    UnidentifiedItemTier >= 2
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 미확인 마법 장신구 3등급 이상
+Show
+    BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
+    Rarity Magic
+    AreaLevel >= 65
+    Identified False
+    UnidentifiedItemTier >= 3
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 미확인 장신구 4등급 이상
+Show
+    Class == "Amulets" "Belts" "Rings"
+    Rarity Magic Rare
+    AreaLevel >= 65
+    Identified False
+    UnidentifiedItemTier >= 4
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 상위 미확인 마법 베이스 3등급 이상
+Show
+    BaseType == "Abyssal Cuirass" "Adherent Cuffs" "Akoyan Spear" "Alpha Talisman" "Amphora Trap" "Ancestral Tiara" "Assassin Garb" "Balanced Longsword" "Blacksteel Crest Shield" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Chiming Staff" "Chronal Sceptre" "Cinquedea" "Conjurer Mantle" "Corsair Coat" "Cryptic Crown" "Cryptic Leggings" "Daggerfoot Shoes" "Dark Blade" "Dastard Armour" "Death Mail" "Desert Buckler" "Desolate Crossbow" "Drakeskin Boots" "Dreaming Quarterstaff" "Dueling Wand" "Extravagant Crossbow" "Falconer's Jacket" "Flanged Mace" "Flying Spear" "Freebooter Cap" "Galvanic Wand" "Giant Maul" "Gladiatorial Helm" "Golden Targe" "Greatsword" "Grinning Mask" "Holy Longsword" "Honed Dagger"
+    Rarity Magic
+    AreaLevel >= 65
+    Identified False
+    UnidentifiedItemTier >= 3
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 상위 미확인 마법 베이스 3등급 이상
+Show
+    BaseType == "Imperial Greathelm" "Jade Talisman" "Kalguuran Shortsword" "Maji Talisman" "Marauding Mace" "Massive Greathammer" "Massive Mitts" "Masterwork Trap" "Mechanised Trap" "Messer" "Molten Shortsword" "Obliterator Bow" "Omen Sceptre" "Plate Piercer" "Polished Bracers" "Primed Quiver" "Rattling Sceptre" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Secured Wraps" "Sekhema Sandals" "Siege Crossbow" "Sinister Quarterstaff" "Sirenscale Gloves" "Skullcrusher Quarterstaff" "Slipstrike Vest" "Storm Dagger" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Tyrant Blade" "Vile Robe" "Visceral Quiver" "Warlord Cuirass" "Warmonger Bow" "Withered Wand" "Wolfskin Mantle"
+    Rarity Magic
+    AreaLevel >= 65
+    Identified False
+    UnidentifiedItemTier >= 3
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 미확인 마법 장비 4등급 이상
+Show
+    Rarity Magic
+    AreaLevel >= 65
+    Identified False
+    UnidentifiedItemTier >= 4
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Triangle
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 육성 중 미확인 희귀 장비 4등급 이상
+Show
+    Rarity Rare
+    AreaLevel <= 64
+    Identified False
+    UnidentifiedItemTier >= 4
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 육성 중 희귀 장신구
+Show
+    Class == "Amulets" "Rings" "Belts"
+    Rarity Rare
+    AreaLevel <= 64
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Triangle
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 상위 마법 장신구 · 82레벨 이상
+Show
+    BaseType == "Amethyst Ring" "Breach Ring" "Gold Amulet" "Prismatic Ring" "Solar Amulet"
+    Rarity Magic
+    Corrupted False
+    Mirrored False
+    ItemLevel >= 82
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Triangle
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
+
+# [S] 희귀 장신구 · 65레벨 이상
+Show
+    BaseType == "Amethyst Ring" "Breach Ring" "Gold Amulet" "Prismatic Ring" "Solar Amulet"
+    Rarity Rare
+    ItemLevel >= 65
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+
+# [S] 희귀 장신구 · 82레벨 이상
+Show
+    BaseType == "Amber Amulet" "Azure Amulet" "Bloodstone Amulet" "Gold Ring" "Jade Amulet" "Lapis Amulet" "Lunar Amulet" "Pearl Ring" "Plate Belt" "Ruby Ring" "Sapphire Ring" "Stellar Amulet" "Topaz Ring" "Unset Ring" "Utility Belt"
+    Rarity Rare
+    ItemLevel >= 82
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+
+# [S] 식별된 장비 · 제작용 속성 확인
+Show
+    Class == "Boots"
+    Rarity Normal Magic Rare
+    Identified True
+    Corrupted False
+    Mirrored False
+    HasExplicitMod >=1 "Hellion's"
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 식별된 장비 · 제작용 속성 확인
+Show
+    Class == "Amulets"
+    Rarity Normal Magic Rare
+    Identified True
+    Corrupted False
+    Mirrored False
+    HasExplicitMod >=1 "Countess'" "of the Sharpshooter"
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 식별된 장비 · 제작용 속성 확인
+Show
+    Class == "Staves" "Wands"
+    Rarity Normal Magic Rare
+    Identified True
+    Corrupted False
+    Mirrored False
+    HasExplicitMod >=1 "Runic" "of the Wizard" "of Inferno" "of Frostbite" "of Thunder" "of Armageddon" "of Grief"
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 식별된 장비 · 제작용 속성 확인
+Show
+    Class == "Sceptres"
+    Rarity Normal Magic Rare
+    Identified True
+    Corrupted False
+    Mirrored False
+    HasExplicitMod >=1 "King's" "of the Slavedriver" "Empowering"
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 식별된 장비 · 제작용 속성 확인
+Show
+    Class == "Bows" "Crossbows"
+    Rarity Normal Magic Rare
+    Identified True
+    Corrupted False
+    Mirrored False
+    HasExplicitMod >=1 "of Many" "Merciless" "of the Sniper"
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 식별된 장비 · 제작용 속성 확인
+Show
+    Class == "Spears"
+    Rarity Normal Magic Rare
+    Identified True
+    Corrupted False
+    Mirrored False
+    HasExplicitMod >=1 "Merciless" "Flaring" "Amazon's" "of the Sniper"
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 식별된 장비 · 제작용 속성 확인
+Show
+    Class == "Quarterstaves" "Talismans" "Two Hand Maces" "Two Hand Swords"
+    Rarity Normal Magic Rare
+    Identified True
+    Corrupted False
+    Mirrored False
+    HasExplicitMod >=1 "Merciless" "of War"
+    SetFontSize 37
+    SetBackgroundColor 5 24 31 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Triangle
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
+
+# [S] 19레벨 미가공 젬
+Show
+    BaseType == "Uncut Spirit Gem" "Uncut Skill Gem"
+    GemLevel = 19
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Raindrop
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
 
 # [S] 8레벨 미가공 정신력 젬
 Show
@@ -660,7 +2020,7 @@ Show
 # [S] 퀄리티 28 이상
 Show
     Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
-    Rarity Normal Magic Rare
+    Rarity Magic Rare
     Corrupted False
     Mirrored False
     Quality >= 28
@@ -675,58 +2035,11 @@ Show
 # [S] 퀄리티 25 이상
 Show
     Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
-    Rarity Normal Magic Rare
+    Rarity Magic Rare
     Corrupted False
     Mirrored False
     Quality >= 25
     SetFontSize 38
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Pentagon
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
-
-# [S] 82레벨 이상 일반 3홈 활 또는 쇠뇌
-Show
-    BaseType == "Obliterator Bow" "Extravagant Crossbow"
-    Rarity Normal
-    Corrupted False
-    Mirrored False
-    ItemLevel >= 82
-    Sockets >= 3
-    SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Pentagon
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
-
-# [S] 82레벨 이상 일반 2홈 단검 또는 셉터
-Show
-    BaseType == "Spectral Kris" "Rattling Sceptre"
-    Rarity Normal
-    Corrupted False
-    Mirrored False
-    ItemLevel >= 82
-    Sockets >= 2
-    SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan
-    MinimapIcon 1 Cyan Pentagon
-    PlayAlertSoundPositional 2 90
-    DisableDropSoundIfAlertSound
-
-# [S] 82레벨 이상 일반 대검
-Show
-    BaseType == "Greatsword"
-    Rarity Normal
-    Corrupted False
-    Mirrored False
-    ItemLevel >= 82
-    SetFontSize 37
     SetBackgroundColor 5 24 31 255
     SetBorderColor 78 235 223 255
     PlayEffect Cyan
@@ -766,28 +2079,32 @@ Show
 # [S] 특출난 장비 · 3홈 이상
 Show
     Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
-    Rarity Normal Magic Rare
+    Rarity Magic Rare
     Corrupted False
     Mirrored False
     Sockets >= 3
-    SetFontSize 37
+    SetFontSize 39
     SetBackgroundColor 5 24 31 255
     SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
+    PlayEffect Cyan
     MinimapIcon 1 Cyan Pentagon
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
 
 # [S] 특출난 장비 · 2홈 이상
 Show
     Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
-    Rarity Normal Magic Rare
+    Rarity Magic Rare
     Corrupted False
     Mirrored False
     Sockets >= 2
-    SetFontSize 37
+    SetFontSize 39
     SetBackgroundColor 5 24 31 255
     SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
+    PlayEffect Cyan
     MinimapIcon 1 Cyan Pentagon
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
 
 # [S] 퀄리티 21 이상
 Show
@@ -796,10 +2113,13 @@ Show
     Corrupted False
     Mirrored False
     Quality >= 21
-    SetFontSize 35
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    MinimapIcon 1 Cyan Pentagon
+    SetFontSize 37
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White
+    MinimapIcon 1 White Pentagon
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
 
 # [S] 희귀 베이스 확인
 Show
@@ -901,10 +2221,12 @@ Show
     Class == "Waystones"
     WaystoneTier >= 14
     SetFontSize 37
-    SetBackgroundColor 5 24 31 255
-    SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
-    MinimapIcon 1 Cyan Square
+    SetBackgroundColor 18 26 42 255
+    SetBorderColor 202 216 239 255
+    PlayEffect White Temp
+    MinimapIcon 1 White Square
+    PlayAlertSoundPositional 2 75
+    DisableDropSoundIfAlertSound
 
 # [S] 보관실과 보스 열쇠
 Show
@@ -912,8 +2234,10 @@ Show
     SetFontSize 37
     SetBackgroundColor 5 24 31 255
     SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
+    PlayEffect Cyan
     MinimapIcon 1 Cyan Square
+    PlayAlertSoundPositional 2 90
+    DisableDropSoundIfAlertSound
 
 # [S] 추가 확인 · 제작 화폐 · 소멸의 오브
 Show
@@ -1013,14 +2337,6 @@ Show
     PlayAlertSoundPositional 2 90
     DisableDropSoundIfAlertSound
 
-# [A] 19레벨 미가공 젬
-Show
-    BaseType == "Uncut Spirit Gem" "Uncut Skill Gem"
-    GemLevel = 19
-    SetFontSize 34
-    SetBackgroundColor 8 10 16 235
-    SetBorderColor 88 100 103 255
-
 # [A] 육성 중 무기와 보조 장비
 Show
     Class == "Bows" "Quivers"
@@ -1033,27 +2349,6 @@ Show
 Show
     Class == "Boots" "Amulets" "Rings" "Belts" "Charms" "Life Flasks" "Mana Flasks"
     AreaLevel < 65
-    SetFontSize 32
-    SetBackgroundColor 8 10 16 235
-    SetBorderColor 88 100 103 255
-
-# [A] 기회의 오브용 일반 허리띠
-Show
-    BaseType == "Heavy Belt" "Utility Belt"
-    Rarity Normal
-    Corrupted False
-    Mirrored False
-    SetFontSize 32
-    SetBackgroundColor 8 10 16 235
-    SetBorderColor 88 100 103 255
-
-# [A] 일반 81레벨 대검
-Show
-    BaseType == "Greatsword"
-    Rarity Normal
-    Corrupted False
-    Mirrored False
-    ItemLevel = 81
     SetFontSize 32
     SetBackgroundColor 8 10 16 235
     SetBorderColor 88 100 103 255

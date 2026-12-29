@@ -69,6 +69,26 @@ input[type=color]{width:34px;height:30px;padding:3px}
 .piece.is-hidden span{opacity:.68;text-decoration:line-through;color:#bcbcc8;border:1px dashed #757789;background:#0e101a}
 .legend{gap:14px;color:#c1c4d2;font-size:12px}
 .legend span,.sampleInfo{display:flex;align-items:center;gap:6px}
+#craftPanel{border-top:1px solid var(--line);container-type:inline-size;gap:12px}
+#craftRanks,#beamChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#craftRanks button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:13px;padding:10px 4px;color:white;background:var(--bg);border:1px solid var(--edge)}
+#craftRanks button[aria-pressed=true]{box-shadow:inset 0 -3px var(--edge),0 0 12px color-mix(in srgb,var(--edge) 18%,transparent)}
+#craftRanks button[aria-pressed=false]{border-color:#525363;background:#1e202a}
+#beamChoices{grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+#beamChoices button{display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:500;padding:9px 1px;color:#d1d4e0;border-color:transparent;background:#12131a}
+#beamChoices button:before{content:"";width:18px;height:18px;background:var(--light);border-radius:50%;box-shadow:0 0 10px color-mix(in srgb,var(--light) 32%,transparent)}
+#beamChoices button:hover,#beamChoices button[aria-pressed=true]{border-color:var(--light);background:#232631;color:white}
+#craftGuide .row{margin:12px 0 3px;color:var(--fg);font-size:13px}
+#craftGuide p{margin:0;line-height:1.7}
+@container(max-width:590px){
+ #beamChoices{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #craftRanks button{font-size:12px;gap:4px}
+}
+@container(max-width:360px){
+ #craftRanks,#beamChoices{gap:4px}
+ #craftRanks button{display:grid;justify-items:center;font-size:11px}
+ #beamChoices button{font-size:11px}
+}
 .mapSymbol{width:16px;height:16px;flex:none;filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 38%,transparent))}
 .details{border-bottom:1px solid var(--line);min-height:90px}
 .identity{gap:15px;flex-wrap:nowrap}
@@ -173,7 +193,7 @@ ol{margin:0;padding-left:20px}li{margin:7px 0}
  <div class="spread inset stagebar">
   <h2><svg class="ico"><use href="#ico-spark"/></svg>드롭 시뮬레이션</h2>
   <div class="row">
-   <select id="scene" class="compact" aria-label="미리보기 상황"><option value="0">주요 드롭</option><option value="1">활과 고유 장비</option><option value="2">화폐와 젬</option><option value="3">홈과 타락</option><option value="4">경로석과 파편</option><option value="5">숨김 기준</option><option value="6">지역 전환</option></select>
+   <select id="scene" class="compact" aria-label="미리보기 상황"><option value="0">주요 드롭</option><option value="7">제작용 흰템</option><option value="8">놓치기 쉬운 드롭</option><option value="1">활과 고유 장비</option><option value="2">화폐와 젬</option><option value="3">홈과 타락</option><option value="4">경로석과 파편</option><option value="5">숨김 기준</option><option value="6">지역 전환</option></select>
    <button class="compact" id="replay"><svg class="ico"><use href="#ico-replay"/></svg>다시 보기</button>
   </div>
  </div>
@@ -181,7 +201,17 @@ ol{margin:0;padding-left:20px}li{margin:7px 0}
  <div class="inset details" aria-live="polite">
   <div class="identity"><div id="selectedIcon" aria-hidden="true"></div><div><div class="row"><h2 id="selected"></h2><span id="badge" class="pill"></span></div><p id="why" class="note"></p></div></div>
  </div>
- <div class="spread inset bottomBar"><div id="legend" class="legend"></div><span id="shown" class="note"></span></div>
+ <div class="spread inset bottomBar" id="generalLegend"><div id="legend" class="legend"></div><span id="shown" class="note"></span></div>
+ <div class="inset flow" id="craftPanel" hidden>
+  <div class="spread"><h3>제작용 흰템 색상</h3><button id="resetCraft" class="compact">세 가지 색 초기화</button></div>
+  <div id="craftRanks" role="group" aria-label="제작용 흰템 등급"></div>
+  <div id="beamChoices" role="group" aria-label="빛기둥과 미니맵 색상"></div>
+  <p class="note" id="beamHelp" aria-live="polite"></p>
+  <details><summary>어떤 흰템을 챙기면 될까?</summary>
+   <p class="note">타락·복제되지 않은 일반 장비만 해당돼. 위에서부터 처음 맞는 조건을 써. 숫자는 아이템 레벨이야.</p>
+   <div id="craftGuide"></div>
+  </details>
+ </div>
  </article>
  <div class="panel flow zone">
  <div class="spread"><h2>지역 레벨</h2><div class="row"><label class="toggle"><input type="checkbox" id="reveal" checked>숨긴 항목 확인</label><select class="compact" id="area" aria-label="지역 레벨"><option>54</option><option>64</option><option>65</option><option>78</option><option>79</option><option>80</option><option selected>82</option></select></div></div>
@@ -207,6 +237,10 @@ ol{margin:0;padding-left:20px}li{margin:7px 0}
  <label class="entry">엑잘티드 오브 묶음 강조<select id="stack"></select></label>
  <label class="toggle"><input type="checkbox" id="orbPillars">엑잘·소멸 전용 색상과 지속광</label>
  <p class="note" id="orbNote">엑잘은 청록색, 소멸은 파란색으로 한 개부터 계속 빛나.</p>
+ <div class="spread"><label class="toggle"><input type="checkbox" id="craftGlow">제작용 흰템 강조</label><button id="seeCraft" class="compact">11색 조율</button></div>
+ <p class="note" id="craftNote">홈이 없어도 중요한 제작 장비를 챙겨. 별은 최상위, 오각형은 핵심 제작, 원은 제작 후보야.</p>
+ <label class="toggle"><input type="checkbox" id="priorityDrops">특수 장비·상위 고유·재료 등급 보완</label>
+ <p class="note">고유는 베이스로 식별 순서를 정해. 일반 장비와 같은 이름이어도 효과가 달라. 절제 모드에서는 확인 등급의 추가음을 꺼.</p>
  <label class="toggle"><input type="checkbox" id="extra">주요 재료·경로석·파편 추가 강조</label>
  <p class="note" id="extraNote"></p>
  <div class="sep"></div>
@@ -221,8 +255,8 @@ ol{margin:0;padding-left:20px}li{margin:7px 0}
 </section>
 <section class="pane" id="versus" hidden>
  <div class="panel flow compareTable" id="comparePanel">
-  <div class="spread"><div><h2>같은 드롭, 세 가지 표시</h2><p class="note">지역 82 · 네버싱크 세미 스트릭트 기본 스타일 1.0.3b.2026.363.5 기준</p></div>
-   <select class="compact" id="comparison" aria-label="비교할 예시"><option value="loot">화폐와 장비</option><option value="maps">경로석과 파편</option><option value="clutter">숨김 기준</option></select></div>
+  <div class="spread"><div><h2>같은 드롭, 세 가지 표시</h2><p class="note"><span id="compareArea">지역 82</span> · 네버싱크 세미 스트릭트 기본 스타일 1.0.3b.2026.363.5 기준</p></div>
+   <select class="compact" id="comparison" aria-label="비교할 예시"><option value="loot">화폐와 장비</option><option value="craft">제작용 흰템</option><option value="tiers">놓치기 쉬운 드롭</option><option value="maps">경로석과 파편</option><option value="clutter">숨김 기준</option></select></div>
   <div id="styleGrid"></div>
   <p class="note">기호는 미니맵 아이콘, 숫자는 내장음 번호와 음량이야. 이름표와 광선은 규칙을 토대로 그린 예시야. 배열과 시세가 다른 버전에서는 결과가 바뀔 수 있어.</p>
  </div>
@@ -295,7 +329,36 @@ const palettes={
  aurora:{red:'#B50656',gold:'#FFDB70',mint:'#4EEBDF'},
  classic:{red:classicDefaults.red,gold:classicDefaults.gold,mint:classicDefaults.mint}
 };
-const defaults={...classicDefaults,theme:'aurora',extra:true,cleanup:true,orbPillars:true,...palettes.aurora};
+// Native beam names are fixed. The swatches approximate them in the studio.
+// Each row supplies the Korean name, preview light, label background and border.
+const beamPalette={
+ Red:   ['빨간색','#FF4646','#940D29','#FFAE96'],
+ Orange:['주황색','#FF8837','#6D2E09','#FFAD64'],
+ Yellow:['노란색','#FFCD45','#573B05','#FFDB70'],
+ Green: ['초록색','#45FF90','#043D29','#58FFA0'],
+ Cyan:  ['청록색','#36E9E0','#023B43','#62FFF1'],
+ Blue:  ['파란색','#52A4FF','#132E6B','#76BEFF'],
+ Purple:['보라색','#B37AFF','#37195B','#D0A1FF'],
+ Pink:  ['분홍색','#FF47A6','#74134A','#FF9ACF'],
+ White: ['흰색',  '#F7FAFF','#19243B','#E5F2FF'],
+ Grey:  ['회색',  '#A4ACBB','#252A36','#B3BCCB'],
+ Brown: ['갈색',  '#BA8859','#3F2416','#DCA777']
+};
+const lights=Object.fromEntries(Object.entries(beamPalette).map(([id,row])=>[id,row[1]]));
+const lightNames=Object.fromEntries(Object.entries(beamPalette).map(([id,row])=>[id,row[0]]));
+const craftRanks=[
+ {band:'SSS',name:'최상위',shape:'Star',scale:0},
+ {band:'SS',name:'핵심 제작',shape:'Pentagon',scale:0},
+ {band:'S',name:'제작 후보',shape:'Circle',scale:1}
+];
+const defaultCraftColors=['Red','Green','White'];
+function setCraftColor(colors,index,color){
+ const next=colors.slice(),prior=next.indexOf(color);
+ if(prior!==-1)next[prior]=next[index];
+ next[index]=color;
+ return next;
+}
+const defaults={...classicDefaults,theme:'aurora',extra:true,cleanup:true,orbPillars:true,craftGlow:true,craftColors:defaultCraftColors,priorityDrops:true,...palettes.aurora};
 const retiredFlasks=['Lesser','Medium','Greater','Grand','Giant','Colossal','Gargantuan','Transcendent']
  .flatMap(tier=>['Life','Mana'].map(pool=>tier+' '+pool+' Flask'));
 for(const name of retiredFlasks)if(!catalog.bases.includes(name))catalog.bases.push(name);
@@ -310,6 +373,155 @@ const mainGear=two+'|'+one;
 const priorityGear='Warmonger Bow|Obliterator Bow|Primed Quiver|Visceral Quiver|Daggerfoot Shoes|Sekhema Sandals|Vile Robe|Warlord Cuirass';
 const low='Wooden Club|Felled Greatclub|Simple Dagger|Shortsword|Crude Bow|Makeshift Crossbow|Wrapped Quarterstaff|Withered Wand|Ashen Staff|Hardwood Spear|Wooden Buckler|Splintered Tower Shield|Twig Focus|Rusted Greathelm|Shabby Hood|Twig Circlet|Rusted Cuirass|Tattered Robe|Torn Gloves|Rope Cuffs|Rough Greaves|Straw Sandals';
 const typeMap={money:'Diamond',material:'Hexagon',candidate:'Triangle',build:'Kite',craft:'Pentagon',key:'Square',quest:'Cross',misc:'Circle',gem:'Raindrop'};
+// Base names and tier data adapted from the supplied NeverSink POE2 2-SEMI-STRICT
+// 1.0.3b.2026.363.5. MIN uses its own thresholds, signals and priority order.
+const sourceNotice=`Adapted tier data from NeverSink's Filter for PoE2 (1.0.3b.2026.363.5)
+https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2
+MIT License
+
+Copyright (c) 2026 NeverSink
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
+const priorityBases={
+ uniqueFirst:
+  "Aberrant Sledge|Abyss Tablet|Anemic Flask|Chain Tiara|Commander Sword|"+
+  "Composite Bow|Conqueror Plate|Crucible Tower Shield|Cursed Blade|Emerald|"+
+  "Gargantuan Mana Flask|Golden Charm|Grand Manchettes|Incense Relic|Lamellar Mail|"+
+  "Lavish Crown|Maji Platemail|Ornate Gauntlets|Ornate Ringmail|Ring|"+
+  "Ruby|Runic Fork|Sacred Focus|Sapphire|Silver Charm|"+
+  "Stone Charm|Tethering Bands|Time-Lost Diamond|Timeless Jewel|Transcendent Mana Flask|"+
+  "Unset Ring|Vampiric Longsword|Vase Relic|Vermeil Circlet|Winged Dagger",
+ uniqueSecond:
+  "Adorned Coat|Aeonic Quarterstaff|Amethyst Charm|Array Buckler|Ashbark Talisman|"+
+  "Barbed Spear|Blacksteel Tower Shield|Brimmed Helm|Broadhead Quiver|Burnished Gauntlets|"+
+  "Chronal Sceptre|Condemned Talisman|Covetous Blade|Death Mask|Decorated Helm|"+
+  "Deified Crest Shield|Diamond|Embroidered Gloves|Engraved Bracers|Featherweight Boots|"+
+  "Felt Cap|Fierce Greathelm|Fine Bracers|Furtive Wraps|Garment|"+
+  "Giant Maul|Glacial Fortress|Glass Shank|Goliath Greathelm|Grand Regalia|"+
+  "Hardwood Spear|Heartwood Shortbow|Heavy Crown|Intricate Crest Shield|Iron Crown|"+
+  "Ironclad Vestments|Lattice Sandals|Mail Belt|Morning Star|Moulded Mitts|"+
+  "Perching Staff|Plumed Cap|Primed Quiver|Primordial Blade|Pyrophyte Staff|"+
+  "Ritual Tablet|Riveted Mitts|Scalper's Jacket|Searing Wand|Shaman Mantle|"+
+  "Shortbow|Shrine Sceptre|Siphoning Wand|Spired Greathelm|Stocky Mitts|"+
+  "Studded Boots|Temple Tablet|Thawing Charm|Totemic Greatclub|Trarthan Cannon|"+
+  "Trimmed Greaves|Twilight Longsword|Twisted Wand|Two-Stone Ring|Ultimate Mana Flask|"+
+  "Viper Cap",
+ excellent:
+  "Abyssal Cuirass|Adherent Cuffs|Akoyan Spear|Alpha Talisman|Amphora Trap|"+
+  "Ancestral Tiara|Assassin Garb|Balanced Longsword|Blacksteel Crest Shield|Blacksteel Gauntlets|"+
+  "Blacksteel Sabatons|Chiming Staff|Chronal Sceptre|Cinquedea|Conjurer Mantle|"+
+  "Corsair Coat|Cryptic Crown|Cryptic Leggings|Daggerfoot Shoes|Dark Blade|"+
+  "Dastard Armour|Death Mail|Desert Buckler|Desolate Crossbow|Drakeskin Boots|"+
+  "Dreaming Quarterstaff|Dueling Wand|Extravagant Crossbow|Falconer's Jacket|Flanged Mace|"+
+  "Flying Spear|Freebooter Cap|Galvanic Wand|Giant Maul|Gladiatorial Helm|"+
+  "Golden Targe|Greatsword|Grinning Mask|Holy Longsword|Honed Dagger|"+
+  "Imperial Greathelm|Jade Talisman|Kalguuran Shortsword|Maji Talisman|Marauding Mace|"+
+  "Massive Greathammer|Massive Mitts|Masterwork Trap|Mechanised Trap|Messer|"+
+  "Molten Shortsword|Obliterator Bow|Omen Sceptre|Plate Piercer|Polished Bracers|"+
+  "Primed Quiver|Rattling Sceptre|Razor Quarterstaff|Roaring Staff|Sanctified Staff|"+
+  "Secured Wraps|Sekhema Sandals|Siege Crossbow|Sinister Quarterstaff|Sirenscale Gloves|"+
+  "Skullcrusher Quarterstaff|Slipstrike Vest|Storm Dagger|Tasalian Focus|Tasalian Greaves|"+
+  "Tawhoan Tower Shield|Tyrant Blade|Vile Robe|Visceral Quiver|Warlord Cuirass|"+
+  "Warmonger Bow|Withered Wand|Wolfskin Mantle",
+ special:
+  "Aberrant Sledge|Absent Amulet|Abyssal Signet|Ancient Gauntlets|Ancient Leggings|"+
+  "Ancient Mail|Ancient Visor|Anemic Flask|Biostatic Ring|Corona Amulet|"+
+  "Diamond|Distorted Amulet|Dusk Amulet|Dusk Ring|Enriched Bloodstone Amulet|"+
+  "Enriched Crimson Amulet|Forking Belt|Glacial Fortress|Gloam Amulet|Gloam Ring|"+
+  "Grasping Mail|Grasping Ring|Heartwood Shortbow|Invoking Belt|Kinetic Ring|"+
+  "Lament Amulet|Loaded Belt|Mnemonic Ring|Oneiric Ring|Ornate Ringmail|"+
+  "Pearlescent Amulet|Penumbra Amulet|Penumbra Ring|Perching Staff|Portent Amulet|"+
+  "Primal Markings|Primordial Blade|Refined Breach Ring|Reflecting Staff|Runic Fork|"+
+  "Sacrificial Regalia|Scarlet Pendant|Sinew Belt|Stalking Belt|Tenebrous Amulet|"+
+  "Tenebrous Crown|Tenebrous Ring|Time-Lost Diamond|Twisted Amulet|Twisted Wand|"+
+  "Two-Stone Ring|Venerable Defender|Veridical Chain|Vitalic Ring|Warding Quarterstaff",
+ jewellery:
+  "Amethyst Ring|Breach Ring|Gold Amulet|Prismatic Ring|Solar Amulet",
+ goodJewellery:
+  "Amber Amulet|Azure Amulet|Bloodstone Amulet|Gold Ring|Jade Amulet|"+
+  "Lapis Amulet|Lunar Amulet|Pearl Ring|Plate Belt|Ruby Ring|"+
+  "Sapphire Ring|Stellar Amulet|Topaz Ring|Unset Ring|Utility Belt",
+
+};
+const recombinationMods=[
+ ["Boots","Hellion's"],
+ ["Amulets","Countess'|of the Sharpshooter"],
+ ["Staves|Wands","Runic|of the Wizard|of Inferno|of Frostbite|of Thunder|of Armageddon|of Grief"],
+ ["Sceptres","King's|of the Slavedriver|Empowering"],
+ ["Bows|Crossbows","of Many|Merciless|of the Sniper"],
+ ["Spears","Merciless|Flaring|Amazon's|of the Sniper"],
+ ["Quarterstaves|Talismans|Two Hand Maces|Two Hand Swords","Merciless|of War"],
+];
+// Additional named drops that previously had no sustained beam and sound.
+const prioritySupplies=[
+ ["material","제작 재료","",
+  "Raw Bloodstone|Sanguar Oil"],
+ ["material","장착 재료","Augment",
+  "Atziri's Soul Core of Alacrity|Atziri's Soul Core of Devotion|Atziri's Soul Core of Inoculation|Betrayal of Aldur|Carved Mischief|"+
+  "Citaqualotl's Thesis|Countess Seske's Rune of Archery|Craiceann's Rune of Warding|Farrul's Rune of the Chase|Fox Idol|"+
+  "Greater Rune of Nobility|Greater Rune of Tithing|Guatelitzi's Soul Core of Endurance|Hawk Idol|Hedgewitch Assandra's Rune of Wisdom|"+
+  "Idol of Eeshta|Idol of Egrin|Idol of Maxarius|Idol of the Martyr|Idol of the Sycophant|"+
+  "Jiquani's Soul Core of Abundance|Jiquani's Soul Core of Munitions|Jiquani's Soul Core of Radiance|Jiquani's Soul Core of Rallying|Jiquani's Soul Core of Rippling|"+
+  "Jiquani's Soul Core of Squalls|Jiquani's Soul Core of Thundering|Katla's Gloom|Kolr's Hunt|Kurgal's Gaze|"+
+  "Masterwork Rune|Medved's Tending|Owl Idol|Ox Idol|Perfect Body Rune|"+
+  "Perfect Charging Rune|Perfect Desert Rune|Perfect Glacial Rune|Perfect Inspiration Rune|Perfect Iron Rune|"+
+  "Perfect Resolve Rune|Perfect Robust Rune|Perfect Storm Rune|Perfect Ward Rune|Rabbit Idol|"+
+  "Rune of Foundations|Rune of Liberation|Rune of Reach|Rune of Renown|Rune of the Hunt|"+
+  "Saqawal's Rune of the Sky|Soul Core of Atmohua|Soul Core of Cholotl|Soul Core of Citaqualotl|Soul Core of Opiloti|"+
+  "Soul Core of Puhuarte|Soul Core of Quipolatl|Soul Core of Tacati|Soul Core of Ticaba|Soul Core of Topotante|"+
+  "Soul Core of Tzamoto|Soul Core of Vizoma|Soul Core of Xopec|Soul Core of Zalatl|Soul Core of Zantipi|"+
+  "The Greatwolf's Rune of Willpower|Thrud's Might|Topotante's Soul Core of Dampening|Vorana's Carnage|Xopec's Soul Core of Power"],
+ ["material","생명의 결실","Wombgifts",
+  "Revelatory Wombgift"],
+ ["gem","혈통 보조 젬","Skill Gems|Support Gems",
+  "Ahn's Citadel|Arbiter's Reach|Atziri's Allure|Atziri's Call|Doedre's Undoing|"+
+  "Dominus' Grasp|Dreamer's Knell|Hayoxi's Fulmination|Ixchel's Torment|Kalisa's Crescendo|"+
+  "Kaom's Madness|Meginord's Pride|Prototype Seventeen|Styrn's Ferocity|Tecrod's Revenge|"+
+  "Trickster's Shard|Xibaqua's Rending"],
+ ["money","제작 화폐와 재료","Incubators|Stackable Currency",
+  "Ancient Infuser|Blazing Flux|Chilling Flux|Cryptic Key|Greater Chaos Orb|"+
+  "Kopec's Orb of Sacrifice|Liquid Verisium|Olroth's Crest of the Sun|Orb of Chance|Preserved Collarbone|"+
+  "Prismatic Alloy|Protective Alloy|Revered Starlit Ore|Runic Alloy|Shattered Triskelion|"+
+  "Sovereign Alloy|Thaumaturgic Flux (Level 16)|Thaumaturgic Flux (Level 18)|Thaumaturgic Flux (Level 19)|Thaumaturgic Flux (Level 20)|"+
+  "The Runebinder's Alloy|The Runefather's Alloy|Vaal Armourer's Infuser|Veridical Starlit Ore|Void Flux|"+
+  "Warding Starlit Ore|Yaomac's Orb of Sacrifice|Yugul's Orb of Sacrifice"],
+ ["material","액체","Stackable Currency",
+  "Ancient Concentrated Liquid Fear|Ancient Concentrated Liquid Isolation|Ancient Concentrated Liquid Suffering|Ancient Potent Liquid Ferocity|Ancient Potent Liquid Melancholy|"+
+  "Concentrated Liquid Fear|Liquid Despair|Liquid Disgust|Potent Liquid Contempt"],
+ ["material","촉매","Stackable Currency",
+  "Adaptive Catalyst|Esh's Catalyst|Flesh Catalyst|Necrotic Catalyst|Reaver Catalyst|"+
+  "Refined Carapace Catalyst|Refined Chayula's Catalyst|Refined Esh's Catalyst|Refined Reaver Catalyst|Refined Sibilant Catalyst|"+
+  "Refined Skittering Catalyst|Refined Tul's Catalyst|Refined Xoph's Catalyst|Sibilant Catalyst|Skittering Catalyst|"+
+  "Tul's Catalyst|Xoph's Catalyst"],
+ ["material","에센스","Stackable Currency",
+  "Bloodbound Essence|Essence of Abrasion|Essence of Delirium|Essence of Insanity|Essence of Opulence|"+
+  "Essence of the Abyss|Essence of the Breach|Greater Essence of Opulence|Perfect Essence of Battle|Perfect Essence of Enhancement|"+
+  "Perfect Essence of Haste"],
+ ["material","징조","Omen",
+  "Medved's Saga|Olroth's Saga|Omen of Amelioration|Omen of Answered Prayers|Omen of Catalysing Exaltation|"+
+  "Omen of Corruption|Omen of Dextral Crystallisation|Omen of Dextral Exaltation|Omen of Dextral Necromancy|Omen of Reinforcements|"+
+  "Omen of Sanctification|Omen of Sinistral Crystallisation|Omen of Sinistral Exaltation|Omen of Sinistral Necromancy|Omen of the Blessed|"+
+  "Uhtred's Saga|Vorana's Saga"],
+ ["key","보스 입장 재료와 서판","",
+  "Breach Tablet|Breachstone|Cowardly Fate|Delirium Tablet|Expedition Tablet|"+
+  "Idol of Estazunti|Irradiated Tablet|Overseer Tablet|The Triskelion Reforged"],
+];
 const bandNames={SSS:'즉시 획득',SS:'우선 획득',S:'확인',A:'일반 수집',B:'낮은 우선순위',Q:'퀘스트',KEEP:'기본 표시',HIDE:'숨김'};
 // Keep the original emitter for byte-for-byte restoration of pre-theme backups.
 function classicStyle(band,type,c,opts){
@@ -373,10 +585,16 @@ function auroraStyle(tier,kind,c,opts){
  }else if(quest){
    border='#B8FD79';fill='#0A2117';light='Green';beam=true;temporary=true;
  }else if(tier==='A')border=kind==='money'?'#92846A':'#586467';
- if(opts.variant==='map'){
+ if(opts.variant==='silver'){
+   light='White';border='#CAD8EF';fill='#121A2A';tone=[2,75,0];
+ }else if(opts.variant==='map'){
    light='Blue';fill='#101B3E';border=high?'#BDDCFF':'#699FFF';ink='#DAECFF';tone=high?[7,160,95]:[7,85,0];
+   if(c.priorityDrops&&high){light='Red';fill='#660E24';border='#FF948A';ink='#FFFFFF';tone=[7,185,105]}
  }else if(opts.variant==='splinter'){
    light='Purple';fill='#200F38';border='#BF8AFF';ink='#E6CFFF';
+   if(opts.stack>=20){light='Pink';fill='#680E49';border='#FFABDC';ink='#FFFFFF';tone=[5,185,105]}
+   else if(opts.stack>=4){tone=[2,opts.stack===8?120:80,0]}
+   else if(opts.stack){light='White';fill='#17192A';border='#BFB8DA';ink=null;tone=opts.chime?[2,opts.stack===2?55:40,0]:null}
  }else if(opts.variant==='gold'){
    light='Orange';fill='#241808';border='#E7A848';ink='#FFE1A8';shape='Cross';
  }
@@ -385,7 +603,8 @@ function auroraStyle(tier,kind,c,opts){
  lines.push('SetBackgroundColor '+rgb(fill,top||high||mid?255:tier==='B'?182:235));
  lines.push('SetBorderColor '+(border?rgb(border):'0 0 0 0'));
  if(beam)lines.push('PlayEffect '+light+(temporary?' Temp':''));
- if(light)lines.push('MinimapIcon '+(top||high?'0':'1')+' '+light+' '+shape);
+ const scale=top||high||opts.stack===8?0:opts.stack&&opts.stack<4?2:1;
+ if(light)lines.push('MinimapIcon '+scale+' '+light+' '+shape);
  if(tone&&c.volume!=='off'){
    const gain=c.volume==='focus'?tone[2]:tone[1];
    if(gain)lines.push((mid?'PlayAlertSoundPositional ':'PlayAlertSound ')+tone[0]+' '+gain,'DisableDropSoundIfAlertSound');
@@ -397,6 +616,7 @@ const orbPalette={
  'Exalted Orb':{name:'엑잘티드 오브',color:'Cyan',ink:'#A7FFF5',bg:'#05232B',edge:'#4EEBDF'},
  'Orb of Annulment':{name:'소멸의 오브',color:'Blue',ink:'#C8E6FF',bg:'#0A2156',edge:'#5AA7FF'}
 };
+const audioLines=lines=>lines.filter(s=>s.startsWith('PlayAlertSound')||s==='DisableDropSoundIfAlertSound');
 function orbStyle(orb,tier,c,normal){
  const p=orbPalette[orb],star=tier==='SSS';
  const size=star?45:Math.min(44,({SS:43,S:orb==='Exalted Orb'?41:39,A:37}[tier])+c.size);
@@ -404,7 +624,21 @@ function orbStyle(orb,tier,c,normal){
  const scale=star||tier==='SS'?0:tier==='A'?2:1;
  return ['SetFontSize '+size,'SetTextColor '+rgb(p.ink),'SetBackgroundColor '+rgb(p.bg),
   'SetBorderColor '+rgb(edge),'PlayEffect '+p.color,'MinimapIcon '+scale+' '+p.color+(star?' Star':' Diamond'),
-  ...normal.filter(s=>s.startsWith('PlayAlertSound')||s==='DisableDropSoundIfAlertSound')];
+  ...audioLines(normal)];
+}
+function craftStyle(tier,c,normal){
+ const top=tier==='SSS',core=tier==='SS';
+ const index=craftRanks.findIndex(r=>r.band===tier);
+ const {shape,scale}=craftRanks[index];
+ const color=(c.craftColors||defaultCraftColors)[index];
+ const [,,fill,edge]=beamPalette[color];
+ const size=top?45:Math.min(44,(core?44:42)+c.size);
+ const lines=['SetFontSize '+size,'SetTextColor 255 255 255 255','SetBackgroundColor '+rgb(fill),
+   'SetBorderColor '+rgb(edge),'PlayEffect '+color,'MinimapIcon '+scale+' '+color+' '+shape];
+ if(top)lines.push(...audioLines(normal));
+ else if(core&&c.volume!=='off')lines.push('PlayAlertSound 8 '+(c.volume==='focus'?130:230),'DisableDropSoundIfAlertSound');
+ else if(!core&&c.volume==='full')lines.push('PlayAlertSoundPositional 2 150','DisableDropSoundIfAlertSound');
+ return lines;
 }
 function generate(c=defaults){
  const aurora=c.theme==='aurora';
@@ -415,9 +649,13 @@ function generate(c=defaults){
  if(c.extra)out.splice(3,0,'# Additional highlights enabled for materials, waystones, splinters and special drops.');
  if(c.cleanup&&c.mode!=='show')out.splice(3,0,'# Endgame cleanup enabled. Level 65+ only. Pinned bases and protected items take priority.');
  if(c.orbPillars)out.splice(3,0,'# Persistent orb beams: Exalted Cyan | Annulment Blue');
+ if(c.craftGlow)out.splice(3,0,'# Crafting beams (SSS SS S): '+(c.craftColors||defaultCraftColors).join(' '));
+ if(c.priorityDrops)out.splice(3,0,'# Priority drops enabled for uncommon bases, unique candidates and secondary supplies.');
+ if(c.priorityDrops||c.craftGlow)out.push(...sourceNotice.split('\n').map(l=>l?'# '+l:'#'),'');
  function add(tier,kind,title,when,opts={}){
   const normal=(aurora?auroraStyle:classicStyle)(tier,kind,c,opts);
-  const a=opts.orb?orbStyle(opts.orb,tier,c,normal):normal;
+  const a=c.craftGlow&&opts.whiteBase?craftStyle(tier,c,normal):
+    opts.orb?orbStyle(opts.orb,tier,c,normal):normal;
   out.push('# ['+tier+'] '+title,(tier==='HIDE'?'Hide':'Show'),...when.concat(a).map(l=>'    '+l),'');
  }
  function put(tier,kind,title,names,extra=[],opts={}){
@@ -428,7 +666,9 @@ function generate(c=defaults){
      const label=title.includes(orbPalette[name].name)?title:title+' · '+orbPalette[name].name;
      add(tier,kind,label,[base(name),...extra],{...opts,orb:name});
    }
-   if(rest.length)add(tier,kind,title,[base(rest.join('|')),...extra],opts);
+   // Group bases with identical conditions while keeping exported lines readable.
+   const batch=40;
+   for(let i=0;i<rest.length;i+=batch)add(tier,kind,title,[base(rest.slice(i,i+batch).join('|')),...extra],opts);
  }
  const signal={chime:true,beam:true};
  function promote(b){
@@ -437,6 +677,11 @@ function generate(c=defaults){
  }
  const plain=['Rarity Normal',...clean];
  const gear=['Rarity Normal Magic Rare',...clean];
+ // Keep crafting effects off magic and rare gear, even on the same base.
+ const otherGear=c.craftGlow?['Rarity Magic Rare',...clean]:gear;
+ function whiteBase(title,names,extra=[],tier='SS'){
+   put(tier,'craft',title,names,[...plain,...extra],{whiteBase:true});
+ }
  const build=c.build==='bow'?'Bows|Quivers':c.build==='summon'?'Sceptres|Foci|Wands':null;
  add('Q','quest','퀘스트와 지역 전용 아이템',[cls('Quest Items|Instance Local Items')]);
  put('Q','quest','시련 열쇠','Bronze Key|Silver Key|Gold Key');
@@ -444,7 +689,7 @@ function generate(c=defaults){
  put('SSS','key','특수 성유물 보관실 열쇠',"Azmeri Reliquary Key|Tangmazu's Reliquary Key");
  put('SSS','gem','최상위 혈통 보조 젬',"Uul-Netol's Embrace|Atziri's Communion|Dialla's Desire|Her Declaration|Silas' Hunger|Rigwald's Ferocity|Uhtred's Exodus");
  put('SSS','material','최상위 특수 재료',"Raven-Touched Shard|Jiquani's Thesis|Guatelitzi's Thesis");
- put('SSS','craft','일반 82레벨 이상 3홈 대검 또는 전쟁광 활','Greatsword|Warmonger Bow',[...plain,'ItemLevel >= 82','Sockets >= 3']);
+ put('SSS','craft','일반 82레벨 이상 3홈 대검 또는 전쟁광 활','Greatsword|Warmonger Bow',[...plain,'ItemLevel >= 82','Sockets >= 3'],{whiteBase:true});
  promote('SSS');
  put('SS','money','신성한 오브 및 분열 화폐','Divine Orb|Fracturing Orb');
  put('SS','material','정복자 제작 재료','Sovereign Iron|Eternal Gold|Undying Hide');
@@ -454,22 +699,66 @@ function generate(c=defaults){
  put('SS','gem','혈통 보조 젬',"Tul's Stillness|Khatal's Rejuvenation|Vorana's Siege|Atalui's Bloodletting|Xoph's Pyre|Uhtred's Augury|Rakiata's Flow|Seraph's Heart|Esh's Radiance|Uhtred's Omen|Sevira's Devotion");
  put('SS','gem','20레벨 미가공 정신력 또는 스킬 젬','Uncut Spirit Gem|Uncut Skill Gem',['GemLevel >= 20']);
  put('SS','material','주요 징조와 희귀 재료',"Omen of Light|Omen of Chaotic Rarity|Omen of Chaotic Effectiveness|Omen of Chaotic Quantity|Omen of Chaotic Monsters|Omen of the Hunt|Omen of Chance|Ancient Jawbone|Tecrod's Gaze|Quipolatl's Thesis");
- put('SS','craft','82레벨 이상 일반 3홈 제작 베이스','Sinister Quarterstaff|Warlord Cuirass|Massive Greathammer|Giant Maul',[...plain,'ItemLevel >= 82','Sockets >= 3']);
- put('SS','craft','82레벨 이상 일반 2홈 제작 베이스','Dueling Wand|Chronal Sceptre',[...plain,'ItemLevel >= 82','Sockets >= 2']);
- put('SS','craft','80레벨 이상 일반 3홈 대검','Greatsword',[...plain,'ItemLevel >= 80','Sockets >= 3']);
- put('SS','craft','일반 3홈 끔찍한 로브','Vile Robe',[...plain,'Sockets >= 3']);
+ whiteBase('82레벨 이상 일반 3홈 제작 베이스','Sinister Quarterstaff|Warlord Cuirass|Massive Greathammer|Giant Maul',['ItemLevel >= 82','Sockets >= 3']);
+ whiteBase('82레벨 이상 일반 2홈 제작 베이스','Dueling Wand|Chronal Sceptre',['ItemLevel >= 82','Sockets >= 2']);
+ whiteBase('80레벨 이상 일반 3홈 대검','Greatsword',['ItemLevel >= 80','Sockets >= 3']);
+ whiteBase('일반 3홈 끔찍한 로브','Vile Robe',['Sockets >= 3']);
+ if(c.craftGlow){
+   whiteBase('82레벨 이상 일반 3홈 활 또는 쇠뇌','Obliterator Bow|Extravagant Crossbow',['ItemLevel >= 82','Sockets >= 3']);
+   whiteBase('82레벨 이상 일반 2홈 단검 또는 셉터','Spectral Kris|Rattling Sceptre',['ItemLevel >= 82','Sockets >= 2']);
+   whiteBase('기회의 오브용 일반 허리띠','Heavy Belt|Utility Belt');
+   whiteBase('아이템 레벨 81 이상 · 일반 대검과 황금 목걸이','Greatsword|Gold Amulet',['ItemLevel >= 81']);
+   whiteBase('아이템 레벨 82 이상 · 일반 상위 제작 베이스','Warmonger Bow|Sinister Quarterstaff|Vile Robe|Sekhema Sandals|Ancestral Tiara|Crescent Dagger|Plate Piercer|Massive Mitts|Tasalian Greaves|Prismatic Ring|Solar Amulet|Golden Charm|Ruby Charm|Refined Breach Ring',['ItemLevel >= 82']);
+   add('SS','craft','일반 무기와 방어구 · 퀄리티 25% 이상',[cls(mainGear),...plain,'Quality >= 25'],{whiteBase:true});
+ }
+ if(c.priorityDrops){
+   // Check the unique base before a tablet or key with the same name.
+   put('SS','candidate','우선 식별 · 상위 고유 베이스',priorityBases.uniqueFirst,['Rarity Unique']);
+   put('SS','key','상위 서판과 보스 입장 재료',"Abyss Tablet|Ritual Tablet|An Audience with the King|Deadly Fate|Raven's Reflection|Victorious Fate",['Rarity Normal Magic Rare']);
+   put('SS','key','올로스와 의식의 보관실 열쇠',"Olroth's Reliquary Key|Ritualistic Reliquary Key");
+   put('SS','key','보상이 붙은 새겨진 결전','Inscribed Ultimatum',['Rarity Magic Rare Unique']);
+   add('SS','candidate','특수 주화와 낚싯대',[cls('Coin|Fishing Rods'),'Rarity Normal Magic Rare']);
+   add('SS','candidate','이중 타락한 장비',[cls(mainGear+'|Quivers|Amulets|Belts|Rings|Charms|Jewels'),'Rarity Normal Magic Rare','TwiceCorrupted True']);
+   const exotic=priorityBases.special;
+   whiteBase('특수 제작 베이스 · 일반 등급',exotic);
+   put('SS','candidate','특수 베이스 확인',exotic,['Rarity Normal Magic Rare']);
+   whiteBase('82레벨 이상 일반 균열 반지','Breach Ring',['ItemLevel >= 82']);
+   put('SS','candidate','82레벨 이상 마법 균열 반지','Breach Ring',['Rarity Magic','ItemLevel >= 82']);
+   const charm=[cls('Charms'),'AreaLevel >= 65','ItemLevel >= 82','Quality >= 18'];
+   add('SS','craft','82레벨 이상 일반 호신부 · 퀄리티 18% 이상',[...charm,...plain],{whiteBase:true});
+   add('SS','candidate','82레벨 이상 마법 호신부 · 퀄리티 18% 이상',[...charm,'Rarity Magic',...clean]);
+   const chance=priorityBases.uniqueFirst+'|'+priorityBases.uniqueSecond;
+   whiteBase('기회의 오브용 일반 베이스 · 퀄리티 24% 이상',chance,['Quality >= 24']);
+   const high=priorityBases.excellent;
+   const socketBases=[...new Set((high+'|'+chance).split('|'))].join('|');
+   put('SS','candidate','상위 마법·희귀 베이스 · 퀄리티 27% 이상',high,['Rarity Magic Rare',...clean,'Quality >= 27']);
+   for(const [classes,sockets] of [[two,3],[one,2]]){
+     const exceptional=[cls(classes),'Sockets >= '+sockets];
+     whiteBase('추가 홈이 있는 상위 일반 베이스 · '+sockets+'홈 이상',socketBases,exceptional);
+     put('SS','candidate','상위 마법·희귀 베이스 · '+sockets+'홈 이상',high,['Rarity Magic Rare',...clean,...exceptional]);
+   }
+   const unidentified=['AreaLevel >= 65','Identified False'];
+   put('SS','candidate','주요 미확인 장신구 4등급 이상',priorityBases.jewellery,['Rarity Magic Rare',...unidentified,'UnidentifiedItemTier >= 4']);
+   add('SS','candidate','미확인 마법 장비 5등급 이상',['Rarity Magic',...unidentified,'UnidentifiedItemTier >= 5']);
+ }
+
  put('SS','candidate','고가 고유 가능성 · 식별 필요','Diamond|Heavy Belt|Utility Belt|Winged Dagger|Anemic Flask',['Rarity Unique','Identified False','Corrupted False']);
- put('SS','candidate','제련된 균열 반지 확인','Refined Breach Ring',[...gear,'ItemLevel >= 82']);
+ put('SS','candidate','제련된 균열 반지 확인','Refined Breach Ring',[...otherGear,'ItemLevel >= 82']);
  add('SS','candidate','82레벨 이상 마법 양손검 또는 단검',[cls('Two Hand Swords|Daggers'),'Rarity Magic',...clean,'ItemLevel >= 82']);
  put('SS','candidate','82레벨 이상 마법 전쟁광 활','Warmonger Bow',['Rarity Magic',...clean,'ItemLevel >= 82']);
  add('SS','candidate','미확인 희귀 5등급 이상',['Rarity Rare','Identified False','UnidentifiedItemTier >= 5']);
  for(const [classes,sockets] of [[two,3],[one,2]]){
-  add('SS','craft','추가 홈과 높은 퀄리티 중첩 · '+sockets+'홈',[cls(classes),...gear,'Sockets >= '+sockets,'Quality >= 25'],{size:43});
+  add('SS','craft','추가 홈과 높은 퀄리티 중첩 · '+sockets+'홈',[cls(classes),...otherGear,'Sockets >= '+sockets,'Quality >= 25'],{size:43});
  }
- add('SS','craft','퀄리티 30 이상 제작 검토',[cls(mainGear),...gear,'Quality >= 30'],{size:43});
+ add('SS','craft','퀄리티 30 이상 제작 검토',[cls(mainGear),...otherGear,'Quality >= 30'],{size:43});
  promote('SS');
  if(c.watch.length)put('SS','build','직접 고정한 관심 품목',c.watch.join('|'));
  if(c.extra){
+   if(c.priorityDrops){
+     const highMap=[cls('Waystones'),'WaystoneTier >= 14'];
+     add('SS','key','인챈트가 있는 14등급 이상 경로석',[...highMap,'AnyEnchantment True'],{variant:'map',size:44});
+     add('SS','key','속성이 많은 타락 경로석 · 14등급 이상',[...highMap,'Corrupted True','HasExplicitMod >=7 "a" "e" "i" "o" "u" "y"'],{variant:'map',size:44});
+   }
    add('SS','key','16등급 이상 경로석',[cls('Waystones'),'WaystoneTier >= 16'],{variant:'map',size:44});
    add('SS','candidate','이중 타락 고유 장비',['Rarity Unique','TwiceCorrupted True']);
    add('SS','candidate','퀄리티 21 이상 고유 장비',['Rarity Unique','Quality >= 21']);
@@ -478,14 +767,67 @@ function generate(c=defaults){
    }
    add('SS','gem','이중 타락 젬',[cls('Skill Gems|Support Gems'),'TwiceCorrupted True']);
    add('S','key','15등급 경로석',[cls('Waystones'),'WaystoneTier = 15'],{variant:'map',size:40,beam:true,chime:true});
+   if(c.priorityDrops){
+     add('S','key','인챈트가 있는 경로석',[cls('Waystones'),'AnyEnchantment True'],{variant:'map',size:39,beam:true,chime:true});
+     add('S','key','속성이 많은 타락 경로석',[cls('Waystones'),'Corrupted True','HasExplicitMod >=7 "a" "e" "i" "o" "u" "y"'],{variant:'map',size:39,beam:true,chime:true});
+   }
    add('S','misc','골드 5,000개 이상',[base('Gold'),'StackSize >= 5000'],{variant:'gold',beam:true,size:38});
    add('S','misc','골드 2,000개 이상',[base('Gold'),'StackSize >= 2000'],{variant:'gold',beam:'temp',size:34});
-   for(const [n,size] of [[20,42],[8,39],[4,36]]){
-     put('S','material','균열·복제된 영토 파편 '+n+'개 이상','Breach Splinter|Simulacrum Splinter',
-       [cls('Stackable Currency'),'StackSize >= '+n],{variant:'splinter',beam:n>=8?true:'temp',chime:n>=20,size});
+   if(c.priorityDrops){
+     add('S','misc','육성 초반 골드 500개 이상',[base('Gold'),'StackSize >= 500','AreaLevel <= 24'],{variant:'gold',beam:'temp',size:34});
+     add('S','misc','캠페인 골드 1,000개 이상',[base('Gold'),'StackSize >= 1000','AreaLevel <= 64'],{variant:'gold',beam:'temp',size:34});
+     for(const [n,size] of [[20,44],[8,41],[4,39],[2,36]]){
+       put(n===20?'SS':'S','material','균열·복제된 영토 파편 '+n+'개 이상','Breach Splinter|Simulacrum Splinter',
+         [cls('Stackable Currency'),'StackSize >= '+n],{variant:'splinter',stack:n,beam:n>=4?true:'temp',chime:true,size});
+     }
+     for(const [name,title,chime] of [['Simulacrum Splinter','복제된 영토',true],['Breach Splinter','균열',false]]){
+       put('S','material',title+' 파편 낱개',name,[cls('Stackable Currency')],{variant:'splinter',stack:1,beam:'temp',chime,size:34});
+     }
+   }else{
+     for(const [n,size] of [[20,42],[8,39],[4,36]]){
+       put('S','material','균열·복제된 영토 파편 '+n+'개 이상','Breach Splinter|Simulacrum Splinter',
+         [cls('Stackable Currency'),'StackSize >= '+n],{variant:'splinter',beam:n>=8?true:'temp',chime:n>=20,size});
+     }
+     put('S','material','복제된 영토 파편 수집','Simulacrum Splinter',[cls('Stackable Currency')],{variant:'splinter',beam:'temp',size:35});
    }
-   put('S','material','복제된 영토 파편 수집','Simulacrum Splinter',[cls('Stackable Currency')],{variant:'splinter',beam:'temp',size:35});
  }
+ if(c.craftGlow){
+   whiteBase('아이템 레벨 79 이상 · 일반 황금 장신구','Gold Amulet|Gold Ring',['ItemLevel >= 79'],'S');
+   whiteBase('아이템 레벨 81 이상 · 일반 제작 베이스','Warmonger Bow|Sinister Quarterstaff|Ritual Dagger|Golden Charm',['ItemLevel >= 81'],'S');
+   whiteBase('아이템 레벨 82 이상 · 일반 제작 베이스','Amethyst Ring|Ruby Ring|Sapphire Ring|Topaz Ring|Plate Belt|Blacksteel Sabatons|Sirenscale Gloves|Slipstrike Vest|Vaal Greaves|Vaal Mitts|Warlord Cuirass|Chronal Sceptre|Dreaming Quarterstaff|Flanged Mace|Holy Longsword|Honed Dagger|Khanda|Marauding Mace|Massive Greathammer|Obliterator Bow|Ornate Knife|Rattling Sceptre|Spectral Kris|Storm Dagger',['ItemLevel >= 82'],'S');
+   for(const [classes,sockets] of [[two,3],[one,2]]){
+     add('S','craft','일반 장비 추가 홈 · '+sockets+'홈 이상',[cls(classes),...plain,'Sockets >= '+sockets],{whiteBase:true});
+   }
+ }
+ if(c.priorityDrops){
+   const notify={beam:true,chime:true},silver={...notify,variant:'silver'};
+   put('S','candidate','식별 확인 · 주요 고유 베이스',priorityBases.uniqueSecond,['Rarity Unique'],silver);
+   put('S','candidate','여러 고유 아이템이 있는 베이스','Irradiated Tablet|Leather Vest|Tribal Mask|Heavy Belt|Utility Belt',['Rarity Unique'],silver);
+   put('S','candidate','타임로스트 주얼','Time-Lost Emerald|Time-Lost Ruby|Time-Lost Sapphire',['Rarity Normal Magic Rare'],notify);
+   add('S','candidate','타락 인챈트 주얼',[cls('Jewels'),'Rarity Normal Magic Rare','Corrupted True','AnyEnchantment True'],notify);
+   put('S','candidate','시련 유물','Amphora Relic|Coffer Relic|Incense Relic|Seal Relic|Tapestry Relic|Urn Relic|Vase Relic',['Rarity Normal Magic'],silver);
+   whiteBase('기회의 오브용 호신부와 가면','Silver Charm|Tribal Mask',[],'S');
+   put('S','key','상위 시련 입장권','Djinn Barya|Inscribed Ultimatum',['ItemLevel >= 80'],silver);
+   for(const [kind,title,classes,names] of prioritySupplies){
+     put('S',kind,'추가 등급 · '+title,names,classes?[cls(classes)]:['Rarity Normal Magic Rare'],silver);
+   }
+   const unknown=['AreaLevel >= 65','Identified False'];
+   put('S','candidate','주요 미확인 장신구 2등급 이상',priorityBases.jewellery,['Rarity Magic Rare',...unknown,'UnidentifiedItemTier >= 2'],notify);
+   put('S','candidate','미확인 마법 장신구 3등급 이상',priorityBases.goodJewellery,['Rarity Magic',...unknown,'UnidentifiedItemTier >= 3'],notify);
+   add('S','candidate','미확인 장신구 4등급 이상',[cls('Amulets|Belts|Rings'),'Rarity Magic Rare',...unknown,'UnidentifiedItemTier >= 4'],notify);
+   put('S','candidate','상위 미확인 마법 베이스 3등급 이상',priorityBases.excellent,['Rarity Magic',...unknown,'UnidentifiedItemTier >= 3'],notify);
+   add('S','candidate','미확인 마법 장비 4등급 이상',['Rarity Magic',...unknown,'UnidentifiedItemTier >= 4'],silver);
+   add('S','candidate','육성 중 미확인 희귀 장비 4등급 이상',['Rarity Rare','AreaLevel <= 64','Identified False','UnidentifiedItemTier >= 4'],notify);
+   add('S','candidate','육성 중 희귀 장신구',[cls('Amulets|Rings|Belts'),'Rarity Rare','AreaLevel <= 64'],silver);
+   put('S','candidate','상위 마법 장신구 · 82레벨 이상',priorityBases.jewellery,['Rarity Magic',...clean,'ItemLevel >= 82'],silver);
+   put('S','candidate','희귀 장신구 · 65레벨 이상',priorityBases.jewellery,['Rarity Rare','ItemLevel >= 65'],{beam:true});
+   put('S','candidate','희귀 장신구 · 82레벨 이상',priorityBases.goodJewellery,['Rarity Rare','ItemLevel >= 82'],{beam:true});
+   for(const [classes,mods] of recombinationMods){
+     add('S','candidate','식별된 장비 · 제작용 속성 확인',[cls(classes),'Rarity Normal Magic Rare','Identified True',...clean,'HasExplicitMod >=1 '+qWords(mods)],notify);
+   }
+   add('S','gem','19레벨 미가공 젬',[base('Uncut Spirit Gem|Uncut Skill Gem'),'GemLevel = 19'],silver);
+ }
+
  put('S','gem','8레벨 미가공 정신력 젬','Uncut Spirit Gem',['GemLevel = 8'],signal);
  put('S','material','정복자 재료와 에센스','Sanguine Iron|Auric Gold|Incurable Hide|Essence of Horror|Essence of Hysteria',[],signal);
  put('S','money','완벽한 화폐 및 세공',"Perfect Jeweller's Orb|Perfect Exalted Orb|Perfect Chaos Orb|Perfect Regal Orb|Perfect Orb of Augmentation|Perfect Orb of Transmutation",[],signal);
@@ -496,15 +838,17 @@ function generate(c=defaults){
  put('S','money','엑잘티드 오브 묶음','Exalted Orb',['StackSize >= '+c.stack],{beam:'temp'});
  put('S','money','주요 화폐 묶음','Chaos Orb|Orb of Annulment|Greater Exalted Orb|Greater Chaos Orb',['StackSize >= 3'],{beam:'temp'});
  put('S','money','육성 화폐 묶음',"Regal Orb|Orb of Alchemy|Artificer's Orb|Vaal Orb",['StackSize >= 10']);
- add('S','craft','퀄리티 28 이상',[cls(mainGear),...gear,'Quality >= 28'],{size:40,beam:true,chime:true});
- add('S','craft','퀄리티 25 이상',[cls(mainGear),...gear,'Quality >= 25'],{size:38,beam:true,chime:true});
- put('S','craft','82레벨 이상 일반 3홈 활 또는 쇠뇌','Obliterator Bow|Extravagant Crossbow',[...plain,'ItemLevel >= 82','Sockets >= 3'],signal);
- put('S','craft','82레벨 이상 일반 2홈 단검 또는 셉터','Spectral Kris|Rattling Sceptre',[...plain,'ItemLevel >= 82','Sockets >= 2'],signal);
- put('S','craft','82레벨 이상 일반 대검','Greatsword',[...plain,'ItemLevel >= 82'],signal);
+ add('S','craft','퀄리티 28 이상',[cls(mainGear),...otherGear,'Quality >= 28'],{size:40,beam:true,chime:true});
+ add('S','craft','퀄리티 25 이상',[cls(mainGear),...otherGear,'Quality >= 25'],{size:38,beam:true,chime:true});
+ if(!c.craftGlow){
+   put('S','craft','82레벨 이상 일반 3홈 활 또는 쇠뇌','Obliterator Bow|Extravagant Crossbow',[...plain,'ItemLevel >= 82','Sockets >= 3'],signal);
+   put('S','craft','82레벨 이상 일반 2홈 단검 또는 셉터','Spectral Kris|Rattling Sceptre',[...plain,'ItemLevel >= 82','Sockets >= 2'],signal);
+   put('S','craft','82레벨 이상 일반 대검','Greatsword',[...plain,'ItemLevel >= 82'],signal);
+ }
  for(const cond of ['HasVaalUniqueMod True','IsVaalUnique True'])add('S','candidate','바알 고유 확인 · '+cond,['Rarity Unique',cond],{beam:'temp'});
  add('S','candidate','그 외 고유 장비',['Rarity Unique'],{beam:'temp'});
- for(const [classes,sockets] of [[two,3],[one,2]])add('S','craft','특출난 장비 · '+sockets+'홈 이상',[cls(classes),...gear,'Sockets >= '+sockets],{size:37,beam:'temp'});
- add('S','craft','퀄리티 21 이상',[cls(mainGear),...gear,'Quality >= 21'],{size:35});
+ for(const [classes,sockets] of [[two,3],[one,2]])add('S','craft','특출난 장비 · '+sockets+'홈 이상',[cls(classes),...otherGear,'Sockets >= '+sockets],c.priorityDrops?{size:39,beam:true,chime:true}:{size:37,beam:'temp'});
+ add('S','craft','퀄리티 21 이상',[cls(mainGear),...gear,'Quality >= 21'],c.priorityDrops?{size:37,variant:'silver',beam:true,chime:true}:{size:35});
  put('S','candidate','희귀 베이스 확인','Refined Breach Ring|Absent Amulet|Grasping Mail');
  put('S','candidate','82레벨 이상 일반 또는 마법 균열 반지','Breach Ring',['Rarity Normal Magic','ItemLevel >= 82']);
  add('S','candidate','75레벨 이상 마법 양손검 또는 단검',[cls('Two Hand Swords|Daggers'),'Rarity Magic',...clean,'ItemLevel >= 75']);
@@ -514,8 +858,8 @@ function generate(c=defaults){
  put('S','candidate','선호 베이스의 미확인 희귀 장비',priorityGear,['Rarity Rare','Identified False','UnidentifiedItemTier >= 3']);
  add('S','candidate','미확인 희귀 4등급 이상',['Rarity Rare','Identified False','UnidentifiedItemTier >= 4']);
  add('S','candidate','79레벨 지역의 미확인 희귀 3등급',['AreaLevel = 79','Rarity Rare','Identified False','UnidentifiedItemTier >= 3']);
- add('S','key','높은 등급의 경로석',[cls('Waystones'),'WaystoneTier >= 14'],{beam:'temp'});
- add('S','key','보관실과 보스 열쇠',[cls('Vault Keys|Pinnacle Keys')],{beam:'temp'});
+ add('S','key','높은 등급의 경로석',[cls('Waystones'),'WaystoneTier >= 14'],c.priorityDrops&&c.extra?{variant:'silver',beam:'temp',chime:true}:{beam:'temp'});
+ add('S','key','보관실과 보스 열쇠',[cls('Vault Keys|Pinnacle Keys')],c.priorityDrops?signal:{beam:'temp'});
  promote('S');
  // A manual shortlist of easy-to-miss bases. Existing priorities and personal pins win.
  if(c.extra){
@@ -527,11 +871,13 @@ function generate(c=defaults){
    put('S','material','추가 확인 · 룬과 영혼 핵',"Perfect Mind Rune|Perfect Stone Rune|Perfect Rebirth Rune|Perfect Adept Rune|Greater Rune of Alacrity|Greater Rune of Leadership|Soul Core of Jiquani|Jiquani's Soul Core of Severing|Jiquani's Soul Core of Quaking|Jiquani's Soul Core of Malediction|Quipolatl's Soul Core of Flow|Atziri's Soul Core of Vitality",[cls('Augment')],signal);
    put('S','material','추가 확인 · 장착 재료',"Idol of Sirrius|Idol of Ralakesh|Idol of Greust|Bat Idol|Primate Idol|Aldur's Legacy|Astrid's Creativity|Cadigan's Epiphany|Serle's Triumph|Uhtred's Sidereus|Carved Tenacity|Carved Cunning|Carved Majesty|Emergent Vigour|Emergent Protection|Emergent Possibility",[cls('Augment')],signal);
  }
- add('A','gem','19레벨 미가공 젬',[base('Uncut Spirit Gem|Uncut Skill Gem'),'GemLevel = 19'],{size:34});
+ if(!c.priorityDrops)add('A','gem','19레벨 미가공 젬',[base('Uncut Spirit Gem|Uncut Skill Gem'),'GemLevel = 19'],{size:34});
  if(build)add('A','build','육성 중 무기와 보조 장비',[cls(build),'AreaLevel < 65']);
  add('A','build','육성 중 장화와 장신구',[cls('Boots|Amulets|Rings|Belts|Charms|Life Flasks|Mana Flasks'),'AreaLevel < 65']);
- put('A','craft','기회의 오브용 일반 허리띠','Heavy Belt|Utility Belt',plain);
- put('A','craft','일반 81레벨 대검','Greatsword',[...plain,'ItemLevel = 81']);
+ if(!c.craftGlow){
+   put('A','craft','기회의 오브용 일반 허리띠','Heavy Belt|Utility Belt',plain);
+   put('A','craft','일반 81레벨 대검','Greatsword',[...plain,'ItemLevel = 81']);
+ }
  put('A','craft','83레벨 이상 일반 생명력 플라스크','Ultimate Life Flask',[...plain,'ItemLevel >= 83']);
  put('A','money','실사용 화폐',"Exalted Orb|Chaos Orb|Orb of Annulment|Artificer's Orb|Greater Jeweller's Orb|Lesser Jeweller's Orb|Greater Exalted Orb|Greater Chaos Orb|Greater Regal Orb|Orb of Chance|Regal Orb|Vaal Orb|Orb of Alchemy");
  add('A','gem','젬과 룬 및 경로석',[cls('Skill Gems|Support Gems|Augment|Waystones|Omen|Jewels')]);
@@ -578,6 +924,10 @@ function safetyAudit(code, classes) {
   const equip = new Set('Body Armours|Bows|Crossbows|Quarterstaves|Staves|Talismans|Traps|Two Hand Maces|Two Hand Swords|Boots|Bucklers|Crest Shields|Daggers|Foci|Gloves|Helmets|One Hand Maces|One Hand Swords|Sceptres|Spears|Targes|Tower Shields|Wands'.split('|'));
   const rarities = ['Normal','Magic','Rare','Unique'];
   const colors = new Set('Red Green Blue Brown White Yellow Cyan Grey Orange Pink Purple'.split(' '));
+  const craftHeader=code.match(/^# Crafting beams \(SSS SS S\): ([^\r\n]*)/m);
+  const craftColors=craftHeader?.[1].split(' ');
+  if(craftColors&&(craftColors.length!==3||new Set(craftColors).size!==3||!craftColors.every(c=>colors.has(c))))fail('제작용 흰템의 광선 색상 오류');
+  const craftBands=['SSS','SS','S'];
   const shapes = new Set('Circle Diamond Hexagon Square Star Triangle Cross Moon Raindrop Kite Pentagon UpsideDownHouse'.split(' '));
   const number = (s, lo, hi) => /^(0|[1-9]\d*)$/.test(s) && +s >= lo && +s <= hi;
   const blocks = [];
@@ -610,6 +960,11 @@ function safetyAudit(code, classes) {
         arg=set;
         test=x=>set.has(x[k]);
       }
+    } else if (k==='HasExplicitMod') {
+      if(/^>=[17](?:\s+"[^"\\\r\n]+")+$/.test(val)){
+        const mods=Array.from(val.matchAll(/"([^"]+)"/g),m=>m[1]),minimum=+v[0].slice(2);
+        test=x=>x.Identified&&x.Mods?.filter(mod=>mods.some(term=>mod.includes(term))).length>=minimum;
+      }
     } else if (k==='Rarity') {
       if (v.length && v.every(x=>rarities.includes(x))) test=x=>v.includes(x.Rarity);
     } else if (/^(Corrupted|TwiceCorrupted|Mirrored|Identified|HasVaalUniqueMod|IsVaalUnique|AlwaysShow|AnyEnchantment|FracturedItem)$/.test(k)) {
@@ -629,7 +984,8 @@ function safetyAudit(code, classes) {
         const bases=b.when.BaseType,ink=v.slice(0,3).join(' ');
         const orb=bases?.size===1 && ((bases.has('Exalted Orb')&&ink==='167 255 245') ||
                                      (bases.has('Orb of Annulment')&&ink==='200 230 255'));
-        if ((!orb&&!allowed[b.tag]?.includes(ink)) || v[3] && v[3]!=='255')fail(ln+'행 허용 범위를 벗어난 글자색');
+        const whiteBase=craftColors&&b.tag==='S'&&b.when.Rarity==='Normal'&&ink==='255 255 255';
+        if ((!orb&&!whiteBase&&!allowed[b.tag]?.includes(ink)) || v[3] && v[3]!=='255')fail(ln+'행 허용 범위를 벗어난 글자색');
       }
     } else if (k==='SetFontSize') {
       valid=number(val,1,45);
@@ -658,9 +1014,22 @@ function safetyAudit(code, classes) {
       if (!r.tests.length && r!==last) fail(r.ln+'행 전체 표시가 후속 규칙 차단');
       const st=r.style;
       const orbColor=c.BaseType?.size===1 && (c.BaseType.has('Exalted Orb')?'Cyan':c.BaseType.has('Orb of Annulment')?'Blue':null);
+      const craftIndex=craftBands.indexOf(r.tag);
+      const whiteBase=craftColors&&craftIndex>=0&&c.Rarity==='Normal';
+      if(whiteBase){
+        const color=craftColors[craftIndex];
+        const top=c.BaseType?.size===2&&c.BaseType.has('Greatsword')&&c.BaseType.has('Warmonger Bow')&&
+          c.ItemLevel==='>= 82'&&c.Sockets==='>= 3';
+        const icon=['0 '+color+' Star','0 '+color+' Pentagon','1 '+color+' Circle'][craftIndex];
+        if((craftIndex===0&&!top) || c.Corrupted!=='False' || c.Mirrored!=='False' ||
+           !(c.BaseType||c.Class&&(c.Quality==='>= 25'||(c.Class.has('Charms')&&c.Quality==='>= 18')||c.Sockets==='>= 2'||c.Sockets==='>= 3')) ||
+           st.SetTextColor!=='255 255 255 255'||!(+st.SetFontSize>=40)||st.MinimapIcon!==icon||st.PlayEffect!==color){
+          fail(r.ln+'행 제작용 일반 장비 표시 오류');
+        }
+      }
       if (r.tag==='SSS' && (!(c.BaseType instanceof Set) || st.SetFontSize!=='45' ||
-            (!['Red','Pink'].includes(st.PlayEffect)&&st.PlayEffect!==orbColor) || st.MinimapIcon!=='0 '+st.PlayEffect+' Star')) fail(r.ln+'행 최상위 표시 오류');
-      if(st.SetTextColor && st.SetBackgroundColor && st.PlayEffect!=='Red'){
+            (!whiteBase&&!['Red','Pink'].includes(st.PlayEffect)&&st.PlayEffect!==orbColor) || st.MinimapIcon!=='0 '+st.PlayEffect+' Star')) fail(r.ln+'행 최상위 표시 오류');
+      if(st.SetTextColor && st.SetBackgroundColor && (whiteBase||st.PlayEffect!=='Red')){
         const a=luminance(st.SetTextColor.split(' ')), b=luminance(st.SetBackgroundColor.split(' '));
         if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<4.5)fail(r.ln+'행 이름표 대비 부족');
       }
@@ -695,6 +1064,23 @@ function safetyAudit(code, classes) {
   }
   // Independently resolve the first matching rule, allowing promotions.
   const rank={KEEP:0,B:1,A:2,S:3,SS:4,SSS:5,Q:6};
+  if(craftColors){
+    for(const [tier,BaseType,Class,ItemLevel,Sockets=0,Quality=0] of [
+      ['SSS','Greatsword','Two Hand Swords',82,3],['SSS','Warmonger Bow','Bows',82,3],
+      ['SS','Greatsword','Two Hand Swords',81],['SS','Gold Amulet','Amulets',81],
+      ['SS','Heavy Belt','Belts',10],['SS','Utility Belt','Belts',50],
+      ['SS','Dueling Wand','Wands',82,2],['SS','Vile Robe','Body Armours',80,3],['SS','Sekhema Sandals','Boots',82],
+      ['SS','Tattered Robe','Body Armours',76,0,25],['S','Torn Gloves','Gloves',76,2],
+      ['S','Gold Amulet','Amulets',79],['S','Gold Ring','Rings',79]
+    ]){
+      const first=blocks.find(r=>hit(r,{BaseType,Class,ItemLevel,Sockets,Quality,AreaLevel:82,Rarity:'Normal'}));
+      ++checks;
+      const pinned=tier==='S'&&first?.tag==='SS'&&first.when.BaseType&&first.tests.length===1;
+      if(!pinned&&(first?.tag!==tier||first.style.PlayEffect!==craftColors[craftBands.indexOf(tier)]||first.when.Rarity!=='Normal')){
+        fail(BaseType+' 제작용 흰템 우선순위 또는 지속광 오류');
+      }
+    }
+  }
   if(code.includes('# Persistent orb beams:')){
     for(const [BaseType,max,color] of [['Exalted Orb',10,'Cyan'],['Orb of Annulment',20,'Blue']]){
       for(let StackSize=1;StackSize<=max;StackSize++){
@@ -738,6 +1124,17 @@ function safetyAudit(code, classes) {
     ['__future_quest__','Quest Items','Q'],
     ['__future_base__','__future_class__','KEEP']
   ];
+  if(code.includes('# Priority drops enabled')){
+    examples.push(
+      ["Raven's Reflection",'Quest Items','Q'],["Raven's Reflection",'Map Fragments','SS'],
+      ['Abyss Tablet','Tablet','SS'],['Abyss Tablet','Tablet','SS',{Rarity:'Unique'}],
+      ['Ritual Tablet','Tablet','SS'],['An Audience with the King','Map Fragments','SS'],
+      ['Deadly Fate','Map Fragments','SS'],['Victorious Fate','Map Fragments','SS'],
+      ['Dusk Ring','Rings','SS'],['Ultimate Mana Flask','Mana Flasks','S',{Rarity:'Unique'}],
+      ['Sanguar Oil','Stackable Currency','S'],["Olroth's Reliquary Key",'Vault Keys','SS'],
+      ['Torn Gloves','Gloves','SS',{Rarity:'Magic',TwiceCorrupted:true,Corrupted:true}]
+    );
+  }
   if(hides.some(r=>r.when.StackSize||r.when.Rarity==='Normal Magic'||r.when.DropLevel==='<= 30')){
     for(const flag of ['AnyEnchantment','FracturedItem','UnidentifiedItemTier']){
       examples.push(['Tattered Robe','Body Armours','KEEP',{[flag]:flag==='UnidentifiedItemTier'?2:true}]);
@@ -756,7 +1153,132 @@ const league='Conquerors of Wraeclast', ex='Exalted Orb', div='Divine Orb';
 const NOWKEY='MIN-POE2-v1-hist', LIVEKEY='MIN-POE2-v1-state', PXKEY='MIN-POE2-v1-prices';
 const labels={...Object.fromEntries(Object.entries(exchange).map(([n,a])=>[n,a[0]])),
 'Greatsword':'대검','Warmonger Bow':'전쟁광 활','Heavy Belt':'무거운 허리띠','Breach Ring':'균열 반지','Dueling Wand':'결투 마법봉','Vile Robe':'끔찍한 로브','Sinister Quarterstaff':'험악한 육척봉','Uncut Spirit Gem':'미가공 정신력 젬','Uncut Skill Gem':'미가공 스킬 젬','Tattered Robe':'조각난 로브','Refined Breach Ring':'제련된 균열 반지',"Sevira's First Signet":'세비라의 첫 번째 인장'};
-const sizes={'Warmonger Bow':[2,4],'Greatsword':[2,4],'Sinister Quarterstaff':[2,4],'Heavy Belt':[2,1],'Breach Ring':[1,1],'Dueling Wand':[1,3],'Vile Robe':[2,3],'Primed Quiver':[2,3]};
+// Korean base names for item selection and the crafting guide (PoE2DB).
+Object.assign(labels,{
+ "Aberrant Sledge":"특이한 대형 양손 망치","Absent Amulet":"부재 목걸이","Abyss Tablet":"심연 서판","Abyssal Signet":"심연의 인장",
+ "Adaptive Catalyst":"적응형 기폭제","Adorned Coat":"치장된 외투","Aeonic Quarterstaff":"영겁의 육척봉","Ahn's Citadel":"안의 성채",
+ "Albino Rhoa Feather":"흰 로아 깃털","Aldur's Legacy":"알두르의 유산","Aldur's Saga":"알두르의 영웅담","Altered Collarbone":"뒤바뀐 빗장뼈",
+ "Amanamu's Gaze":"아마나무의 응시","Amanamu's Tithe":"아마나무의 십일조","Amethyst Charm":"자수정 호신부","Amethyst Ring":"자수정 반지",
+ "An Audience with the King":"왕 알현","Ancestral Tiara":"선대의 티아라","Ancient Collarbone":"고대 빗장뼈","Ancient Concentrated Liquid Fear":"고대 농축된 액체 두려움",
+ "Ancient Concentrated Liquid Isolation":"고대 농축된 액체 고립","Ancient Concentrated Liquid Suffering":"고대 농축된 액체 고통","Ancient Crisis Fragment":"고대 위기 조각","Ancient Gauntlets":"고대 건틀릿",
+ "Ancient Infuser":"고대 주입기","Ancient Leggings":"고대 레깅스","Ancient Mail":"고대 사슬옷","Ancient Potent Liquid Contempt":"고대 위력적인 액체 경멸",
+ "Ancient Potent Liquid Ferocity":"고대 위력적인 액체 흉포함","Ancient Potent Liquid Melancholy":"고대 위력적인 액체 우울","Ancient Rib":"고대 갈비뼈","Ancient Visor":"고대 차양",
+ "Anemic Flask":"빈혈 플라스크","Arbiter's Ignition":"중재자의 점화","Arbiter's Reach":"중재자의 역량","Architect's Orb":"건축가의 오브",
+ "Array Buckler":"배열 버클러","Ashbark Talisman":"재껍질 부적","Astrid's Creativity":"아스트리드의 창의성","Atalui's Bloodletting":"아탈루이의 사혈",
+ "Atziri's Allure":"앗지리의 매혹","Atziri's Call":"앗지리의 부름","Atziri's Communion":"앗지리의 성찬식","Atziri's Soul Core of Alacrity":"앗지리의 기민성 영혼 핵",
+ "Atziri's Soul Core of Devotion":"앗지리의 헌신 영혼 핵","Atziri's Soul Core of Inoculation":"앗지리의 접종 영혼 핵","Atziri's Soul Core of Vitality":"앗지리의 활력 영혼 핵","Barbed Spear":"가시 돋친 창",
+ "Bat Idol":"박쥐 우상","Betrayal of Aldur":"알두르의 배신","Biostatic Ring":"생물정역학 반지","Blacksteel Sabatons":"검은강철 발 덮개",
+ "Blacksteel Tower Shield":"검은강철 거대 방패","Blazing Flux":"맹렬한 유동체","Bloodbound Essence":"혈속박 정수","Bloodvial of Eldra":"엘드라의 피 약병",
+ "Bloodvial of Komaki":"코마키의 피 약병","Bloodvial of Rithva":"리트바의 피 약병","Bloodvial of Sevira":"세비라의 피 약병","Breach Tablet":"균열 서판",
+ "Breachlord Sac":"균열 군주 낭","Breachlord's Amalgam":"균열 군주의 융합체","Breachlord's Rift":"균열 군주의 틈새","Breachstone":"균열석",
+ "Brimmed Helm":"챙 헬름","Broadhead Quiver":"넓은 촉 화살통","Burnished Gauntlets":"윤이 나는 건틀릿","Cadigan's Epiphany":"캐디건의 통찰",
+ "Carved Cunning":"조각된 교활함","Carved Majesty":"조각된 위엄","Carved Mischief":"조각된 장난기","Carved Tenacity":"조각된 참을성",
+ "Celestial Alloy":"천공의 합금","Chain Tiara":"사슬 티아라","Chilling Flux":"오싹한 유동체","Chronal Sceptre":"시간 셉터",
+ "Citaqualotl's Thesis":"시타콰로틀의 명제","Commander Sword":"지휘관 검","Composite Bow":"합성궁","Concentrated Liquid Fear":"두려움",
+ "Concentrated Liquid Isolation":"고립","Concentrated Liquid Suffering":"고통","Condemned Talisman":"사형수의 부적","Conqueror Plate":"정복자 판금 갑옷",
+ "Core Destabiliser":"핵 불안정화기","Corona Amulet":"광환 목걸이","Countess Seske's Rune of Archery":"세스케 백작 부인의 궁술의 룬","Covetous Blade":"갈망의 칼날",
+ "Cowardly Fate":"비겁한 운명","Craiceann's Rune of Warding":"크라칸의 수호의 룬","Crescent Dagger":"초승달 단검","Crucible Tower Shield":"도가니 거대 방패",
+ "Cryptic Key":"난해한 열쇠","Crystallised Corruption":"결정화된 타락","Cursed Blade":"저주받은 칼날","Deadly Fate":"치명적인 운명",
+ "Death Mask":"죽음 가면","Decorated Helm":"장식된 헬름","Deified Crest Shield":"신격화된 문양 방패","Delirium Tablet":"환영 서판",
+ "Dialla's Desire":"디알라의 갈망","Diamond":"다이아몬드","Distorted Amulet":"왜곡된 목걸이","Doedre's Undoing":"도이드리의 파멸",
+ "Dominus' Grasp":"도미누스의 장악","Dreamer's Knell":"몽상가의 종소리","Dreaming Quarterstaff":"몽환의 육척봉","Dusk Amulet":"황혼 목걸이",
+ "Dusk Ring":"황혼 반지","Embroidered Gloves":"수놓은 장갑","Emerald":"에메랄드","Emergent Possibility":"발현된 가능성",
+ "Emergent Protection":"발현된 보호","Emergent Vigour":"발현된 활력","Engraved Bracers":"아로새긴 팔보호구","Enriched Bloodstone Amulet":"풍부한 혈석 목걸이",
+ "Enriched Crimson Amulet":"풍부한 진홍색 목걸이","Esh's Catalyst":"에쉬의 기폭제","Esh's Prowess":"에쉬의 기량","Esh's Radiance":"에쉬의 광휘",
+ "Essence of Abrasion":"마모의 에센스","Essence of Delirium":"섬망의 에센스","Essence of Insanity":"광기의 에센스","Essence of Opulence":"풍요의 에센스",
+ "Essence of the Abyss":"심연의 에센스","Essence of the Breach":"균열의 에센스","Expedition Logbook":"탐험 일지","Expedition Tablet":"탐험 서판",
+ "Faded Crisis Fragment":"빛바랜 위기 조각","Farrul's Rune of the Chase":"페룰의 추격의 룬","Featherweight Boots":"초경량 장화","Felt Cap":"펠트 모자",
+ "Fierce Greathelm":"흉악한 대헬름","Fine Bracers":"섬세한 팔보호구","Flanged Mace":"테두리 철퇴","Flesh Catalyst":"육체 기폭제",
+ "Forking Belt":"갈라지는 허리띠","Fox Idol":"여우 우상","Furtive Wraps":"은밀한 싸개","Gargantuan Mana Flask":"가르강튀아 마나 플라스크",
+ "Garment":"옷","Garukhan's Resolve":"가루칸의 투지","Giant Maul":"거대 대형 망치","Glacial Fortress":"빙하 요새",
+ "Glass Shank":"유리 단도","Gloam Amulet":"석양 목걸이","Gloam Ring":"석양 반지","Gold Amulet":"황금 목걸이",
+ "Gold Ring":"황금 반지","Golden Charm":"황금 호신부","Goliath Greathelm":"골리앗 대헬름","Grand Manchettes":"우수한 소맷부리",
+ "Grand Regalia":"우수한 예복","Grasping Mail":"탐욕스러운 사슬옷","Grasping Ring":"거머쥐는 반지","Greater Essence of Opulence":"상위 풍요의 에센스",
+ "Greater Rune of Alacrity":"기민성의 상위 룬","Greater Rune of Leadership":"통솔의 상위 룬","Greater Rune of Nobility":"고결성의 상위 룬","Greater Rune of Tithing":"십일조의 상위 룬",
+ "Greatwolf's Bane":"위대한 늑대의 파멸","Guatelitzi's Soul Core of Endurance":"과텔리치의 인내의 영혼 핵","Guatelitzi's Thesis":"과텔리치의 명제","Hardwood Spear":"견목 창",
+ "Hawk Idol":"매 우상","Hayoxi's Fulmination":"하욕시의 뇌전","Head of the King":"왕의 머리","Heartwood Shortbow":"심목 단궁",
+ "Heavy Crown":"무거운 왕관","Hedgewitch Assandra's Rune of Wisdom":"산울마녀 아산드라의 지혜의 룬","Her Declaration":"그녀의 선언","Holy Longsword":"상서로운 장검",
+ "Honed Dagger":"연마한 단검","Hyrri's Draw":"하이리의 당기기","Idol of Eeshta":"이쉬타의 우상","Idol of Egrin":"에그린의 우상",
+ "Idol of Estazunti":"에스타준티의 우상","Idol of Greust":"그루스트의 우상","Idol of Maxarius":"막사리우스의 우상","Idol of Ralakesh":"랄라케쉬의 우상",
+ "Idol of Sirrius":"시리우스의 우상","Idol of the Martyr":"순교자의 우상","Idol of the Sycophant":"아첨꾼의 우상","Incense Relic":"향 유물",
+ "Intricate Crest Shield":"복잡한 문양 방패","Invoking Belt":"기원 허리띠","Iron Crown":"철 왕관","Ironclad Vestments":"철갑 법의",
+ "Irradiated Tablet":"방사능 노출 서판","Ixchel's Torment":"익스첼의 고통","Jiquani's Soul Core of Abundance":"지콰니의 풍부 영혼 핵","Jiquani's Soul Core of Malediction":"지콰니의 악담 영혼 핵",
+ "Jiquani's Soul Core of Munitions":"지콰니의 군수품 영혼 핵","Jiquani's Soul Core of Quaking":"지콰니의 진동 영혼 핵","Jiquani's Soul Core of Radiance":"지콰니의 광휘 영혼 핵","Jiquani's Soul Core of Rallying":"지콰니의 재집결 영혼 핵",
+ "Jiquani's Soul Core of Rippling":"지콰니의 물결 영혼 핵","Jiquani's Soul Core of Severing":"지콰니의 단절 영혼 핵","Jiquani's Soul Core of Squalls":"지콰니의 돌풍 영혼 핵","Jiquani's Soul Core of Thundering":"지콰니의 천둥 영혼 핵",
+ "Jiquani's Thesis":"지콰니의 명제","Kalisa's Crescendo":"칼리사의 크레센도","Kamasa's Orb of Sacrifice":"카마사의 희생의 오브","Kaom's Madness":"카옴의 광기",
+ "Katla's Gloom":"카틀라의 순흑","Khanda":"칸다","Khatal's Rejuvenation":"카탈의 회춘","Kinetic Ring":"역학 반지",
+ "Kolr's Hunt":"콜르의 사냥","Kopec's Orb of Sacrifice":"코펙의 희생의 오브","Kulemak's Invitation":"쿨레막의 초대","Kurgal's Gaze":"쿠르갈의 응시",
+ "Lamellar Mail":"라멜라 사슬옷","Lament Amulet":"한탄 목걸이","Lattice Sandals":"격자 샌들","Lavish Crown":"아낌없는 왕관",
+ "Liquid Despair":"절망","Liquid Disgust":"액체 혐오","Liquid Verisium":"액체 베리시움","Loaded Belt":"추 허리띠",
+ "Lundara's Gale":"룬다라의 강풍","Mail Belt":"사슬 허리띠","Maji Platemail":"마지 판금 갑옷","Marauding Mace":"약탈하는 철퇴",
+ "Massive Greathammer":"거대한 대망치","Massive Mitts":"거대한 미트","Masterwork Rune":"일품 룬","Medved's Felling":"메드베드의 살상",
+ "Medved's Saga":"메드베드의 영웅담","Medved's Tending":"메드베드의 보살핌","Meginord's Pride":"메기노드의 자부심","Mnemonic Ring":"기억 반지",
+ "Morning Star":"모닝스타","Moulded Mitts":"주조한 미트","Mórrigan's Insight":"모리건의 통찰","Necrotic Catalyst":"괴사의 기폭제",
+ "Obliterator Bow":"절멸자 활","Olroth's Crest of the Sun":"올로스의 태양 문양","Olroth's Reliquary Key":"올로스의 성유물 보관실 열쇠","Olroth's Saga":"올로스의 영웅담",
+ "Omen of Abyssal Echoes":"심연의 메아리의 징조","Omen of Amelioration":"개량의 징조","Omen of Answered Prayers":"응답받은 기도의 징조","Omen of Catalysing Exaltation":"촉진하는 찬미의 징조",
+ "Omen of Corruption":"타락의 징조","Omen of Dextral Annulment":"우측 소멸의 징조","Omen of Dextral Crystallisation":"우측 결정화의 징조","Omen of Dextral Erasure":"우측 말소의 징조",
+ "Omen of Dextral Exaltation":"우측 찬미의 징조","Omen of Dextral Necromancy":"우측 강령술의 징조","Omen of Reinforcements":"보강의 징조","Omen of Sanctification":"축성의 징조",
+ "Omen of Secret Compartments":"비밀 공간의 징조","Omen of Sinistral Annulment":"좌측 소멸의 징조","Omen of Sinistral Crystallisation":"좌측 결정화의 징조","Omen of Sinistral Erasure":"좌측 말소의 징조",
+ "Omen of Sinistral Exaltation":"좌측 찬미의 징조","Omen of Sinistral Necromancy":"좌측 강령술의 징조","Omen of the Blessed":"축복받은 자의 징조","Omen of the Hunt":"사냥의 징조",
+ "Oneiric Ring":"몽상 반지","Opiloti's Soul Core of Assault":"오필로티의 맹공의 영혼 핵","Orb of Extraction":"추출의 오브","Origin Cradle":"기원 요람",
+ "Origin Spark":"기원 전기불꽃","Ornate Gauntlets":"화려한 건틀릿","Ornate Knife":"화려한 단도","Ornate Ringmail":"화려한 고리 갑옷",
+ "Overseer Tablet":"감독관 서판","Owl Idol":"올빼미 우상","Ox Idol":"소 우상","Pearlescent Amulet":"진줏빛 목걸이",
+ "Penumbra Amulet":"음영 목걸이","Penumbra Ring":"음영 반지","Perching Staff":"홰 지팡이","Perfect Adept Rune":"완벽한 숙달 룬",
+ "Perfect Body Rune":"완벽한 육신 룬","Perfect Charging Rune":"완벽한 충전 룬","Perfect Desert Rune":"완벽한 사막 룬","Perfect Essence of Battle":"완벽한 전투의 에센스",
+ "Perfect Essence of Enhancement":"완벽한 강화의 에센스","Perfect Essence of Haste":"완벽한 가속의 에센스","Perfect Flux":"완벽한 유동체","Perfect Glacial Rune":"완벽한 빙하 룬",
+ "Perfect Inspiration Rune":"완벽한 영감 룬","Perfect Iron Rune":"완벽한 철 룬","Perfect Mind Rune":"완벽한 정신 룬","Perfect Orb of Augmentation":"완벽한 확장의 오브",
+ "Perfect Rebirth Rune":"완벽한 부활 룬","Perfect Resolve Rune":"완벽한 투지 룬","Perfect Robust Rune":"완벽한 왕성한 룬","Perfect Stone Rune":"완벽한 돌 룬",
+ "Perfect Storm Rune":"완벽한 폭풍 룬","Perfect Ward Rune":"완벽한 수호 룬","Plate Belt":"판금 허리띠","Plate Piercer":"판금 관통검",
+ "Plumed Cap":"깃털 달린 모자","Portent Amulet":"전조 목걸이","Potent Liquid Contempt":"위력적인 액체 경멸","Potent Liquid Ferocity":"위력적인 액체 흉포함",
+ "Preserved Collarbone":"보존된 빗장뼈","Preserved Cranium":"보존된 두개골","Primal Markings":"원시 표식","Primate Idol":"영장류 우상",
+ "Primed Quiver":"준비된 화살통","Primordial Blade":"태고의 칼날","Prismatic Alloy":"분광 합금","Prismatic Ring":"분광 반지",
+ "Protective Alloy":"보호의 합금","Prototype Seventeen":"프로토타입 17호","Pyrophyte Staff":"불저항 지팡이","Quipolatl's Soul Core of Flow":"퀴폴라틀의 흐름의 영혼 핵",
+ "Quipolatl's Thesis":"퀴폴라틀의 명제","Rabbit Idol":"토끼 우상","Rakiata's Flow":"라키아타의 흐름","Rattling Sceptre":"덜컹대는 셉터",
+ "Raven's Reflection":"큰까마귀의 투영","Raven-Touched Shard":"큰까마귀의 손길에 닿은 파편","Raw Bloodstone":"미가공 혈석","Reaver Catalyst":"강탈자 기폭제",
+ "Refined Carapace Catalyst":"제련된 갑각 기폭제","Refined Chayula's Catalyst":"제련된 차율라의 기폭제","Refined Esh's Catalyst":"제련된 에쉬의 기폭제","Refined Necrotic Catalyst":"제련된 괴사의 기폭제",
+ "Refined Reaver Catalyst":"제련된 강탈자 기폭제","Refined Sibilant Catalyst":"제련된 쇳소리 기폭제","Refined Skittering Catalyst":"제련된 달리는 기폭제","Refined Tul's Catalyst":"제련된 툴의 기폭제",
+ "Refined Xoph's Catalyst":"제련된 조프의 기폭제","Reflecting Staff":"투영하는 지팡이","Revelatory Wombgift":"드러내는 생명의 결실","Revered Starlit Ore":"존경받는 별빛 광석",
+ "Rigwald's Ferocity":"리그월드의 흉포함","Ring":"반지","Ritual Dagger":"의식 단검","Ritual Tablet":"의식 서판",
+ "Ritualistic Reliquary Key":"의식의 성유물 보관실 열쇠","Riveted Mitts":"고정못 미트","Ruby":"루비","Ruby Charm":"루비 호신부",
+ "Ruby Ring":"루비 반지","Rune of Foundations":"기초의 룬","Rune of Liberation":"해방의 룬","Rune of Reach":"범위의 룬",
+ "Rune of Renown":"명성의 룬","Rune of the Hunt":"사냥의 룬","Runic Alloy":"룬 합금","Runic Fork":"룬 쇠스랑",
+ "Sacred Focus":"성스러운 집중구","Sacrificial Regalia":"희생의 예복","Sanguar Oil":"혈귀 성유","Sapphire":"사파이어",
+ "Sapphire Ring":"사파이어 반지","Saqawal's Rune of the Sky":"사카왈의 하늘의 룬","Scalper's Jacket":"두피수집가의 재킷","Scarlet Pendant":"다홍색 펜던트",
+ "Searing Wand":"이글거리는 마법봉","Sekhema Sandals":"세케마 샌들","Seraph's Heart":"고위 천사의 심장","Serle's Triumph":"세를의 승리",
+ "Sevira's Devotion":"세비라의 헌신","Sevira's Second Signet":"세비라의 두 번째 인장","Sevira's Third Signet":"세비라의 세 번째 인장","Shaman Mantle":"주술사 외투",
+ "Shattered Triskelion":"산산이 조각난 트리스켈리온","Shortbow":"단궁","Shrine Sceptre":"성소 셉터","Sibilant Catalyst":"쇳소리 기폭제",
+ "Silas' Hunger":"실라스의 굶주림","Silver Charm":"은 호신부","Simulacrum":"복제된 영토","Sinew Belt":"힘줄 허리띠",
+ "Sione's Temper":"시온의 성미","Siphoning Wand":"착취 마법봉","Sirenscale Gloves":"사이렌비늘 장갑","Skittering Catalyst":"달리는 기폭제",
+ "Slipstrike Vest":"미끄러진 타격 조끼","Solar Amulet":"태양의 목걸이","Soul Core of Atmohua":"앗모후아의 영혼 핵","Soul Core of Azcapa":"아즈카파의 영혼 핵",
+ "Soul Core of Cholotl":"촐로틀의 영혼 핵","Soul Core of Citaqualotl":"시타콰로틀의 영혼 핵","Soul Core of Jiquani":"지콰니의 영혼 핵","Soul Core of Opiloti":"오필로티의 영혼 핵",
+ "Soul Core of Puhuarte":"푸후알테의 영혼 핵","Soul Core of Quipolatl":"퀴폴라틀의 영혼 핵","Soul Core of Tacati":"타카티의 영혼 핵","Soul Core of Ticaba":"티카바의 영혼 핵",
+ "Soul Core of Topotante":"토포탄테의 영혼 핵","Soul Core of Tzamoto":"자모토의 영혼 핵","Soul Core of Vizoma":"비조마의 영혼 핵","Soul Core of Xopec":"조펙의 영혼 핵",
+ "Soul Core of Zalatl":"잘라틀의 영혼 핵","Soul Core of Zantipi":"잔티피의 영혼 핵","Sovereign Alloy":"군왕의 합금","Spectral Kris":"영체 크리스",
+ "Spired Greathelm":"첨탑 대헬름","Stalking Belt":"뒤를 쫓는 허리띠","Stocky Mitts":"다부진 미트","Stone Charm":"돌 호신부",
+ "Storm Dagger":"폭풍 단검","Studded Boots":"징 박힌 장화","Styrn's Ferocity":"스티른의 흉포함","Tangmazu's Reliquary Key":"탕마주의 성유물 보관실 열쇠",
+ "Tasalian Greaves":"타살리오의 각반","Tecrod's Gaze":"테크로드의 응시","Tecrod's Revenge":"테크로드의 복수","Temple Tablet":"사원 서판",
+ "Tenebrous Amulet":"어둑한 목걸이","Tenebrous Crown":"어둑한 왕관","Tenebrous Ring":"어둑한 반지","Tethering Bands":"연을 맺는 고리",
+ "Thaumaturgic Flux (Level 16)":"마석학 유동체 (16레벨)","Thaumaturgic Flux (Level 18)":"마석학 유동체 (18레벨)","Thaumaturgic Flux (Level 19)":"마석학 유동체 (19레벨)","Thaumaturgic Flux (Level 20)":"마석학 유동체 (20레벨)",
+ "Thawing Charm":"해동 호신부","The Arbiter's Reliquary Key":"중재자의 성유물 보관실 열쇠","The Greatwolf's Rune of Willpower":"위대한 늑대의 의지의 룬","The Runebinder's Alloy":"룬 결속사의 합금",
+ "The Runefather's Alloy":"룬 아버지의 합금","The Trialmaster's Reliquary Key":"시련의 대가의 성유물 보관실 열쇠","The Triskelion Reforged":"재련된 트리스켈리온","Thrud's Might":"스루드의 완력",
+ "Time-Lost Diamond":"오래된 다이아몬드","Timeless Jewel":"무궁한 주얼","Topaz Ring":"토파즈 반지","Topotante's Soul Core of Dampening":"토포탄테의 완화의 영혼 핵",
+ "Totemic Greatclub":"토템의 대곤봉","Transcendent Alloy":"초월의 합금","Transcendent Mana Flask":"초월한 마나 플라스크","Trarthan Cannon":"트라투스 대포",
+ "Tribal Mask":"부족 가면","Trickster's Shard":"협잡꾼의 파편","Trimmed Greaves":"다듬은 각반","Tul's Catalyst":"툴의 기폭제",
+ "Tul's Stillness":"툴의 고요","Twilight Longsword":"황혼 장검","Twisted Amulet":"뒤틀린 목걸이","Twisted Wand":"뒤틀린 마법봉",
+ "Two-Stone Ring":"쌍보석 반지","Tzamoto's Soul Core of Ferocity":"자모토의 흉포함의 영혼 핵","Uhtred's Augury":"우트레드의 점술","Uhtred's Constellation":"우트레드의 별자리",
+ "Uhtred's Exodus":"우트레드의 탈출","Uhtred's Omen":"우트레드의 징조","Uhtred's Rite":"우트레드의 의례","Uhtred's Saga":"우트레드의 영웅담",
+ "Uhtred's Sidereus":"우트레드의 성좌","Ulaman's Gaze":"울라만의 응시","Ultimate Mana Flask":"극한의 마나 플라스크","Unset Ring":"무보석 반지",
+ "Uul-Netol's Embrace":"울네톨의 포옹","Vaal Armourer's Infuser":"바알 방어구 장인의 주입기","Vaal Blacksmith's Infuser":"바알 대장장이의 주입기","Vaal Catalysing Infuser":"바알 촉진시키는 주입기",
+ "Vaal Cultivation Orb":"바알 함양 오브","Vaal Greaves":"바알 각반","Vaal Mitts":"바알 미트","Vampiric Longsword":"흡혈 장검",
+ "Vase Relic":"화병 유물","Venerable Defender":"덕망 있는 방어자","Veridical Chain":"현실 합치 사슬","Veridical Starlit Ore":"진실한 별빛 광석",
+ "Vermeil Circlet":"버메일 관","Victorious Fate":"승리의 운명","Viper Cap":"독사 모자","Vitalic Ring":"활력 반지",
+ "Void Flux":"공허 유동체","Vorana's Carnage":"보라나의 학살","Vorana's Saga":"보라나의 영웅담","Vorana's Siege":"보라나의 공성",
+ "Warding Quarterstaff":"수호하는 육척봉","Warding Starlit Ore":"수호하는 별빛 광석","Warlord Cuirass":"전쟁군주 흉갑","Weathered Crisis Fragment":"풍화된 위기 조각",
+ "Winged Dagger":"날개 달린 단검","Xesht's Reliquary Key":"제쉬트의 성유물 보관실 열쇠","Xibaqua's Rending":"지바콰의 분리","Xopec's Soul Core of Power":"조펙의 힘의 영혼 핵",
+ "Xoph's Catalyst":"조프의 기폭제","Xoph's Pyre":"조프의 장작","Yaomac's Orb of Sacrifice":"야오맥의 희생의 오브","Yugul's Orb of Sacrifice":"유굴의 희생의 오브",
+ "Zarokh's Reliquary Key":"자로크의 성유물 보관실 열쇠","Zerphi's Infamy":"제르피의 악명"
+});
+const sizes={'Warmonger Bow':[2,4],'Greatsword':[2,4],'Sinister Quarterstaff':[2,4],'Heavy Belt':[2,1],'Utility Belt':[2,1],'Gold Ring':[1,1],'Gold Amulet':[1,1],'Breach Ring':[1,1],'Dueling Wand':[1,3],'Vile Robe':[2,3],'Primed Quiver':[2,3]};
 const bands={SSS:5,SS:4,S:3,A:2,B:1,KEEP:0,Q:6,HIDE:-1};
 function evaluateSlot(price,width,height,count=1){
  if(![price,width,height,count].every(x=>Number.isFinite(x)&&x>0)||![width,height,count].every(Number.isInteger)||width>12||height>5||count>99999)return null;
@@ -772,6 +1294,11 @@ function parseFilter(code){
   const [key,...arr]=s.split(/\s+/);r.raw.push(row);
   if(/^(Set|Play|Minimap|Disable)/.test(key)){r.style[key]=arr;return}
   const strs=[...s.matchAll(/"([^"]+)"/g)].map(m=>m[1]);
+  if(key==='HasExplicitMod'){
+    const minimum=+arr[0].slice(2);
+    r.test.push(x=>x.Identified&&x.Mods?.filter(m=>strs.some(name=>m.includes(name))).length>=minimum);
+    return;
+  }
   if(strs.length){r.test.push(x=>strs.includes(x[key]));return}
   if(key==='Rarity'){r.test.push(x=>arr.includes(x[key]));return}
   if(['True','False'].includes(arr[0])){r.test.push(x=>!!x[key]===(arr[0]==='True'));return}
@@ -781,14 +1308,19 @@ function parseFilter(code){
  return res;
 }
 function resolve(rules,item){return rules.find(r=>r.test.every(f=>f(item)))}
+const knownBases=new Set(catalog.bases);
 function preflight(text){
  const res=safetyAudit(text,catalog.classes);
  for(const line of text.split('\n'))if(/^\s*BaseType /.test(line))for(const [,name] of line.matchAll(/"([^"]+)"/g)){
-  if(!catalog.bases.includes(name)&&!res.errors.length)res.errors.push('1.0 목록에 없는 베이스명 '+name);
+  if(!knownBases.has(name)&&!res.errors.length)res.errors.push('1.0 목록에 없는 베이스명 '+name);
  }
  res.ok=!res.errors.length;return res;
 }
 function validSettings(c){
+ if(c?.priorityDrops!==undefined&&typeof c.priorityDrops!=='boolean')return false;
+ if(c?.craftColors!==undefined&&(!Array.isArray(c.craftColors)||c.craftColors.length!==3||new Set(c.craftColors).size!==3||
+     !c.craftColors.every(x=>typeof x==='string'&&Object.hasOwn(beamPalette,x))))return false;
+ if(c?.craftGlow!==undefined&&typeof c.craftGlow!=='boolean')return false;
  if(c?.orbPillars!==undefined&&typeof c.orbPillars!=='boolean')return false;
  if(c?.cleanup!==undefined&&typeof c.cleanup!=='boolean')return false;
  if(c?.extra!==undefined&&typeof c.extra!=='boolean')return false;
@@ -859,10 +1391,21 @@ const money=(n,qty=1)=>item(n,'Stackable Currency',{StackSize:qty});
 const bow=s=>item('Warmonger Bow','Bows',{Sockets:s});
 const gem=(lvl,spirit=true)=>item(spirit?'Uncut Spirit Gem':'Uncut Skill Gem','Skill Gems',{GemLevel:lvl});
 const belt=rarity=>item('Heavy Belt','Belts',{Rarity:rarity});
+const craftDrops=[
+ bow(3),item('Gold Amulet','Amulets',{ItemLevel:81}),item('Gold Ring','Rings',{ItemLevel:79}),
+ belt('Normal'),item('Greatsword','Two Hand Swords',{ItemLevel:81}),
+ item('Dueling Wand','Wands',{Sockets:2}),item('Vile Robe','Body Armours',{ItemLevel:78,Sockets:3})
+];
 const robes=item('Tattered Robe','Body Armours',{DropLevel:1,ItemLevel:30});
 const mapStone=n=>item('Waystone','Waystones',{WaystoneTier:n});
 const mirror=money('Mirror of Kalandra'), divine=money(div);
 const flask=attrs=>item('Gargantuan Life Flask','Life Flasks',attrs);
+const prioritySamples=[
+ item('An Audience with the King','Map Fragments'),item('Abyss Tablet','Tablet'),
+ item('Abyss Tablet','Tablet',{Rarity:'Unique'}),item('Dusk Ring','Rings'),
+ item('Ritual Tablet','Tablet',{Rarity:'Unique'}),item('Golden Charm','Charms',{Rarity:'Magic',Quality:18}),
+ money('Raw Bloodstone')
+];
 const maps=[mapStone(14),mapStone(15),mapStone(16),money('Breach Splinter',4),money('Simulacrum Splinter',20),item('Gold','Stackable Currency',{StackSize:5000})];
 const junk=[money('Scroll of Wisdom'),money('Scroll of Wisdom',3),flask({}),flask({Quality:10}),money('Transmutation Shard'),money('Chance Shard')];
 Object.assign(labels,{'Scroll of Wisdom':'감정 주문서','Gold':'골드','Gargantuan Life Flask':'가르강튀아 생명력 플라스크','Waystone':'경로석','Transmutation Shard':'진화의 파편','Chance Shard':'기회의 파편','Simulacrum Splinter':'복제된 영토 파편','Breach Splinter':'균열 파편'});
@@ -875,11 +1418,13 @@ function scenesFor(stack){
   [item('Greatsword','Two Hand Swords',{Sockets:2}),bow(2),bow(3),item('Dueling Wand','Wands',{Sockets:2}),item('Vile Robe','Body Armours',{Sockets:3}),item('Greatsword','Two Hand Swords',{Sockets:3,Corrupted:true})],
   [maps[2],maps[0],maps[1],maps[3],maps[4],maps[5]],
   junk,
-  [robes,{...robes,Rarity:'Magic'},item('Tattered Robe','Body Armours',{Quality:1}),belt('Normal'),item('Warmonger Bow','Bows',{Rarity:'Rare'}),money("Artificer's Orb")]
+  [robes,{...robes,Rarity:'Magic'},item('Tattered Robe','Body Armours',{Quality:1}),belt('Normal'),item('Warmonger Bow','Bows',{Rarity:'Rare'}),money("Artificer's Orb")],
+  craftDrops,prioritySamples
  ];
 }
 function labelName(a){
  const name=asName(a.BaseType);
+ if(a.Class==='Tablet')return (a.Rarity==='Unique'?'고유 ':'일반 ')+name;
  if(a.WaystoneTier)return name+' T'+a.WaystoneTier;
  if(a.Quality)return '+'+a.Quality+'% '+name;
  return (a.StackSize>1?fmt(a.StackSize)+'× ':'')+name;
@@ -922,10 +1467,9 @@ function stone(canvas){const g=canvas.getContext('2d');let seed=801;
   }
  }
 }
-const lights={Red:'#FF4747',Yellow:'#FFC84C',Pink:'#FF47A6',Purple:'#B37AFF',Orange:'#FF8837',Cyan:'#36E9E0',Green:'#89F670',Blue:'#52A4FF',White:'#F7F8FF'};
-const shapeNames={Star:'별',Triangle:'삼각형',Diamond:'마름모',Hexagon:'육각형',Square:'사각형',Pentagon:'오각형',Kite:'연 모양',Raindrop:'물방울',Cross:'십자',Circle:'원'};
-const lightNames={Red:'빨간색',Yellow:'금빛',Pink:'분홍색',Purple:'보라색',Orange:'주황색',Cyan:'청록색',Green:'녹색',Blue:'파란색',White:'흰색'};
+const shapeNames={UpsideDownHouse:'역오각형',Star:'별',Triangle:'삼각형',Diamond:'마름모',Hexagon:'육각형',Square:'사각형',Pentagon:'오각형',Kite:'연 모양',Raindrop:'물방울',Cross:'십자',Circle:'원'};
 const shapePaths={
+ UpsideDownHouse:'M2 2H22V14L12 22 2 14Z',
  Star:'M12 1 15.2 8 23 9 17 14.4 18.8 22 12 18 5.2 22 7 14.4 1 9 8.8 8Z',
  Diamond:'M12 1 22 12 12 23 2 12Z',Triangle:'M12 2 23 21 1 21Z',Square:'M3 3H21V21H3Z',
  Cross:'M9 2H15V9H22V15H15V22H9V15H2V9H9Z',Pentagon:'M12 1 23 9 19 22 5 22 1 9Z',
@@ -1050,14 +1594,89 @@ const saved=get(LIVEKEY), past=get(NOWKEY);
 let historyList=Array.isArray(past)?past.slice(0,5).filter(verified):[];
 let state=validSettings(saved)?saved:historyList[0]?.config||structuredClone(defaults);
 if(!state.theme&&generate(state)===generate(classicDefaults))state=structuredClone(defaults);
-state={orbPillars:true,...state};
+state={orbPillars:true,craftGlow:true,priorityDrops:true,craftColors:defaultCraftColors,...state};
 let source='',rules=[],audit=null,scene=0,pick=0,quote=get(PXKEY),tentative={},comparison=[];
-const ctrl=['build','mode','volume','stack','size','red','gold','mint','fill','extra','cleanup','orbPillars'];
+const ctrl=['build','mode','volume','stack','size','red','gold','mint','fill','extra','cleanup','orbPillars','craftGlow','priorityDrops'];
+let craftRank=0;
+function initCraftControls(){
+ for(const [i,rank] of craftRanks.entries()){
+   const b=button('',()=>{
+     craftRank=i;
+     pick=craftDrops.findIndex(a=>resolve(rules,a).band===rank.band);
+     draw();
+   });
+   b.dataset.band=rank.band;
+   $('craftRanks').append(b);
+ }
+ for(const [color,light] of Object.entries(lights)){
+   const b=button(lightNames[color],()=>{
+     if(state.craftColors[craftRank]===color)return;
+     safeUpdate({...state,craftColors:setCraftColor(state.craftColors,craftRank,color)});
+   });
+   b.dataset.color=color;
+   b.title=lightNames[color]+' · '+color;
+   b.style.setProperty('--light',light);
+   $('beamChoices').append(b);
+ }
+ $('resetCraft').onclick=()=>safeUpdate({...state,craftColors:defaultCraftColors});
+ $('seeCraft').onclick=()=>{
+   $('scene').value='7';$('scene').onchange();
+   $('craftPanel').scrollIntoView({block:'end'});
+   $('craftRanks').children[0].focus({preventScroll:true});
+ };
+}
+function colorPanel(){
+ const visible=scene===7&&state.craftGlow;
+ $('craftPanel').hidden=!visible;
+ $('generalLegend').hidden=visible;
+ if(!visible)return;
+ const palette=state.craftColors;
+ craftRanks.forEach(({band,shape,scale,name},i)=>{
+   const b=$('craftRanks').children[i],color=palette[i];
+   b.style.setProperty('--bg',beamPalette[color][2]);
+   b.style.setProperty('--edge',beamPalette[color][3]);
+   b.setAttribute('aria-pressed',String(i===craftRank));
+   b.setAttribute('aria-label',name+' · '+lightNames[color]+' '+shapeNames[shape]);
+   b.replaceChildren(mapIcon([scale,color,shape]),band+' · '+name);
+ });
+ const color=palette[craftRank];
+ for(const b of $('beamChoices').children)b.setAttribute('aria-pressed',String(b.dataset.color===color));
+ $('beamHelp').textContent=craftRanks[craftRank].name+' · '+lightNames[color]+' ('+color+')  /  등급을 고른 뒤 색을 누르면 빛기둥·미니맵·이름표가 함께 바뀌어. 다른 등급이 쓰는 색은 서로 맞바꿔.';
+}
+function craftGuide(){
+ const guide=$('craftGuide');
+ guide.replaceChildren();
+ if(!state.craftGlow)return;
+ // Fold split BaseType lines back into one entry, respecting the class restriction.
+ const sections=new Map();
+ for(const r of rules){
+   if(!r.raw.some(s=>s.trim()==='Rarity Normal')||!r.style.PlayEffect)continue;
+   const key=r.band+' · '+r.desc;
+   if(!sections.has(key))sections.set(key,{icon:r.style.MinimapIcon,names:[],note:''});
+   const section=sections.get(key);
+   const line=r.raw.find(s=>s.trim().startsWith('BaseType '));
+   if(r.raw.some(s=>s.trim().startsWith('Class '))&&r.raw.some(s=>s.trim().startsWith('Sockets '))){
+     section.note=r.raw.some(s=>s.trim()==='Sockets >= 3')?'양손 무기·활·쇠뇌·갑옷 등 3홈 기준 장비':'한손 무기·마법봉·투구·장갑·장화·방패 등 2홈 기준 장비';
+   }else if(line)section.names.push(...Array.from(line.matchAll(/"([^"]+)"/g),m=>asName(m[1])));
+ }
+ for(const [title,{icon,names,note}] of sections){
+   const fold=names.length>8;
+   const heading=make(fold?'summary':'div','','row');
+   heading.append(mapIcon(icon),title+(fold?' · '+names.length+'종 보기':''));
+   const parent=fold?make('details'):guide;
+   parent.append(heading);
+   if(names.length||note)parent.append(make('p',note||names.join(' · '),'note'));
+   if(fold)guide.append(parent);
+ }
+}
+initCraftControls();
 function sync(){
  for(const id of ctrl)if($(id).type==='checkbox')$(id).checked=!!state[id];else $(id).value=state[id];
  for(const b of document.querySelectorAll('[data-theme]'))b.setAttribute('aria-pressed',String(b.dataset.theme===(state.theme||'classic')));
  $('cleanup').disabled=state.mode==='show';
  $('orbNote').hidden=!state.orbPillars;
+ $('craftNote').hidden=!state.craftGlow;
+ $('seeCraft').disabled=!state.craftGlow;
  $('fillText').textContent=state.theme==='aurora'?'최상위·우선 품목에 강조 배경 사용':'최상위에만 강조 배경과 흰 글자';
 }
 function activate(next){
@@ -1099,6 +1718,8 @@ function render(){
  $('hideReasons').replaceChildren(...reasons.map(reason=>make('li',reason,'note')));
  const legend=aurora?[['Pink','Star','최상위'],['Yellow','Diamond','화폐'],['Purple','Raindrop','젬'],['Orange','Triangle','식별'],['Cyan','Diamond','확인']]:
  [['Red','Star','최상위'],['Yellow','Diamond','우선'],['Cyan','Diamond','확인'],['Green','Cross','퀘스트']];
+ if(state.craftGlow)legend.push([state.craftColors[1],'Pentagon','핵심 제작']);
+ craftGuide();
  $('legend').replaceChildren(...legend.map(([c,s,k])=>{const el=make('span');el.append(mapIcon([0,c,s]),k);return el}));
  $('code').value=source;$('codeLen').textContent=source.trimEnd().split('\n').length+'줄';
  $('pins').replaceChildren(...state.watch.map(n=>button(asName(n)+' ×',()=>safeUpdate({...state,watch:state.watch.filter(x=>x!==n)}),'chip')));
@@ -1107,6 +1728,7 @@ function render(){
 }
 function draw(focusPick=false){
  if(!rules.length||$('preview').hidden)return;
+ colorPanel();
  const stage=$('stage'),area=+$('area').value,examples=scenesFor(state.stack)[scene];
  stage.querySelectorAll('.piece').forEach(el=>el.remove());
  const seven=examples.length===7;
@@ -1120,7 +1742,7 @@ function draw(focusPick=false){
  drops.forEach((drop,i)=>{
   if(!visible(drop))return;
   const {a,r,left,top}=drop,hidden=r.action==='Hide',label=labelName(a);
-  const b=button('',()=>{pick=i;draw(true)},'piece'+(hidden?' is-hidden':''));
+  const b=button('',()=>{pick=i;if(scene===7)craftRank=Math.max(0,craftRanks.findIndex(x=>x.band===r.band));draw(true)},'piece'+(hidden?' is-hidden':''));
   b.style.left=left+'%';b.style.top=top+'%';
   setLabel(b,a,r.style);
   b.append(make('span',label));b.setAttribute('aria-pressed',String(i===pick));
@@ -1151,7 +1773,7 @@ function draw(focusPick=false){
  $('shown').textContent=shown+'개 표시 · '+(examples.length-shown)+'개 숨김';
  $('zone').textContent=area<65?'캠페인 · 육성 장비와 소모품을 넉넉히 표시해.':area<79?'전환 구간 · 빌드 장비를 보호하고 일반 장비를 작게 표시해.':area===79?'지역 79 · 미확인 희귀 3등급부터 강조해.':'엔드게임 · 미확인 희귀 4등급부터 강조하고 선호 베이스는 3등급도 챙겨.';
 }
-// Reference observations for these specific level-82 examples, not an alternate filter.
+// Reference observations for these specific examples, not an alternate filter.
 // NeverSink 2-SEMI-STRICT DEFAULT 1.0.3b.2026.363.5, ordinary unenchanted drops.
 function comparisonData(view){
  function sample(size,fg,bg,edge,beam,icon,cue){
@@ -1162,6 +1784,28 @@ function comparisonData(view){
  const jackpot=sample(45,'ff0000','ffffff','ff0000','Red','0 Red Star',6);
  const exalt=sample(40,'000000','f0b464','000000','White','2 White Circle',2);
  const hide={action:'Hide',style:{}};
+ if(view==='craft'){
+   const [bow,amulet,ring,belt,sword,wand,robe]=craftDrops;
+   const socketed=sample(42,'f00000','460014','f00000','Orange','0 Orange Pentagon',3);
+   const craft=sample(45,'ffffff','410000','ff7f7f','Red','0 Red Diamond',1);
+   return [
+     [bow,socketed,330],[sword,craft,908],
+     [{...amulet,ItemLevel:79},sample(40,null,'141400','ff7f7f','Yellow','1 Yellow Diamond',3),935],[amulet,craft,908],
+     [ring,sample(40,null,'141400','ff7f7f','Yellow','1 Yellow Diamond',3),935],
+     [belt,sample(45,'7dff59','003200','7dff59','Red','0 Red Diamond',1),472],
+     [wand,socketed,344],[robe,socketed,330]
+   ];
+ }
+ if(view==='tiers'){
+   const [boss,tablet,unique,ring,ritual,charm,blood]=prioritySamples;
+   const special=sample(42,'00f0be','004b1e','00f0be','Blue','0 Blue Diamond',3);
+   return [
+     [boss,jackpot,4420],[tablet,jackpot,4420],[unique,jackpot,4152],
+     [ritual,sample(45,'ffffff','bc6025','ffffff','Red','0 Yellow Star',1),4163],
+     [ring,special,218],[charm,special,1601],
+     [blood,sample(45,'ffffff','1c3787','ffffff','Red','0 Red UpsideDownHouse',1),2426]
+   ];
+ }
  if(view==='maps')return [
   [maps[0],sample(40,'000000','c8c8c8','000000','Yellow Temp','1 Yellow Square',4),3489],
   [maps[1],sample(42,'000000','ebebeb','000000','Yellow','1 Red Square',5),3478],
@@ -1184,6 +1828,7 @@ function comparisonData(view){
 }
 function drawComparison(){
  const grid=$('styleGrid'),view=$('comparison').value;
+ $('compareArea').textContent=view==='craft'?'일반 장비 · i는 아이템 레벨':'지역 82';
  const names=['네버싱크','MIN 초안',state.theme==='aurora'?'MIN 오로라 · 현재':'MIN 클래식 · 현재'];
  const fixed=parseFilter(generate(classicDefaults));
  const hdr=make('div','','sampleRow');
@@ -1193,7 +1838,8 @@ function drawComparison(){
    [ref,resolve(fixed,a),resolve(rules,a)].forEach((r,i)=>{
      const cell=make('div','','sampleCell'),st=r.style,hidden=r.action==='Hide';
      cell.append(make('small',names[i]));
-     const txt=(a.GemLevel?'Lv.'+a.GemLevel+' ':'')+labelName(a);
+     const prefix=view==='craft'?'i'+a.ItemLevel+' '+(a.Sockets?a.Sockets+'홈 ':''):a.GemLevel?'Lv.'+a.GemLevel+' ':'';
+     const txt=prefix+labelName(a);
      const label=make('div',txt,'sampleLabel'+(hidden?' dim':''));
      setLabel(label,a,st);
      const icon=st.MinimapIcon,meta=make('span',hidden?'숨김':beamName(st)+' · '+soundName(st),'sampleInfo');
@@ -1211,8 +1857,9 @@ function drawComparison(){
    grid.append(row);
  }
  const notes={
-  loot:'네버싱크 기본판은 엑잘티드 오브(D)에 흰색, 소멸의 오브(S)에 빨간색 지속광을 사용해. '+(state.orbPillars?'MIN은 한 개부터 엑잘은 청록색, 소멸은 파란색 기둥이 남아. ':'')+'엑잘은 '+state.stack+'개부터 묶음 강조가 적용돼.',
-  maps:'추가 강조를 켜면 14등급은 순간광, 15등급부터 지속광으로 경로석을 구분해. 균열·복제된 영토 파편은 4·8·20개에서 강조가 달라져. 복제된 영토 파편은 낱개도 빛나.',
+  tiers:state.priorityDrops?'이름이 같은 심연 서판도 일반은 지도용 사각형, 고유는 식별용 삼각형으로 구분해. 황금 호신부 예시는 아이템 레벨 82, 퀄리티 18%인 마법 등급이야.':'특수 장비·상위 고유·재료 등급 보완을 켜면 표시와 소리가 달라져.',
+  craft:state.craftGlow?'황금 목걸이는 아이템 레벨 79부터 '+lightNames[state.craftColors[2]]+' 원, 81부터 '+lightNames[state.craftColors[1]]+' 오각형으로 바뀌어. 82 이상 3홈 전쟁광 활과 대검은 '+lightNames[state.craftColors[0]]+' 별과 최상위 알림이야.':'드롭 설정에서 제작용 흰템 강조를 켜면 중요도에 따라 기둥과 지도 기호가 달라져.',
+  maps:state.priorityDrops?'추가 강조를 켜면 경로석은 14등급 순간광, 15등급부터 지속광이야. 인챈트가 있는 14등급 이상은 우선 획득으로 올라가. 파편은 1·2·4·8·20개를 구분해.':'추가 강조를 켜면 14등급은 순간광, 15등급부터 지속광으로 경로석을 구분해. 균열·복제된 영토 파편은 4·8·20개에서 강조가 달라져.',
   clutter:'균형 모드에서 잡템 정리를 켜면 지역 65부터 감정 주문서 낱장과 퀄리티가 없는 하위 플라스크가 숨겨져. 묶음, 고유 장비와 기회의 파편은 계속 보여.'
  };
  $('difference').textContent=notes[view]+' 비교 기준은 각 필터의 기본값이고, 마지막 열에는 현재 설정과 관심 품목도 반영돼.';
@@ -1225,7 +1872,7 @@ function listBackups(){
   left.append(make('strong',stamp(pack.t)),make('p',(c.theme==='aurora'?'오로라':'클래식')+' · '+({bow:'활',summon:'소환사',all:'범용'})[c.build]+' · '+({balanced:'균형',show:'전부 표시',strict:'집중'})[c.mode]+' · '+c.stack+'엑 · 관심 '+c.watch.length+'개','note'));
   row.append(left,button('복구',()=>{
    if(!verified(pack)){notice('백업 무결성 검사에 실패했어.');return}
-   if(confirm('이 버전의 색상, 소리, 관심 품목, 시세 승격 설정으로 되돌릴까?')&&safeUpdate({theme:'classic',orbPillars:false,...structuredClone(pack.config)}))notice('복구했어. 게임 반영은 계정용 코드 복사 후 저장해.')
+   if(confirm('이 버전의 색상, 소리, 관심 품목, 시세 승격 설정으로 되돌릴까?')&&safeUpdate({theme:'classic',orbPillars:false,craftGlow:false,priorityDrops:false,craftColors:defaultCraftColors,...structuredClone(pack.config)}))notice('복구했어. 게임 반영은 계정용 코드 복사 후 저장해.')
   }),button('저장',()=>download(pack.text,'Min-POE2-backup.filter')));
   el.append(row);
  }
@@ -1322,7 +1969,7 @@ $('applyPrice').onclick=()=>{try{const add=propose(quote,state);if(!Object.keys(
  }catch(e){quoteFailure(e)}};
 $('pin').onclick=()=>{const n=$('watch').value;if(!n||state.watch.includes(n))return;if(state.watch.length>=20){notice('관심 품목은 20개까지 가능해.');return}safeUpdate({...state,watch:state.watch.concat(n)})};
 $('reset').onclick=()=>{if(confirm('기존 설정을 백업하고 시세 승격과 관심 목록을 포함한 모든 설정을 초기화할까?')&&backup())safeUpdate(structuredClone(defaults))};
-$('scene').onchange=()=>{scene=+$('scene').value;pick=0;draw()};
+$('scene').onchange=()=>{scene=+$('scene').value;pick=0;craftRank=0;draw()};
 for(const id of ['area','reveal','still'])$(id).onchange=()=>draw();
 $('still').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('replay').onclick=()=>draw();

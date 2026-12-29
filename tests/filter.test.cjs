@@ -9,8 +9,8 @@ const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const html = read('Min-POE2-Studio.html');
 const source = html.split('<script>')[1].split('const $=id=>')[0];
 const { defaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified,
-  money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings } =
-  runInNewContext(source + '\n;({ defaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified, money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings })');
+  money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings, setCraftColor, priorityBases, prioritySupplies } =
+  runInNewContext(source + '\n;({ defaults, classicDefaults, catalog, palettes, generate, parseFilter, resolve, preflight, verified, money, item, mapStone, gem, flask, ex, div, mirror, retiredFlasks, robes, validSettings, setCraftColor, priorityBases, prioritySupplies })');
 
 if (process.argv.includes('--write')) {
   assert.equal(preflight(generate()).ok, true);
@@ -35,12 +35,21 @@ assert.equal(has(mirror, 'PlayAlertSound'), '6 255');
 assert.equal(has(money(div), 'PlayAlertSound'), '3 200');
 assert.equal(has(gem(20), 'PlayAlertSound'), '5 185');
 const annul = 'Orb of Annulment';
-const previous = { ...defaults };
+const beforeCraft = { ...defaults };
+delete beforeCraft.craftGlow;
+delete beforeCraft.craftColors;
+delete beforeCraft.priorityDrops;
+const oldOrbs = generate(beforeCraft);
+assert.equal(createHash('sha256').update(oldOrbs).digest('hex'), '86b7474de4f7f5975f190462fccb3401f118e2f7177b6eb7944ee552ff1c23c9');
+assert(verified({t:1, config:beforeCraft, text:oldOrbs}));
+assert.equal(generate({...defaults,craftGlow:false,priorityDrops:false}),oldOrbs);
+assert(!validSettings({...defaults,craftGlow:'yes'}));
+const previous = { ...beforeCraft };
 delete previous.orbPillars;
 const previousText = generate(previous);
 assert.equal(createHash('sha256').update(previousText).digest('hex'), '514c8eef4da6588e6bdd29ff0fb095bfb0d81003d18bdcc8783b7a0180fa39d5');
 assert(verified({t:1, config:previous, text:previousText}));
-assert.equal(generate({...defaults,orbPillars:false}),previousText);
+assert.equal(generate({...defaults,orbPillars:false,craftGlow:false,priorityDrops:false}),previousText);
 assert(!validSettings({...defaults,orbPillars:'no'}));
 const former = rulesFor(previous);
 for (const key of ['SetFontSize','SetTextColor','SetBackgroundColor','SetBorderColor','PlayEffect']) {
@@ -75,14 +84,71 @@ for (const theme of ['aurora','classic']) for (const extra of [true,false]) {
     }
   }
 }
-for (const [n, light] of [[13, undefined], [14, 'Cyan Temp'], [15, 'Blue'], [16, 'Blue'], [17, 'Blue']]) {
-  assert.equal(has(mapStone(n), 'PlayEffect'), light);
+// Test the first matching rule, including normal equipment with zero sockets.
+const beforeRules = rulesFor({...defaults,craftGlow:false});
+const gear = (base, group, level, sockets=0) => item(base,group,{ItemLevel:level,Sockets:sockets});
+const primeBow = gear('Warmonger Bow','Bows',82,3);
+const goldRing = gear('Gold Ring','Rings',79);
+const amulet = gear('Gold Amulet','Amulets',81);
+const sword = gear('Greatsword','Two Hand Swords',81);
+const craftCases = [
+  [primeBow,255],[{...sword,ItemLevel:82,Sockets:3},255],
+  [sword,230],[{...sword,ItemLevel:80,Sockets:3},230],
+  [amulet,230],[{...amulet,ItemLevel:80},150],[{...amulet,ItemLevel:79},150],[goldRing,150],
+  [gear('Heavy Belt','Belts',10),230],[gear('Utility Belt','Belts',50),230],
+  [gear('Warmonger Bow','Bows',81),150],[gear('Warmonger Bow','Bows',82),230],
+  [gear('Sekhema Sandals','Boots',82),230],[gear('Refined Breach Ring','Rings',82),230],
+  [gear('Ruby Ring','Rings',82),150],[gear('Golden Charm','Charms',81),150],
+  [gear('Dueling Wand','Wands',82,2),230],[gear('Dueling Wand','Wands',81,2),230],
+  [gear('Vile Robe','Body Armours',78,3),230],
+  [gear('Torn Gloves','Gloves',65,2),150],[{...robes,Sockets:3},150],
+  ...[25,28,30].map(Quality=>[{...robes,Quality},230])
+];
+for(const [drop,volume] of craftCases){
+  const top=volume===255,core=volume===230;
+  assert.equal(resolve(current,drop).band,top?'SSS':core?'SS':'S',drop.BaseType);
+  assert.equal(has(drop,'SetFontSize'),top?'45':volume===230?'44':'42');
+  assert.equal(has(drop,'SetTextColor'),'255 255 255 255');
+  assert.equal(has(drop,'PlayEffect'),top?'Red':core?'Green':'White');
+  assert.equal(has(drop,'MinimapIcon'),top?'0 Red Star':core?'0 Green Pentagon':'1 White Circle');
+  assert.equal(has(drop,volume===150?'PlayAlertSoundPositional':'PlayAlertSound'),(top?'6 ':core?'8 ':'2 ')+volume);
+  for(const attrs of [{Rarity:'Magic'},{Rarity:'Rare'},{Rarity:'Unique'},{Corrupted:true},{Mirrored:true}]){
+    const sample={...drop,...attrs};
+    assert.deepEqual(style(sample),resolve(beforeRules,sample).style,drop.BaseType);
+  }
 }
-for (const [n, light] of [[3, undefined], [4, 'Purple Temp'], [7, 'Purple Temp'], [8, 'Purple'], [19, 'Purple'], [20, 'Purple']]) {
-  assert.equal(has(money('Breach Splinter', n), 'PlayEffect'), light);
-  assert.equal(!!has(money('Breach Splinter', n), 'PlayAlertSoundPositional'), n >= 20);
+for(const drop of [
+  {...amulet,ItemLevel:78},{...goldRing,ItemLevel:78},{...sword,ItemLevel:80},
+  gear('Warmonger Bow','Bows',80,2),gear('Vile Robe','Body Armours',81,2),
+  gear('Dueling Wand','Wands',82,1),gear('Torn Gloves','Gloves',82,1),
+  gear('Sekhema Sandals','Boots',81),gear('Ruby Ring','Rings',81),
+  {...robes,Quality:24},{...goldRing,ItemLevel:1,Quality:25}
+]){
+  assert.notEqual(has(drop,'PlayEffect'),'Green');
+  assert.deepEqual(style(drop),resolve(beforeRules,drop).style,drop.BaseType);
 }
-assert.equal(has(money('Simulacrum Splinter'), 'PlayEffect'), 'Purple Temp');
+const fixedWhite=rulesFor({...defaults,extra:false,mode:'strict',watch:['Gold Ring','Heavy Belt','Warmonger Bow','Tattered Robe']});
+for(const [drop,volume] of craftCases) {
+  const r=resolve(fixedWhite,drop);
+  if(volume===150 && ['Gold Ring','Warmonger Bow','Tattered Robe'].includes(drop.BaseType))assert.equal(r.band,'SS');
+  else assert.deepEqual(r.style,style(drop));
+}
+assert.equal(has(item('Heavy Belt','Belts',{Rarity:'Unique'}),'MinimapIcon'),'0 Orange Triangle');
+assert.equal(has(item('Key','Quest Items'),'PlayEffect'),'Green Temp');
+
+for (const [n, light] of [[13,undefined],[14,'White Temp'],[15,'Blue'],[16,'Red'],[17,'Red']]) {
+  assert.equal(has(mapStone(n),'PlayEffect'),light);
+}
+for (const name of ['Breach Splinter','Simulacrum Splinter']) {
+  for (const [n,light,icon,volume] of [[1,'White Temp',2,name==='Breach Splinter'?0:40],[2,'White Temp',2,55],
+    [3,'White Temp',2,55],[4,'Purple',1,80],[7,'Purple',1,80],[8,'Purple',0,120],
+    [19,'Purple',0,120],[20,'Pink',0,185],[21,'Pink',0,185]]) {
+    const drop=money(name,n);
+    assert.equal(has(drop,'PlayEffect'),light);
+    assert.equal(has(drop,'MinimapIcon'),icon+' '+light.split(' ')[0]+' Hexagon');
+    assert.equal(+(style(drop).PlayAlertSoundPositional?.[1]||style(drop).PlayAlertSound?.[1]||0),volume);
+  }
+}
 assert.equal(has(money('Gold', 1999), 'PlayEffect'), undefined);
 assert.equal(has(money('Gold', 2000), 'PlayEffect'), 'Orange Temp');
 assert.equal(has(money('Gold', 5000), 'PlayEffect'), 'Orange');
@@ -91,6 +157,121 @@ assert.equal(resolve(current, { ...robes, Rarity:'Unique', TwiceCorrupted:true }
 assert.equal(resolve(current, { ...robes, Rarity:'Unique', Sockets:3 }).band, 'SS');
 assert.equal(resolve(current, item('Amanamu\'s Tithe','Support Gems')).band,'S');
 assert.equal(resolve(current, item('Perfect Stone Rune','Augment')).band,'S');
+// Priority tiers in the supplied reference are examples, not price guarantees.
+const tierSamples=[
+  ['Abyss Tablet','Tablet','Normal','0 Yellow Square'],['Abyss Tablet','Tablet','Unique','0 Orange Triangle'],
+  ['Ritual Tablet','Tablet','Magic','0 Yellow Square'],['Ritual Tablet','Tablet','Unique','1 White Triangle'],
+  ['Dusk Ring','Rings','Normal','0 Green Pentagon'],['Dusk Ring','Rings','Rare','0 Orange Triangle'],
+  ['An Audience with the King','Map Fragments','Normal','0 Yellow Square'],
+  ['Deadly Fate','Map Fragments','Normal','0 Yellow Square'],['Victorious Fate','Map Fragments','Normal','0 Yellow Square'],
+  ["Raven's Reflection",'Map Fragments','Normal','0 Yellow Square'],
+  ["Olroth's Reliquary Key",'Vault Keys','Normal','0 Yellow Square'],
+  ['Ritualistic Reliquary Key','Vault Keys','Normal','0 Yellow Square'],
+  ['Raw Bloodstone','Stackable Currency','Normal','1 White Hexagon']
+];
+for(const [base,group,Rarity,icon] of tierSamples){
+  const x=item(base,group,{Rarity});
+  assert.equal(has(x,'MinimapIcon'),icon,base);
+  assert.equal(style(x).PlayEffect.length,1,base);
+  assert(style(x).PlayAlertSound||style(x).PlayAlertSoundPositional,base);
+}
+assert.equal(resolve(current,item("Raven's Reflection",'Quest Items')).band,'Q');
+const magicCharm=item('Golden Charm','Charms',{Rarity:'Magic',Quality:18});
+assert.equal(has(magicCharm,'MinimapIcon'),'0 Orange Triangle');
+for(const attrs of [{Quality:17},{ItemLevel:81},{AreaLevel:64},{Corrupted:true},{Mirrored:true}])
+  assert.notEqual(resolve(current,{...magicCharm,...attrs}).band,'SS');
+for(const r of ['Normal','Magic','Rare']){
+  const x={...robes,Rarity:r,Corrupted:true,TwiceCorrupted:true};
+  assert.equal(has(x,'MinimapIcon'),'0 Orange Triangle');
+}
+for(const name of ['Twisted Wand','Ultimate Mana Flask','Time-Lost Diamond']){
+  const x=item(name,name==='Twisted Wand'?'Wands':name==='Ultimate Mana Flask'?'Mana Flasks':'Jewels',{Rarity:'Unique'});
+  assert.equal(resolve(current,x).action,'Show');
+  assert.equal(style(x).PlayEffect.length,1);
+}
+const magicRing={...amulet,Rarity:'Magic',UnidentifiedItemTier:4};
+assert.equal(resolve(current,magicRing).band,'SS');
+assert.equal(resolve(current,{...magicRing,UnidentifiedItemTier:2}).band,'S');
+assert.equal(resolve(current,{...magicRing,UnidentifiedItemTier:1}).band,'A');
+const recombine=item('Rough Greaves','Boots',{Rarity:'Magic',Identified:true,Mods:["Hellion's"]});
+assert.equal(resolve(current,recombine).band,'S');
+for(const attrs of [{Identified:false},{Mods:[]},{Corrupted:true},{Mirrored:true}])
+  assert.notEqual(resolve(current,{...recombine,...attrs}).band,'S');
+const map14={...mapStone(14),Identified:true,Corrupted:true,Mods:Array(7).fill('Scorching')};
+assert.equal(has(map14,'PlayEffect'),'Red');
+assert.equal(has({...map14,Mods:map14.Mods.slice(1)},'PlayEffect'),'White Temp');
+assert.equal(has({...map14,Identified:false},'PlayEffect'),'White Temp');
+assert.equal(has({...mapStone(14),AnyEnchantment:true},'PlayEffect'),'Red');
+assert.equal(has({...mapStone(13),AnyEnchantment:true},'PlayEffect'),'Blue');
+for(const [area,n,light] of [[24,500,'Orange Temp'],[25,500,undefined],[64,1000,'Orange Temp'],[65,1000,undefined]])
+  assert.equal(has({...money('Gold',n),AreaLevel:area},'PlayEffect'),light);
+
+// Each of the 11 native colours must work on all three ranks. Swaps never merge two ranks.
+for(const bad of [null,{},[],['Red','Red','White'],['Red','Blue','Gold'],['Green','Red','White','Cyan']])
+  assert(!validSettings({...defaults,craftColors:bad}));
+assert(!validSettings({...defaults,priorityDrops:1}));
+const nativeColors='Red Orange Yellow Green Cyan Blue Purple Pink White Grey Brown'.split(' ');
+for(const color of nativeColors)for(let rank=0;rank<3;rank++){
+  const palette=setCraftColor(defaults.craftColors,rank,color);
+  const cfg={...defaults,craftColors:palette}, code=generate(cfg), rr=parseFilter(code);
+  assert(validSettings(cfg));
+  assert.equal(new Set(palette).size,3);
+  assert.equal(palette[rank],color);
+  assert(verified({t:2,config:cfg,text:code}),palette.join(','));
+  for(const [i,drop] of [primeBow,amulet,goldRing].entries()){
+    const st=resolve(rr,drop).style;
+    assert.equal(st.PlayEffect.join(' '),palette[i]);
+    assert.equal(st.MinimapIcon[1],palette[i]);
+    assert.equal(st.MinimapIcon[2],['Star','Pentagon','Circle'][i]);
+  }
+  for(const drop of [mirror,money(ex),money(annul),money(div)])assert.deepEqual(resolve(rr,drop).style,style(drop));
+}
+for(const priorityDrops of [true,false])for(const craftGlow of [true,false])for(const extra of [true,false]){
+  const config={...defaults,priorityDrops,craftGlow,extra,mode:'strict',watch:['Gold Ring','Torn Gloves']};
+  const report=preflight(generate(config));
+  assert(report.ok,report.errors.join(', '));
+  const rr=rulesFor(config);
+  assert.equal(resolve(rr,goldRing).band,'SS');
+  assert.equal(resolve(rr,magicCharm).band,priorityDrops?'SS':'A');
+  assert.equal(resolve(rr,mapStone(16)).band,extra?'SS':'S');
+  assert.equal(resolve(rr,item('Abyss Tablet','Tablet',{Rarity:'Unique'})).band,priorityDrops?'SS':'S');
+}
+
+// All of the new A-tier supplies, special bases and unique candidates need both cues.
+const bothCues=x=>{
+  const s=style(x);
+  assert.equal(s.PlayEffect?.length,1,x.BaseType);
+  assert(s.PlayAlertSound||s.PlayAlertSoundPositional,x.BaseType);
+};
+const supplies=new Set();
+for(const [kind,title,classes,names] of prioritySupplies)for(const name of names.split('|')){
+  supplies.add(name);
+  for(const group of classes?classes.split('|'):['Stackable Currency']){
+    const x=item(name,group);
+    bothCues(x);
+    assert.equal(has(x,'PlayEffect'),'White',name);
+  }
+}
+assert.equal(supplies.size,181);
+const uniqueNames=new Set();
+for(const [key,count] of [['uniqueFirst',35],['uniqueSecond',66],['special',55]]){
+  const list=priorityBases[key].split('|');
+  assert.equal(new Set(list).size,count);
+  for(const base of list){
+    const group=base.endsWith(' Tablet')?'Tablet':base.endsWith(' Flask')?'Mana Flasks':'Other';
+    if(key==='special'){
+      for(const Rarity of ['Normal','Magic','Rare'])bothCues(item(base,group,{Rarity}));
+    }else{
+      const drop=item(base,group,{Rarity:'Unique'});
+      uniqueNames.add(base);
+      bothCues(drop);
+      if(key==='uniqueFirst')assert.equal(resolve(current,drop).band,'SS');
+      assert.equal(style(drop).MinimapIcon[2],'Triangle');
+    }
+  }
+}
+assert.equal(uniqueNames.size,101);
+
 const oldRules = rulesFor(classicDefaults);
 const additions = current.filter(r => r.desc.startsWith('추가 확인'));
 const covered = new Set();
@@ -156,7 +337,12 @@ for (const [from,to] of [
  ['StackSize = 1\n','StackSize >= 1\n'],['Quality = 0','Quality <= 1'],['DropLevel <= 30','DropLevel <= 60'],
  ['PlayEffect Pink','PlayEffect Purple'],['0 Pink Star','2 Pink Star'],['PlayAlertSound 6 255','PlayAlertSound 6 355'],
  ['PlayEffect Cyan','PlayEffect Gold'],['"Scroll of Wisdom"','"Exalted Orb"'],['"Lesser Life Flask"','"Ultimate Life Flask"'],
- ['PlayEffect Pink','CustomAlertSound sound.wav'],['AlwaysShow True','AlwaysShow False']
+ ['PlayEffect Pink','CustomAlertSound sound.wav'],['AlwaysShow True','AlwaysShow False'],
+ ['0 Red Star','0 Green Pentagon'],['0 Green Pentagon','1 Green Pentagon'],
+ ['PlayEffect Red\n    MinimapIcon 0 Red Star','PlayEffect Red Temp\n    MinimapIcon 0 Red Star'],
+ ['Rarity Normal\n    Corrupted False','Rarity Normal Magic\n    Corrupted False'],
+ ['"Gold Amulet" "Gold Ring"','"Gold Amulet" "Ruby Ring"'],
+ ['PlayEffect Pink\n    MinimapIcon 0 Pink Star','PlayEffect Green\n    MinimapIcon 0 Green Star']
 ]) {
   const unsafe=text.replace(from,to);
   assert.notEqual(unsafe,text,from);
@@ -185,6 +371,14 @@ for(let stack=2;stack<=10;stack++){
   assert.equal(resolve(rules,money(ex,stack)).band,'S');
   assert.equal(resolve(rules,money(ex,stack-1)).style.PlayEffect.join(' '),'Cyan');
   assert.equal(resolve(rules,money(ex,stack)).style.PlayEffect.join(' '),'Cyan');
+  const top=resolve(rules,primeBow).style;
+  assert.equal(top.MinimapIcon.join(' '),'0 Red Star');
+  assert.deepEqual(top.PlayAlertSound,resolve(rules,mirror).style.PlayAlertSound);
+  const core=resolve(rules,amulet).style, secondary=resolve(rules,goldRing).style;
+  assert.equal(core.PlayEffect.join(' '),'Green');
+  assert.equal(secondary.PlayEffect.join(' '),'White');
+  assert.equal(core.PlayAlertSound?.join(' '),volume==='off'?undefined:'8 '+(volume==='focus'?130:230));
+  assert.equal(secondary.PlayAlertSoundPositional?.join(' '),volume==='full'?'2 150':undefined);
   for(const n of [1,2,3,20])assert.equal(resolve(rules,money(annul,n)).style.PlayEffect.join(' '),'Blue');
   for(const r of rules){
     assert.equal(!!(r.style.PlayAlertSound||r.style.PlayAlertSoundPositional),!!r.style.DisableDropSoundIfAlertSound);
