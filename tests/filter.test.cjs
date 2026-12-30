@@ -362,13 +362,19 @@ const prevRed = generate(redDefaults), prevRedRules=rulesFor(redDefaults);
 assert.equal(createHash('sha256').update(prevRed).digest('hex'),'fae8b3bdff05ad982454873ceeb030c6b94032f754d84699cc9c4a39e2daf94d');
 assert(verified({t:1,config:redDefaults,text:prevRed}));
 // The campaign defaults reproduce the complete supplied account filter.
-assert.equal(createHash('sha256').update(release).digest('hex'),'22090fb6941ce53bfb848ee85b7c567d02c138a54925d68e8864b27e80bd5a00');
-const mapConfig={...defaults};
+const campaignConfig={...defaults};
+delete campaignConfig.lastingBeams;
+const campaignText=generate(campaignConfig),originalCampaign=parseFilter(campaignText);
+assert(verified({t:1,config:campaignConfig,text:campaignText}));
+assert.equal(generate({...defaults,lastingBeams:false}),campaignText);
+assert(!validSettings({...defaults,lastingBeams:'false'}));
+assert.equal(createHash('sha256').update(campaignText).digest('hex'),'22090fb6941ce53bfb848ee85b7c567d02c138a54925d68e8864b27e80bd5a00');
+const mapConfig={...campaignConfig};
 delete mapConfig.campaignDrops;
 const mapText=generate(mapConfig),mapRules=parseFilter(mapText);
 assert.equal(createHash('sha256').update(mapText).digest('hex'),'e72a15043d48c0bfa546a194683c1cc99256cf0469623a1e4f2eb5e496045ba1');
 assert(verified({t:1,config:mapConfig,text:mapText}));
-assert.equal(generate({...defaults,campaignDrops:false}),mapText);
+assert.equal(generate({...campaignConfig,campaignDrops:false}),mapText);
 assert(!validSettings({...defaults,campaignDrops:'false'}));
 const champagneConfig={...mapConfig};
 delete champagneConfig.quietBases;
@@ -394,7 +400,7 @@ const mapCases=[
 // Earlier priorities, exact conditions and hide rules must survive the insertions.
 const campaignRules=redRules.filter(r=>r.band==='ACT');
 assert.equal(campaignRules.length,11);
-assert.deepEqual(redRules.filter(r=>r.band!=='ACT').map(r=>r.raw),mapRules.map(r=>r.raw));
+assert.deepEqual(originalCampaign.filter(r=>r.band!=='ACT').map(r=>r.raw),mapRules.map(r=>r.raw));
 for(const r of campaignRules){
   assert.equal(r.action,'Show');
   assert.equal(r.raw[1].trim(),'AreaLevel <= 64');
@@ -422,7 +428,8 @@ for(const [sample,title,beam,icon] of levelSamples){
   for(const AreaLevel of [1,54,64,65,82]){
     const drop={...sample,AreaLevel,ItemLevel:54},r=resolve(redRules,drop);
     if(AreaLevel>=65){
-      assert.deepEqual(r.raw,resolve(mapRules,drop).raw,sample.BaseType);
+      assert.deepEqual(resolve(originalCampaign,drop).raw,resolve(mapRules,drop).raw,sample.BaseType);
+      assert.notEqual(r.band,'ACT');
       continue;
     }
     assert.equal(r.band,'ACT',sample.BaseType);
@@ -434,7 +441,8 @@ for(const [sample,title,beam,icon] of levelSamples){
 for(const sample of [money(ex),money(annul),money('Regal Orb',10),money('Gold',1000),gem(8),gem(20,false),
                      {...rareBow,Sockets:3},{...rareBow,Rarity:'Unique'},money('Regal Orb extra')]){
   const drop={...sample,AreaLevel:64};
-  assert.deepEqual(resolve(redRules,drop).raw,resolve(mapRules,drop).raw,sample.BaseType);
+  assert.deepEqual(resolve(originalCampaign,drop).raw,resolve(mapRules,drop).raw,sample.BaseType);
+  assert.notEqual(resolve(redRules,drop).band,'ACT');
 }
 const campaignOffMarkers=rulesFor({...defaults,quietBases:false});
 for(const [n,group] of mapCases){
@@ -530,7 +538,7 @@ for(const [x,ray,icon,sound] of [
   [money('Raw Bloodstone'),'Yellow','2 Yellow Hexagon'],
   [money('Greater Chaos Orb'),'Yellow','2 Yellow Diamond'],
   [item('Breachstone','Map Fragments'),'Yellow','2 Yellow Square'],
-  [money('Orb of Chance'),'White Temp','2 White Diamond']
+  [money('Orb of Chance'),'White','2 White Diamond']
 ]){
   assert.equal(redStyle(x).PlayEffect.join(' '),ray,x.BaseType);
   assert.equal(redStyle(x).MinimapIcon.join(' '),icon,x.BaseType);
@@ -545,6 +553,65 @@ for(const base of ['Breach Splinter','Simulacrum Splinter'])for(const count of [
   assert.equal(redCue(x),count>=20?'5 130':count>=8?'P2 70':undefined,base+' '+count);
   if(count>=20)assert.equal(redStyle(x).PlayEffect.join(' '),'Red');
 }
+// Persistent priority beams change only the lifetime. No extra alerts, icons or hides.
+const noBeam=rules=>rules.map(r=>r.raw.filter(l=>!l.trim().startsWith('PlayEffect ')));
+const newLights=redRules.filter(r=>r.band==='A'&&r.desc.endsWith('지속광'));
+assert.equal(newLights.length,3);
+assert.deepEqual(noBeam(redRules.filter(r=>!newLights.includes(r))),noBeam(originalCampaign));
+const countRays=(rules,n)=>rules.filter(r=>r.style.PlayEffect?.length===n).length;
+assert.equal(countRays(redRules,1),168);
+assert.equal(countRays(redRules,2),10);
+let extended=0;
+redRules.filter(r=>!newLights.includes(r)).forEach((r,i)=>{
+  const old=originalCampaign[i].style.PlayEffect,now=r.style.PlayEffect;
+  assert.equal(now?.[0],old?.[0]);
+  if(now?.length!==old?.length){
+    assert.equal(old[1],'Temp');
+    assert.equal(now.length,1);
+    extended++;
+  }
+});
+assert.equal(extended,18);
+for(const [drop,expected] of [
+  [item('Key','Quest Items'),'Green'],[item('Torn Gloves','Gloves',{Rarity:'Unique'}),'Cyan'],
+  [money('Chaos Orb'),'Yellow'],[money('Chaos Orb',3),'Cyan'],[money('Greater Exalted Orb'),'Yellow'],
+  [money('Regal Orb',10),'Cyan'],[money("Artificer's Orb"),'White'],[money('Orb of Alchemy'),'White'],
+  [money("Greater Jeweller's Orb"),'White'],[gem(18),'Purple'],[gem(18,false),undefined],
+  [gem(19),'White'],[gem(20),'Purple'],[gem(8),'Red'],
+  [money('Gold',2000),'Orange Temp'],[money('Gold',5000),'Orange'],
+  [mapStone(14),'White Temp'],[mapStone(15),'Blue'],[mapStone(16),'Red'],
+  [money('Breach Splinter',3),'White Temp'],[money('Breach Splinter',4),'Purple'],
+  [money('Simulacrum Splinter',3),'White Temp'],[money('Simulacrum Splinter',4),'Purple']
+]){
+  for(const AreaLevel of [65,82]){
+    const x={...drop,AreaLevel},now=resolve(redRules,x),before=resolve(originalCampaign,x);
+    assert.equal(now.style.PlayEffect?.join(' '),expected,drop.BaseType);
+    assert.equal(now.action,before.action);
+    assert.deepEqual({...now.style,PlayEffect:undefined},{...before.style,PlayEffect:undefined},drop.BaseType);
+  }
+}
+for(const [drop,beam] of [[money('Chaos Orb'),'Yellow'],[gem(5),'Purple']]){
+  const r=resolve(redRules,{...drop,AreaLevel:64});
+  assert.equal(r.band,'ACT');
+  assert.equal(r.style.PlayEffect[0],beam);
+}
+for(const drop of [money('Chaos Orb'),gem(18),money('Orb of Chance'),item('Key','Quest Items')]){
+  const r=resolve(redRules,drop),lines=release.split('\n');
+  const i=lines.findIndex((line,j)=>j>=r.ln&&line.trim().startsWith('PlayEffect '));
+  assert(i>=r.ln&&i<r.ln+r.raw.length);
+  lines[i]+=' Temp';
+  assert(!preflight(lines.join('\n')).ok,drop.BaseType);
+}
+for(const theme of ['red','classic','aurora'])for(const priorityDrops of [true,false])for(const extra of [true,false]){
+  const cfg={...defaults,...palettes[theme],theme,priorityDrops,extra,watch:['Chaos Orb','Uncut Spirit Gem']};
+  const report=preflight(generate(cfg)),active=rulesFor(cfg);
+  assert(report.ok,report.errors.join(', '));
+  for(const x of [money('Chaos Orb'),gem(18)]){
+    const r=resolve(active,x);
+    assert.equal(r.band,'SS');
+    assert.equal(r.style.PlayEffect.length,1);
+  }
+}
 // Every supply retains the same matching conditions, shape and sound in all sound modes.
 for(const volume of ['selective','full','focus','off']){
  const prior=rulesFor({...redDefaults,volume});
@@ -558,11 +625,11 @@ for(const volume of ['selective','full','focus','off']){
     assert.equal(now.band,old.band,n);
     assert.deepEqual(now.raw.filter(l=>/^\s*(Class|Rarity)/.test(l)),old.raw.filter(l=>/^\s*(Class|Rarity)/.test(l)),n);
     const st=now.style;
-    assert.equal(st.PlayEffect.join(' '),gold?'Yellow':'White Temp',n);
+    assert.equal(st.PlayEffect.join(' '),gold?'Yellow':'White',n);
     assert.equal(st.MinimapIcon.join(' '),'2 '+(gold?'Yellow ':'White ')+old.style.MinimapIcon[2],n);
     for(const key of ['PlayAlertSound','PlayAlertSoundPositional','DisableDropSoundIfAlertSound','SetFontSize'])
       assert.deepEqual(st[key],old.style[key],n);
-    if(!gold)assert.deepEqual(st,old.style,n);
+    if(!gold)assert.deepEqual({...st,PlayEffect:old.style.PlayEffect},{...old.style},n);
     else{
       assert.equal(st.SetTextColor.join(' '),'255 241 196 255');
       assert.equal(st.SetBackgroundColor.join(' '),'53 35 9 255');
@@ -615,6 +682,9 @@ for(let stack=2;stack<=10;stack++){
   const config={...defaults,...palettes[theme],theme,mode,build,volume,size,fill,stack};
   const text=generate(config), audit=preflight(text), rules=parseFilter(text);
   assert(validSettings(config));
+  assert.equal(resolve(rules,money('Chaos Orb')).style.PlayEffect.join(' '),'Yellow');
+  assert.equal(resolve(rules,money('Orb of Chance')).style.PlayEffect.length,1);
+  assert.equal(resolve(rules,mapStone(14)).style.PlayEffect[1],'Temp');
   const campaign=resolve(rules,{...rareBow,AreaLevel:64});
   assert.equal(campaign.style.PlayEffect.join(' '),build==='bow'?'Cyan':'Yellow Temp');
   assert.equal(+campaign.style.SetFontSize[0],(build==='bow'?41:36)+size);

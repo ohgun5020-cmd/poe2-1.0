@@ -6,6 +6,7 @@
 # Priority drops enabled for uncommon bases, unique candidates and secondary supplies.
 # Crafting beams (SSS SS S): Red Green White
 # Persistent orb beams: Exalted Cyan | Annulment Blue
+# Persistent priorities: quests, uniques, currency stacks, supplies and select endgame drops
 # Endgame cleanup enabled. Level 65+ only. Pinned bases and protected items take priority.
 # Additional highlights enabled for materials, waystones, splinters and special drops.
 # Priority is a user preference. No price feed or external sound files.
@@ -40,7 +41,7 @@ Show
     SetFontSize 38
     SetBackgroundColor 10 33 23 235
     SetBorderColor 184 253 121 255
-    PlayEffect Green Temp
+    PlayEffect Green
     MinimapIcon 1 Green Cross
 
 # [Q] 시련 열쇠
@@ -49,7 +50,7 @@ Show
     SetFontSize 38
     SetBackgroundColor 10 33 23 235
     SetBorderColor 184 253 121 255
-    PlayEffect Green Temp
+    PlayEffect Green
     MinimapIcon 1 Green Cross
 
 # [SSS] 최상위 화폐
@@ -1460,7 +1461,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Hexagon
 
 # [S] 샴페인 골드 · 장착 재료
@@ -1481,7 +1482,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 장착 재료
@@ -1491,7 +1492,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 생명의 결실
@@ -1501,7 +1502,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 혈통 보조 젬
@@ -1511,7 +1512,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Raindrop
 
 # [S] 샴페인 골드 · 제작 화폐와 재료
@@ -1533,7 +1534,7 @@ Show
     SetTextColor 167 255 245 255
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Diamond
 
 # [S] 샴페인 골드 · 액체
@@ -1554,7 +1555,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 촉매
@@ -1564,7 +1565,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Hexagon
 
 # [S] 추가 등급 · 에센스
@@ -1574,7 +1575,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Hexagon
 
 # [S] 샴페인 골드 · 징조
@@ -1595,7 +1596,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Hexagon
 
 # [S] 샴페인 골드 · 보스 입장 재료와 서판
@@ -1616,7 +1617,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 18 26 42 255
     SetBorderColor 202 216 239 255
-    PlayEffect White Temp
+    PlayEffect White
     MinimapIcon 2 White Square
 
 # [S] 주요 미확인 장신구 2등급 이상
@@ -1974,7 +1975,7 @@ Show
     SetTextColor 167 255 245 255
     SetBackgroundColor 5 35 43 255
     SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
+    PlayEffect Cyan
     MinimapIcon 1 Cyan Diamond
     PlayAlertSoundPositional 3 90
     DisableDropSoundIfAlertSound
@@ -1987,7 +1988,7 @@ Show
     SetTextColor 167 255 245 255
     SetBackgroundColor 5 35 43 255
     SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
+    PlayEffect Cyan
     MinimapIcon 1 Cyan Diamond
 
 # [S] 퀄리티 28 이상
@@ -2023,7 +2024,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 5 24 31 255
     SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
+    PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
 
 # [S] 바알 고유 확인 · IsVaalUnique True
@@ -2033,7 +2034,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 5 24 31 255
     SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
+    PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
 
 # [S] 그 외 고유 장비
@@ -2042,7 +2043,7 @@ Show
     SetFontSize 37
     SetBackgroundColor 5 24 31 255
     SetBorderColor 78 235 223 255
-    PlayEffect Cyan Temp
+    PlayEffect Cyan
     MinimapIcon 1 Cyan Triangle
 
 # [S] 특출난 장비 · 3홈 이상
@@ -2441,6 +2442,33 @@ Show
     SetFontSize 30
     SetBackgroundColor 11 17 27 215
     SetBorderColor 66 83 107 255
+
+# [A] 주요 화폐 지속광
+Show
+    BaseType == "Chaos Orb" "Greater Exalted Orb"
+    AreaLevel >= 65
+    SetFontSize 32
+    SetBackgroundColor 8 10 16 235
+    SetBorderColor 146 132 106 255
+    PlayEffect Yellow
+
+# [A] 제작 화폐 지속광
+Show
+    BaseType == "Orb of Alchemy" "Artificer's Orb" "Greater Jeweller's Orb"
+    AreaLevel >= 65
+    SetFontSize 32
+    SetBackgroundColor 8 10 16 235
+    SetBorderColor 146 132 106 255
+    PlayEffect White
+
+# [A] 미가공 정신력 젬 지속광
+Show
+    BaseType == "Uncut Spirit Gem"
+    AreaLevel >= 65
+    SetFontSize 32
+    SetBackgroundColor 8 10 16 235
+    SetBorderColor 88 100 103 255
+    PlayEffect Purple
 
 # [A] 육성 중 무기와 보조 장비
 Show
