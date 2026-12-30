@@ -361,12 +361,21 @@ const release = generate(), redRules = rulesFor(defaults);
 const prevRed = generate(redDefaults), prevRedRules=rulesFor(redDefaults);
 assert.equal(createHash('sha256').update(prevRed).digest('hex'),'fae8b3bdff05ad982454873ceeb030c6b94032f754d84699cc9c4a39e2daf94d');
 assert(verified({t:1,config:redDefaults,text:prevRed}));
-const champagneConfig={...defaults};
+// The campaign defaults reproduce the complete supplied account filter.
+assert.equal(createHash('sha256').update(release).digest('hex'),'22090fb6941ce53bfb848ee85b7c567d02c138a54925d68e8864b27e80bd5a00');
+const mapConfig={...defaults};
+delete mapConfig.campaignDrops;
+const mapText=generate(mapConfig),mapRules=parseFilter(mapText);
+assert.equal(createHash('sha256').update(mapText).digest('hex'),'e72a15043d48c0bfa546a194683c1cc99256cf0469623a1e4f2eb5e496045ba1');
+assert(verified({t:1,config:mapConfig,text:mapText}));
+assert.equal(generate({...defaults,campaignDrops:false}),mapText);
+assert(!validSettings({...defaults,campaignDrops:'false'}));
+const champagneConfig={...mapConfig};
 delete champagneConfig.quietBases;
 const champagneText=generate(champagneConfig),champagneRules=parseFilter(champagneText);
 assert.equal(createHash('sha256').update(champagneText).digest('hex'),'898602a439e56a25dffc83e4d3c56d5063c30d4241dc2200f543dfe25f7a4e07');
 assert(verified({t:1,config:champagneConfig,text:champagneText}));
-assert.equal(generate({...defaults,quietBases:false}),champagneText);
+assert.equal(generate({...mapConfig,quietBases:false}),champagneText);
 assert.equal(generate({...champagneConfig,goldSupplies:[]}),prevRed);
 assert(!validSettings({...defaults,quietBases:'false'}));
 const conditions = rr => rr.map(r=>[r.band, r.desc, ...r.raw.filter(line=>!/^\s*(Set|Play|Minimap|Disable)/.test(line))]);
@@ -376,12 +385,78 @@ assert.deepEqual(conditions(outsideSupplies(champagneRules)),conditions(outsideS
 // Only two exact, silent map-marker rules may differ from the previous release.
 const isMarker=r=>r.desc.startsWith('미니맵 표시 · ');
 assert.equal(redRules.filter(isMarker).length,2);
-assert.deepEqual(redRules.filter(r=>!isMarker(r)).map(r=>r.raw),champagneRules.map(r=>r.raw));
+assert.deepEqual(mapRules.filter(r=>!isMarker(r)).map(r=>r.raw),champagneRules.map(r=>r.raw));
 const mapCases=[
   ['Warbow','Bows',75],['Visceral Quiver','Quivers',61],['Primed Quiver','Quivers',51],
   ['Ashen Staff','Staves',1],['Chiming Staff','Staves',25],['Pyrophyte Staff','Staves',16],
   ['Voltaic Staff','Staves',2],['Omen Sceptre','Sceptres',16],['Shrine Sceptre','Sceptres',26]
 ];
+// Earlier priorities, exact conditions and hide rules must survive the insertions.
+const campaignRules=redRules.filter(r=>r.band==='ACT');
+assert.equal(campaignRules.length,11);
+assert.deepEqual(redRules.filter(r=>r.band!=='ACT').map(r=>r.raw),mapRules.map(r=>r.raw));
+for(const r of campaignRules){
+  assert.equal(r.action,'Show');
+  assert.equal(r.raw[1].trim(),'AreaLevel <= 64');
+  assert(!Object.keys(r.style).some(k=>k.includes('Sound')));
+}
+const rareBow=item('Shortbow','Bows',{Rarity:'Rare'});
+const levelSamples=[
+  [rareBow,'희귀 활과 화살통','Cyan','1 Cyan Kite'],
+  [item('Primed Quiver','Quivers',{Rarity:'Rare'}),'희귀 활과 화살통','Cyan','1 Cyan Kite'],
+  [gem(5,false),'미가공 젬','Purple','1 Purple Raindrop'],
+  [gem(5,true),'미가공 젬','Purple','1 Purple Raindrop'],
+  [item('Uncut Support Gem (Level 1)','Support Gems'),'미가공 젬','Purple','1 Purple Raindrop'],
+  [money('Regal Orb'),'주요 화폐','Yellow','2 Yellow Diamond'],
+  [money('Orb of Transmutation'),'변환과 확장','White Temp'],
+  [money('Orb of Augmentation'),'변환과 확장','White Temp'],
+  [money('Transmutation Shard'),'품질과 제작 재료','White Temp'],
+  [money('Gold',50),'소량 골드'],
+  [item('Primed Quiver','Quivers'),'일반 활과 화살통',undefined,'0 Blue Circle'],
+  [item('Chiming Staff','Staves'),'일반 지팡이와 셉터',undefined,'2 Purple Circle'],
+  [item('Torn Gloves','Gloves',{Rarity:'Rare'}),'기타 희귀 장비','Yellow Temp'],
+  [item('Shortbow','Bows',{Rarity:'Magic'}),'육성용 활과 화살통'],
+  [item('Torn Gloves','Gloves'),'일반 및 마법 장비']
+];
+for(const [sample,title,beam,icon] of levelSamples){
+  for(const AreaLevel of [1,54,64,65,82]){
+    const drop={...sample,AreaLevel,ItemLevel:54},r=resolve(redRules,drop);
+    if(AreaLevel>=65){
+      assert.deepEqual(r.raw,resolve(mapRules,drop).raw,sample.BaseType);
+      continue;
+    }
+    assert.equal(r.band,'ACT',sample.BaseType);
+    assert.equal(r.desc,title);
+    assert.equal(r.style.PlayEffect?.join(' '),beam);
+    assert.equal(r.style.MinimapIcon?.join(' '),icon);
+  }
+}
+for(const sample of [money(ex),money(annul),money('Regal Orb',10),money('Gold',1000),gem(8),gem(20,false),
+                     {...rareBow,Sockets:3},{...rareBow,Rarity:'Unique'},money('Regal Orb extra')]){
+  const drop={...sample,AreaLevel:64};
+  assert.deepEqual(resolve(redRules,drop).raw,resolve(mapRules,drop).raw,sample.BaseType);
+}
+const campaignOffMarkers=rulesFor({...defaults,quietBases:false});
+for(const [n,group] of mapCases){
+  const drop=item(n,group,{AreaLevel:64,ItemLevel:54});
+  assert(!resolve(campaignOffMarkers,drop).style.MinimapIcon);
+  for(const flag of ['Corrupted','Mirrored'])
+    assert(!resolve(redRules,{...drop,[flag]:true}).style.MinimapIcon);
+}
+const campaignPin=rulesFor({...defaults,watch:['Shortbow']});
+assert.equal(resolve(campaignPin,{...rareBow,AreaLevel:54}).band,'SS');
+for(const [from,to] of [
+  ['AreaLevel <= 64','AreaLevel <= 65'],
+  ['BaseType "Uncut Skill Gem"','BaseType "Gem"'],
+  ['BaseType "Uncut Skill Gem"','BaseType == "Invented Gem"'],
+  ['SetTextColor 255 239 153 255','SetTextColor 255 239 153 0'],
+  ['MinimapIcon 1 Cyan Kite','MinimapIcon 1 Cyan Kite\n    DisableDropSound']
+]){
+  const start=release.indexOf("# [ACT 1-4] 희귀 활과 화살통");
+  const changed=release.slice(0,start)+release.slice(start).replace(from,to);
+  assert.notEqual(changed,release);
+  assert(!preflight(changed).ok,to);
+}
 for(const [n,group,DropLevel] of mapCases){
   const caster=DropLevel<=30,level=caster?82:75;
   const ordinary=item(n,group,{DropLevel,ItemLevel:level});
@@ -402,7 +477,7 @@ for(const [n,group,DropLevel] of mapCases){
   for(const patch of [{AreaLevel:64},{ItemLevel:level-1},{Corrupted:true},{Mirrored:true},{Rarity:'Magic'},
                      {Rarity:'Rare'},{Rarity:'Unique'},{Class:'Quest Items'},{BaseType:n+' extra'}]){
     const x={...ordinary,...patch};
-    assert.deepEqual(resolve(redRules,x).raw,resolve(champagneRules,x).raw,n);
+    assert.deepEqual(resolve(mapRules,x).raw,resolve(champagneRules,x).raw,n);
   }
   const pinned={...defaults,watch:[n]};
   assert(preflight(generate(pinned)).ok);
@@ -540,6 +615,10 @@ for(let stack=2;stack<=10;stack++){
   const config={...defaults,...palettes[theme],theme,mode,build,volume,size,fill,stack};
   const text=generate(config), audit=preflight(text), rules=parseFilter(text);
   assert(validSettings(config));
+  const campaign=resolve(rules,{...rareBow,AreaLevel:64});
+  assert.equal(campaign.style.PlayEffect.join(' '),build==='bow'?'Cyan':'Yellow Temp');
+  assert.equal(+campaign.style.SetFontSize[0],(build==='bow'?41:36)+size);
+  assert.equal(resolve(rules,{...rareBow,AreaLevel:65}).band==='ACT',false);
   assert(audit.ok, audit.errors.join(', '));
   assert.equal(rules.filter(r=>r.action==='Hide').length,({balanced:4,strict:7,show:0})[mode]);
   assert.equal(text.includes('PlayAlertSound'),volume!=='off');

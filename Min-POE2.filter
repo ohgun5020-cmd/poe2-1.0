@@ -2138,6 +2138,18 @@ Show
     SetBorderColor 78 235 223 255
     MinimapIcon 1 Cyan Triangle
 
+# [ACT 1-4] 희귀 활과 화살통
+Show
+    AreaLevel <= 64
+    Class == "Bows" "Quivers"
+    Rarity Rare
+    SetFontSize 41
+    SetTextColor 255 239 153 255
+    SetBackgroundColor 5 35 43 255
+    SetBorderColor 78 235 223 255
+    PlayEffect Cyan
+    MinimapIcon 1 Cyan Kite
+
 # [S] 빌드용 희귀 장비
 Show
     Class == "Bows" "Quivers"
@@ -2324,6 +2336,111 @@ Show
     SetBackgroundColor 33 21 48 255
     SetBorderColor 191 148 247 255
     MinimapIcon 2 Purple Circle
+
+# [ACT 1-4] 미가공 젬
+Show
+    AreaLevel <= 64
+    BaseType "Uncut Skill Gem" "Uncut Support Gem" "Uncut Spirit Gem"
+    SetFontSize 41
+    SetTextColor 244 226 255 255
+    SetBackgroundColor 44 19 68 255
+    SetBorderColor 213 153 255 255
+    PlayEffect Purple
+    MinimapIcon 1 Purple Raindrop
+
+# [ACT 1-4] 주요 화폐
+Show
+    AreaLevel <= 64
+    BaseType == "Chaos Orb" "Regal Orb" "Vaal Orb" "Orb of Alchemy" "Artificer's Orb" "Lesser Jeweller's Orb" "Greater Jeweller's Orb" "Greater Orb of Augmentation" "Greater Orb of Transmutation" "Greater Regal Orb" "Greater Exalted Orb"
+    SetFontSize 39
+    SetTextColor 255 241 196 255
+    SetBackgroundColor 53 35 9 255
+    SetBorderColor 255 205 118 255
+    PlayEffect Yellow
+    MinimapIcon 2 Yellow Diamond
+
+# [ACT 1-4] 변환과 확장
+Show
+    AreaLevel <= 64
+    BaseType == "Orb of Transmutation" "Orb of Augmentation"
+    SetFontSize 36
+    SetTextColor 212 234 255 255
+    SetBackgroundColor 15 34 59 255
+    SetBorderColor 126 195 255 255
+    PlayEffect White Temp
+
+# [ACT 1-4] 품질과 제작 재료
+Show
+    AreaLevel <= 64
+    BaseType == "Armourer's Scrap" "Blacksmith's Whetstone" "Glassblower's Bauble" "Artificer's Shard" "Regal Shard" "Transmutation Shard"
+    SetFontSize 34
+    SetTextColor 222 238 255 255
+    SetBackgroundColor 18 30 45 245
+    SetBorderColor 125 164 192 255
+    PlayEffect White Temp
+
+# [ACT 1-4] 소량 골드
+Show
+    AreaLevel <= 64
+    BaseType == "Gold"
+    SetFontSize 30
+    SetTextColor 255 218 139 255
+    SetBackgroundColor 35 24 10 222
+    SetBorderColor 153 113 56 255
+
+# [ACT 1-4] 일반 활과 화살통
+Show
+    AreaLevel <= 64
+    BaseType == "Warbow" "Visceral Quiver" "Primed Quiver"
+    Class == "Bows" "Quivers"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    SetFontSize 39
+    SetBackgroundColor 8 28 54 255
+    SetBorderColor 113 191 255 255
+    MinimapIcon 0 Blue Circle
+
+# [ACT 1-4] 일반 지팡이와 셉터
+Show
+    AreaLevel <= 64
+    BaseType == "Ashen Staff" "Chiming Staff" "Pyrophyte Staff" "Voltaic Staff" "Omen Sceptre" "Shrine Sceptre"
+    Class == "Staves" "Sceptres"
+    Rarity Normal
+    Corrupted False
+    Mirrored False
+    SetFontSize 36
+    SetBackgroundColor 33 21 48 255
+    SetBorderColor 191 148 247 255
+    MinimapIcon 2 Purple Circle
+
+# [ACT 1-4] 기타 희귀 장비
+Show
+    AreaLevel <= 64
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Rarity Rare
+    SetFontSize 36
+    SetBackgroundColor 40 29 11 246
+    SetBorderColor 243 191 102 255
+    PlayEffect Yellow Temp
+
+# [ACT 1-4] 육성용 활과 화살통
+Show
+    AreaLevel <= 64
+    Class == "Bows" "Quivers"
+    Rarity Normal Magic
+    SetFontSize 35
+    SetBackgroundColor 10 27 46 245
+    SetBorderColor 99 177 224 255
+
+# [ACT 1-4] 일반 및 마법 장비
+Show
+    AreaLevel <= 64
+    Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords" "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+    Rarity Normal Magic
+    SetFontSize 30
+    SetBackgroundColor 11 17 27 215
+    SetBorderColor 66 83 107 255
 
 # [A] 육성 중 무기와 보조 장비
 Show
